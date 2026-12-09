@@ -6,7 +6,64 @@
 <meta name="claude:search" content="Mobile app-style website for Anil Estates, an ISO 9001:2015 certified real estate company in Visakhapatnam. Browse apartments, villas and open plots by area, watch project videos, read client reviews and request a free callback. Similar to a property listing app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d32f2f">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--bg:#f6f6f8;--card:#fff;--tx:#1d1d22;--mut:#6b6b76;--br:#d32f2f;--br2:#ff6a5c;--line:#e8e8ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111114;--card:#1b1b20;--tx:#f2f2f5;--mut:#a0a0ad;--line:#2a2a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111114;--card:#1b1b20;--tx:#f2f2f5;--mut:#a0a0ad;--line:#2a2a31;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--br);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--br);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.logo b{background:#fff;color:var(--br);border-radius:10px;padding:4px 8px}
+.logo small{display:block;font-weight:500;font-size:10px;opacity:.9;letter-spacing:0}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:1px solid #fff8;border-radius:20px;padding:6px 12px}
+.wrap{max-width:900px;margin:auto;padding:0 16px}
+.hero{background:linear-gradient(160deg,#b71c1c,#d32f2f 55%,#ff6a5c);color:#fff;padding:28px 16px 70px;border-radius:0 0 28px 28px}
+.hero .wrap{padding:0}
+.tag{display:inline-block;background:#fff2;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600}
+h1{font-size:28px;line-height:1.2;margin:12px 0 6px}
+.hero p{opacity:.92;font-size:15px}
+.search{margin:-48px 16px 0;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 8px 24px #0002;display:grid;gap:10px;max-width:868px}
+@media(min-width:932px){.search{margin-inline:auto}}
+select,input,button{font:inherit}
+select,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--tx)}
+.btn{background:var(--br);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.btn.alt{background:#25d366}
+section{padding:30px 0 4px}
+h2{font-size:21px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{background:var(--card);border-radius:16px;padding:14px 6px;text-align:center;border:1px solid var(--line)}
+.stat b{font-size:22px;color:var(--br);display:block}.stat span{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:20px;font-size:14px;cursor:pointer}
+.chip.on{background:var(--br);color:#fff;border-color:var(--br)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.img{height:150px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-size:44px;justify-content:space-between;align-items:center}
+.img em{font-size:11px;font-style:normal;background:#0006;border-radius:12px;padding:3px 9px;align-self:flex-start}
+.cb{padding:14px}.cb h3{font-size:17px}.cb p{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;margin-top:12px}.row a{flex:1;padding:10px;font-size:14px}
+.empty{color:var(--mut);padding:20px;text-align:center}
+.vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+.vid{flex:none;width:170px;height:280px;border-radius:20px;scroll-snap-align:start;color:#fff;text-decoration:none;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;font-weight:600}
+.play{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--br);display:grid;place-items:center;font-size:18px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:10px;font-size:14px}
+.rev b{display:block;margin-top:8px}.rev span{color:var(--mut);font-size:12px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:13px}.badge b{display:block;color:var(--br)}
+.about{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;font-size:15px}
+.about h3{margin-bottom:6px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:26px 16px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav a{color:var(--mut);text-decoration:none;font-size:11px;text-align:center;flex:1}
+nav a i{display:block;font-style:normal;font-size:20px}
+nav a.cta i{background:var(--br);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin:-22px auto 0;box-shadow:0 4px 12px #d32f2f66}
+</style>
 </head>
 <body>
 <header>
@@ -91,6 +148,36 @@
   <a href="tel:8978954154"><i>📞</i>Call</a>
 </nav>
 
-<script src="script.js"></script>
+<script>
+// ===== EDIT HERE: add your projects and videos =====
+var AREAS=["PM Palem","Madhurawada","Gajuwaka","MVP Colony","Seethammadhara","Yendada","Pendurthi","Anakapalle","Bheemunipatnam","Dwaraka Nagar","Rushikonda"];
+var PROJECTS=[
+ {name:"Royal Palms Executive Apartments",area:"Madhurawada",type:"Residential",icon:"🏢",c:"#b71c1c,#ff6a5c"},
+ {name:"Imperial Villa Community",area:"Rushikonda",type:"Residential",icon:"🏡",c:"#37474f,#78909c"}
+];
+var VIDEOS=[
+ {t:"Royal Palms Walkthrough",u:"https://www.youtube.com/",c:"#b71c1c,#ff6a5c"},
+ {t:"Imperial Villas Tour",u:"https://www.youtube.com/",c:"#37474f,#78909c"},
+ {t:"Open Plots Site Visit",u:"https://www.youtube.com/",c:"#1b5e20,#66bb6a"}
+];
+var TYPES=["All","Residential","Commercial","Open Plots"];
+// ===================================================
+var area="All",type="All",$=function(i){return document.getElementById(i)};
+function opts(sel,first){sel.innerHTML=(first?'<option value="All">'+first+'</option>':'')+AREAS.map(function(a){return'<option>'+a+'</option>'}).join('')}
+opts($("area"),"All Areas in Visakhapatnam");opts($("ar"));
+function draw(){
+ var l=PROJECTS.filter(function(p){return(area=="All"||p.area==area)&&(type=="All"||p.type==type)});
+ $("list").innerHTML=l.length?l.map(function(p){
+  var m="Hi, I am interested in "+p.name+", "+p.area;
+  return'<div class="card"><div class="img" style="background:linear-gradient(135deg,'+p.c+')"><em>'+p.type+'</em><span>'+p.icon+'</span></div><div class="cb"><h3>'+p.name+'</h3><p>📍 '+p.area+', Visakhapatnam</p><div class="row"><a class="btn" href="https://wa.me/918978954154?text='+encodeURIComponent(m)+'">Enquire</a><a class="btn alt" href="tel:8978954154">Call</a></div></div></div>'
+ }).join(''):'<div class="empty">No projects here yet. Call us for upcoming launches.</div>';
+ $("types").innerHTML=TYPES.map(function(t){return'<button class="chip'+(t==type?' on':'')+'" data-t="'+t+'">'+t+'</button>'}).join('');
+}
+$("types").addEventListener("click",function(e){var t=e.target.getAttribute("data-t");if(t){type=t;draw()}});
+$("area").addEventListener("change",function(){area=this.value;draw()});
+$("vids").innerHTML=VIDEOS.map(function(v){return'<a class="vid" href="'+v.u+'" target="_blank" rel="noopener" style="background:linear-gradient(160deg,'+v.c+')"><span class="play">▶</span><span>'+v.t+'</span></a>'}).join('');
+function wa(){var m="Hi, I am "+($("nm").value||"a customer")+" ("+($("ph").value||"")+"). Please call me about properties in "+$("ar").value+".";$("wa").href="https://wa.me/918978954154?text="+encodeURIComponent(m)}
+["nm","ph","ar"].forEach(function(i){$(i).addEventListener("input",wa)});wa();draw();
+</script>
 </body>
 </html>
