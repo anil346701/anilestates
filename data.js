@@ -3,7 +3,7 @@ const CONFIG = {
   whatsapp: "918978954154",
   leadUrl: "",       // Google Apps Script URL for saving chatbot/form leads (optional)
   supabaseUrl: "https://arzblfpwwpjdkowcskxd.supabase.co",
-  supabaseKey: "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
+  supabaseKey: "sb_publishable_mElDxBt2Faj-xO9raQvtDQ_kBgGQOUl"
 };
 /* ================================================== */
 const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
