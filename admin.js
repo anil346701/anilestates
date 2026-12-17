@@ -56,11 +56,11 @@
     if (window.refreshSite) window.refreshSite();
   }
 
-  async function showLeads() {
-    const box = $("#lList"); box.textContent = "Loading…";
+  async function showLeads(quiet) {
+    const box = $("#lList"); if (!quiet) box.textContent = "Loading…";
     try {
       const L = await store.list("leads");
-      box.innerHTML = L.map(l => `<div class="card lead-row"><b>${esc(l.name || "")}</b> · <a href="tel:${esc(l.phone || "")}">${esc(l.phone || "")}</a><br><small>${esc(l.type || "")} · ${new Date(l.created_at).toLocaleString("en-IN")}</small><br>${esc(l.details || "")}</div>`).join("") || "No leads yet.";
+      box.innerHTML = L.map(l => `<div class="card lead-row"><b>${esc(l.name || "")}</b> · <a href="tel:${esc(l.phone || "")}">${esc(l.phone || "")}</a><br><small>${esc(l.type || "")} · ${new Date(l.created_at).toLocaleString("en-IN")}</small><br>${esc(l.details || "")}<br><button class="btn btn-del" data-drop="leads:${esc(l.id)}">Delete</button></div>`).join("") || "No leads yet.";
     } catch (err) { box.textContent = "Could not load leads: " + err.message; }
   }
 
@@ -70,7 +70,7 @@
       const names = Object.fromEntries(M.map(m => [m.email, m.name]));
       $("#uList").innerHTML = M.map(m => `<div class="card lead-row"><b>${esc(m.name)}</b><br>${esc(m.email)} <button class="btn btn-del" data-member="${m.slot}">Remove</button></div>`).join("");
       const T = await store.api("/rest/v1/staff_leads?select=*&order=created_at.desc&limit=1000");
-      $("#tList").innerHTML = `<p><b>Showing ${T.length}</b></p>` + T.map(l => `<div class="card lead-row"><b>${esc(l.name)}</b> · <a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><br>${esc(l.remarks || "")}<br><small>${new Date(l.created_at).toLocaleString("en-IN")} · ${esc(names[l.uploaded_by] || l.uploaded_by)}</small></div>`).join("");
+      $("#tList").innerHTML = `<p><b>Showing ${T.length}</b></p>` + T.map(l => `<div class="card lead-row"><b>${esc(l.name)}</b> · <a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><br>${esc(l.remarks || "")}<br><small>${new Date(l.created_at).toLocaleString("en-IN")} · ${esc(names[l.uploaded_by] || l.uploaded_by)}</small><br><button class="btn btn-del" data-drop="staff_leads:${esc(l.id)}">Delete</button></div>`).join("");
     } catch (err) { $("#tList").textContent = "Could not load team data: " + err.message; }
   }
   $("#uForm").onsubmit = async e => {
@@ -95,6 +95,20 @@
     try { await store.api("/rest/v1/lead_members?slot=eq." + b.dataset.member, { method: "DELETE" }); await showTeam(); }
     catch (err) { flash("#uMsg", err.message, false); }
   };
+
+  $("#tabLeads").addEventListener("click", async e => {
+    const b = e.target.closest("[data-drop]"); if (!b) return;
+    if (!b.dataset.arm) { b.dataset.arm = "1"; b.textContent = "Tap again to delete"; return; }
+    const [table, id] = b.dataset.drop.split(":");
+    try {
+      const gone = await store.api(`/rest/v1/${table}?id=eq.${id}`, { method: "DELETE", headers: { Prefer: "return=representation" } });
+      if (!gone.length) throw new Error("No permission to delete.");
+      b.closest(".lead-row").remove();
+    } catch (err) { b.textContent = "Could not delete"; alert(err.message); }
+  });
+  setInterval(() => {
+    if (location.hash === "#admin" && !document.hidden && !$("#tabLeads").hidden && store.isAdmin() && !document.querySelector("#tabLeads [data-arm]")) { showLeads(true); showTeam(); }
+  }, 30000);
 
   function shrink(file, max = 1000) {
     return new Promise((res, rej) => {
