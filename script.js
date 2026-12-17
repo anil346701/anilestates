@@ -29,19 +29,31 @@ burger.onclick = () => { const o = menu.classList.toggle("open"); burger.setAttr
 menu.onclick = e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } };
 
 /* Projects */
+const DEFAULT_AREAS = ["Bheemili", "Anandapuram", "Madhurawada", "Pendurthi"];
+const areasOf = p => String(p.area || "").split(",").map(a => a.trim()).filter(Boolean);
+const photosOf = p => String(p.image_url || "").split("|").filter(Boolean);
+const allAreas = () => [...new Set([...DEFAULT_AREAS, ...PROJECTS.flatMap(areasOf)])];
+const gallery = (p, i) => {
+  const a = photosOf(p);
+  return `<div class="proj-img" style="background-image:${a.length ? "none" : GRADS[i % GRADS.length]}">
+    ${a.length ? `<div class="gal">${a.map(u => `<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy">`).join("")}</div>` : ""}
+    ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+    ${a.length > 1 ? `<span class="tag count">Swipe · ${a.length} photos</span>` : ""}
+  </div>`;
+};
 let filter = { area: "", type: "" };
 function renderChips() {
   const types = ["All", ...new Set(PROJECTS.map(p => p.type))];
   $("#chips").innerHTML = types.map(t => `<button class="chip" aria-pressed="${(filter.type || "All") === t}" data-t="${t}">${t}</button>`).join("");
 }
 function renderProjects() {
-  const list = PROJECTS.filter(p => (!filter.area || p.area === filter.area) && (!filter.type || p.type === filter.type));
+  const list = PROJECTS.filter(p => (!filter.area || areasOf(p).includes(filter.area)) && (!filter.type || p.type === filter.type));
   $("#projectGrid").innerHTML = list.map((p, i) => `
     <article class="proj">
-      <div class="proj-img" style="background-image:${bg(p, i)}"><span class="tag">${esc(p.tag)}</span></div>
+      ${gallery(p, i)}
       <div class="proj-body">
         <h3>${esc(p.name)}</h3>
-        <p class="meta">${esc(p.type)} · ${esc(p.area)}, Visakhapatnam</p>
+        <p class="meta">${esc(p.type)} · ${esc(areasOf(p).join(", "))}, Visakhapatnam</p>
         <p class="meta">${esc(p.size || "")}</p>
         <p class="meta desc">${esc(p.description || "")}</p>
         <p class="price">${esc(p.price)}</p>
@@ -57,6 +69,7 @@ $("#chips").onclick = e => { const t = e.target.dataset.t; if (!t) return; filte
 $("#searchForm").onsubmit = e => {
   e.preventDefault();
   filter = { area: $("#fArea").value, type: $("#fType").value };
+  renderChips(); renderProjects();
     $("#projects").scrollIntoView();
 };
 document.addEventListener("click", e => {
@@ -140,7 +153,7 @@ function startLead(project) {
 }
 function askArea() {
   say("Which area do you prefer?");
-  options(["Bheemili", "Anandapuram", "Madhurawada", "Pendurthi", "Any area"].map(a => [a, () => { lead.area = a; askBudget(); }]));
+  options([...allAreas(), "Any area"].map(a => [a, () => { lead.area = a; askBudget(); }]));
 }
 function askBudget() {
   say("What is your approximate budget?");
@@ -216,6 +229,8 @@ document.addEventListener("keydown", e => { if ($("#player").hidden) return; if 
 async function init() {
   try { PROJECTS = await store.list("projects"); VIDEOS = await store.list("videos"); } catch (e) { console.error(e); }
   $("#visitProject").innerHTML = PROJECTS.map(p => `<option>${esc(p.name)}</option>`).join("") + "<option>Not sure yet</option>";
+  $("#fArea").innerHTML = `<option value="">All areas</option>` + allAreas().map(a => `<option>${esc(a)}</option>`).join("");
+  $("#fArea").value = filter.area;
   renderChips(); renderProjects(); renderReels();
 }
 window.refreshSite = init; init();
