@@ -14,6 +14,7 @@
     $("#pThumbs").innerHTML = photos.map((u, i) => `<div class="athumb" style="background-image:url('${esc(u)}')"><button type="button" data-photo="${i}" aria-label="Remove photo">×</button></div>`).join("");
   }
   $("#pThumbs").onclick = e => { const i = e.target.dataset.photo; if (i === undefined) return; photos.splice(+i, 1); drawThumbs(); };
+  $("#pFind").oninput = e => { const q = e.target.value.toLowerCase(); document.querySelectorAll("#pAreas label").forEach(l => l.style.display = l.textContent.toLowerCase().includes(q) ? "" : "none"); };
   drawAreas([]);
 
   function route() {

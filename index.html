@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div id="site">
@@ -108,8 +108,9 @@
       <p><b>Our focus.</b> High-appreciation locations that grow with the city.</p>
     </div>
     <blockquote class="founder">
+      <img src="anil-kumar.jpeg" alt="Abothula Anil Kumar, Founder and CEO of Anil Estates" loading="lazy">
       “Our philosophy rests on two principles: uncompromising legal transparency and high-value appreciation for every client. We turn raw land into thriving communities in Visakhapatnam.”
-      <footer><b>Abothula Anil Kumar</b><br>Founder &amp; Managing Director</footer>
+      <footer><b>Abothula Anil Kumar</b><br>Founder &amp; CEO</footer>
     </blockquote>
   </div>
 
@@ -196,6 +197,11 @@
   <a class="fab wa" href="https://wa.me/918978954154" aria-label="Chat on WhatsApp">WhatsApp</a>
 </div>
 
+<div id="cartBar" class="cart" hidden>
+  <p id="cartText"></p>
+  <div><button class="btn btn-gold" id="cartAsk">Ask details on WhatsApp</button><button class="btn btn-line" id="cartVisit">Plan visit</button><button class="btn btn-line" id="cartClear">Clear</button></div>
+</div>
+
 <!-- Chatbot -->
 <button class="chat-open" id="chatOpen" aria-label="Open chat">Chat with us</button>
 <section class="chat" id="chat" aria-label="Chat assistant" hidden>
@@ -223,7 +229,7 @@
           <h3 id="pTitle">Add a project</h3><input type="hidden" id="pId">
           <label>Project name<input id="pName" required></label>
           <label>Type<select id="pType"></select></label>
-          <fieldset class="areas"><legend>Areas (tick one or more)</legend><div id="pAreas"></div></fieldset>
+          <fieldset class="areas"><legend>Areas (tick one or more)</legend><input id="pFind" type="search" placeholder="Search area"><div id="pAreas"></div></fieldset>
           <label>Other areas (separate with commas)<input id="pNewArea" placeholder="e.g. Gajuwaka, Kommadi"></label>
           <div class="row2"><label>Size<input id="pSize" placeholder="e.g. 150–300 sq. yds"></label><label>Price<input id="pPrice" placeholder="e.g. Starting ₹25 lakh"></label></div>
           <label>Highlight<input id="pTag" placeholder="e.g. RERA approved"></label>
@@ -259,8 +265,8 @@
   <div class="p-nav"><button class="btn btn-ghost" id="pPrev">Previous</button><button class="btn btn-gold" id="pVisit">Book a visit</button><button class="btn btn-ghost" id="pNext">Next</button></div>
 </div>
 
-<script src="data.js?v=2"></script>
-<script src="script.js?v=2"></script>
-<script src="admin.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="script.js?v=3"></script>
+<script src="admin.js?v=3"></script>
 </body>
 </html>

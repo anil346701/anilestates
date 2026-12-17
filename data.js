@@ -6,6 +6,7 @@ const CONFIG = {
   supabaseKey: "sb_publishable_mElDxBt2Faj-xO9raQvtDQ_kBgGQOUl"
 };
 /* ================================================== */
+const VIZAG_AREAS = ["Adavivaram", "Akkayyapalem", "Allipuram", "Anakapalle", "Anandapuram", "Arilova", "Asilmetta", "Atchutapuram", "Bheemili", "Bhogapuram", "Chinagadili", "Chinna Mushidiwada", "Chinna Waltair", "Daba Gardens", "Dondaparthy", "Duvvada", "Dwaraka Nagar", "Gajuwaka", "Gambheeram", "Gidijala", "Gopalapatnam", "Hanumanthawaka", "Isukathota", "Jagadamba", "Kailasapuram", "Kancharapalem", "Kapuluppada", "Kommadi", "Kothavalasa", "Kurmannapalem", "Lankelapalem", "Lawsons Bay Colony", "MVP Colony", "Maddilapalem", "Madhavadhara", "Madhurawada", "Malkapuram", "Marikavalasa", "Marripalem", "NAD Junction", "Narava", "PM Palem", "Parawada", "Peda Waltair", "Pedagantyada", "Pendurthi", "Ramnagar", "Resapuvanipalem", "Rushikonda", "Sabbavaram", "Sagar Nagar", "Seethammadhara", "Seethammapeta", "Sheela Nagar", "Simhachalam", "Siripuram", "Sontyam", "Sujatha Nagar", "Tagarapuvalasa", "Thatichetlapalem", "Vadlapudi", "Vepagunta", "Vizianagaram Road", "Yendada"];
 const LIVE = !!(CONFIG.supabaseUrl && CONFIG.supabaseKey);
 
 // Sample data, used only in demo mode (when Supabase is not set up)

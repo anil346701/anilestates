@@ -29,7 +29,7 @@ burger.onclick = () => { const o = menu.classList.toggle("open"); burger.setAttr
 menu.onclick = e => { if (e.target.tagName === "A") { menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } };
 
 /* Projects */
-const DEFAULT_AREAS = ["Bheemili", "Anandapuram", "Madhurawada", "Pendurthi"];
+const DEFAULT_AREAS = VIZAG_AREAS;
 const areasOf = p => String(p.area || "").split(",").map(a => a.trim()).filter(Boolean);
 const photosOf = p => String(p.image_url || "").split("|").filter(Boolean);
 const allAreas = () => [...new Set([...DEFAULT_AREAS, ...PROJECTS.flatMap(areasOf)])];
@@ -60,6 +60,7 @@ function renderProjects() {
         <div class="proj-act">
           <button class="btn btn-navy" data-visit="${esc(p.name)}">Book visit</button>
           <button class="btn btn-line" data-lead="${esc(p.name)}">Get details</button>
+          <button class="btn btn-gold" data-cart="${esc(p.name)}">${cart.includes(p.name) ? "✓ Selected" : "+ Select"}</button>
         </div>
       </div>
     </article>`).join("");
@@ -78,6 +79,38 @@ document.addEventListener("click", e => {
   const l = e.target.closest("[data-lead]");
   if (l) openChat("lead", l.dataset.lead);
 });
+
+/* Selected projects (cart) */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("ae_cart")) || []; } catch (e) {}
+function drawCart() {
+  try { localStorage.setItem("ae_cart", JSON.stringify(cart)); } catch (e) {}
+  $("#cartBar").hidden = !cart.length;
+  $("#cartText").textContent = `${cart.length} selected: ${cart.join(", ")}`;
+  document.querySelectorAll("[data-cart]").forEach(b => b.textContent = cart.includes(b.dataset.cart) ? "✓ Selected" : "+ Select");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-cart]"); if (!b) return;
+  const n = b.dataset.cart;
+  cart = cart.includes(n) ? cart.filter(x => x !== n) : [...cart, n];
+  drawCart();
+});
+$("#cartAsk").onclick = () => window.open(wa(`Hi Anil Estates, please send me details of: ${cart.join(", ")}.`), "_blank");
+$("#cartVisit").onclick = () => {
+  const s = $("#visitProject"), all = cart.join(", ");
+  if (![...s.options].some(o => o.value === all)) s.add(new Option(all, all));
+  s.value = all; $("#visit").scrollIntoView();
+};
+$("#cartClear").onclick = () => { cart = []; drawCart(); };
+
+/* Auto-slide project photos; pauses while the visitor touches them */
+const held = new WeakMap();
+["pointerdown", "touchstart", "touchmove"].forEach(t => document.addEventListener(t, e => { const g = e.target.closest?.(".gal"); if (g) held.set(g, Date.now()); }, { passive: true }));
+setInterval(() => document.querySelectorAll(".gal").forEach(g => {
+  const n = g.children.length, w = g.clientWidth, r = g.getBoundingClientRect();
+  if (n < 2 || !w || r.bottom < 0 || r.top > innerHeight || Date.now() - (held.get(g) || 0) < 6000) return;
+  g.scrollTo({ left: ((Math.round(g.scrollLeft / w) + 1) % n) * w, behavior: "smooth" });
+}), 3000);
 
 /* Reviews */
 $("#reviewGrid").innerHTML = REVIEWS.map(r => `
@@ -153,7 +186,7 @@ function startLead(project) {
 }
 function askArea() {
   say("Which area do you prefer?");
-  options([...allAreas(), "Any area"].map(a => [a, () => { lead.area = a; askBudget(); }]));
+  options(["Bheemili", "Anandapuram", "Madhurawada", "Pendurthi", "Gajuwaka", "Any area"].map(a => [a, () => { lead.area = a; askBudget(); }]));
 }
 function askBudget() {
   say("What is your approximate budget?");
@@ -232,5 +265,6 @@ async function init() {
   $("#fArea").innerHTML = `<option value="">All areas</option>` + allAreas().map(a => `<option>${esc(a)}</option>`).join("");
   $("#fArea").value = filter.area;
   renderChips(); renderProjects(); renderReels();
+  cart = cart.filter(n => PROJECTS.some(p => p.name === n)); drawCart();
 }
 window.refreshSite = init; init();

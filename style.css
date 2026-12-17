@@ -193,3 +193,13 @@ body.is-admin{background:#f3f5f8}
 .thumbs .athumb{position:relative;width:72px;height:72px}
 .thumbs button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:#b3261e;color:#fff;cursor:pointer}
 .a-bar .btn-line{color:var(--navy)}
+
+/* Selected projects, founder photo, area list */
+.founder img{display:block;width:160px;height:160px;border-radius:50%;object-fit:cover;object-position:50% 58%;margin:0 auto 1rem}
+.areas div{max-height:220px;overflow-y:auto;margin-top:.5rem}
+.proj-act{flex-wrap:wrap}
+.cart{position:fixed;left:.6rem;right:.6rem;bottom:calc(5rem + env(safe-area-inset-bottom));z-index:30;background:var(--navy);color:#fff;border-radius:12px;padding:.7rem;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:640px;margin:auto}
+.cart[hidden],body.is-admin .cart{display:none}
+.cart p{margin:0 0 .5rem;font-size:.9rem;max-height:2.8em;overflow:auto}
+.cart div{display:flex;gap:.4rem;flex-wrap:wrap}
+.cart .btn{padding:.45em .8em;font-size:.85rem}
