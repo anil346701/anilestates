@@ -62,6 +62,7 @@ const store = (() => {
       if (o.id) { const i = all.findIndex(x => x.id === o.id); all[i] = { ...all[i], ...o }; } else all.unshift({ ...o, id: "l" + Date.now() });
       put(t, all);
     },
+    api,
     async addLead(d) {
       const row = { name: d.name, phone: d.phone, type: d.type, details: Object.entries(d).filter(([k]) => !["name", "phone", "type", "page", "time"].includes(k)).map(([k, v]) => `${k}: ${v}`).join(", ") };
       await api("/rest/v1/leads", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });

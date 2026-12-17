@@ -249,7 +249,19 @@
         </form>
         <div id="pList"></div>
       </section>
-      <section id="tabLeads" hidden><div id="lList"></div></section>
+      <section id="tabLeads" hidden>
+        <form class="card form" id="uForm" style="padding:1rem">
+          <h3>Team logins (5 members)</h3>
+          <label>Name<input id="uName" required></label>
+          <label>Email<input id="uEmail" type="email" autocomplete="off" required></label>
+          <label>Password (8 or more characters)<input id="uPass" type="text" minlength="8" autocomplete="off" required></label>
+          <button class="btn btn-navy">Create login</button>
+          <p class="msg" id="uMsg" role="status"></p>
+        </form>
+        <div id="uList"></div>
+        <h3>Team leads</h3><p><a href="leads.html">Filter and download team leads</a></p><div id="tList"></div>
+        <h3>Website enquiries</h3><div id="lList"></div>
+      </section>
       <section id="tabVideos" hidden>
         <form class="card form" id="vForm">
           <h3 id="vTitleH">Add a video</h3><input type="hidden" id="vId">
@@ -274,8 +286,8 @@
   <div class="p-nav"><button class="btn btn-ghost" id="pPrev">Previous</button><button class="btn btn-gold" id="pVisit">Book a visit</button><button class="btn btn-ghost" id="pNext">Next</button></div>
 </div>
 
-<script src="data.js?v=5"></script>
+<script src="data.js?v=6"></script>
 <script src="script.js?v=5"></script>
-<script src="admin.js?v=5"></script>
+<script src="admin.js?v=6"></script>
 </body>
 </html>

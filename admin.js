@@ -42,7 +42,7 @@
     document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
     $("#tabProjects").hidden = b.dataset.tab !== "projects"; $("#tabVideos").hidden = b.dataset.tab !== "videos";
     $("#tabLeads").hidden = b.dataset.tab !== "leads";
-    if (b.dataset.tab === "leads") showLeads();
+    if (b.dataset.tab === "leads") { showLeads(); showTeam(); }
   });
 
   const row = (t, sub, img, tbl, id) => `<div class="arow"><div class="athumb" style="${img ? `background-image:url('${esc(img)}')` : ""}"></div><div><b>${esc(t)}</b><br><small>${esc(sub)}</small></div><div class="aact"><button class="btn btn-line" data-edit="${tbl}:${esc(id)}">Edit</button><button class="btn btn-del" data-del="${tbl}:${esc(id)}">Delete</button></div></div>`;
@@ -63,6 +63,38 @@
       box.innerHTML = L.map(l => `<div class="card lead-row"><b>${esc(l.name || "")}</b> · <a href="tel:${esc(l.phone || "")}">${esc(l.phone || "")}</a><br><small>${esc(l.type || "")} · ${new Date(l.created_at).toLocaleString("en-IN")}</small><br>${esc(l.details || "")}</div>`).join("") || "No leads yet.";
     } catch (err) { box.textContent = "Could not load leads: " + err.message; }
   }
+
+  async function showTeam() {
+    try {
+      const M = await store.api("/rest/v1/lead_members?select=*&order=slot");
+      const names = Object.fromEntries(M.map(m => [m.email, m.name]));
+      $("#uList").innerHTML = M.map(m => `<div class="card lead-row"><b>${esc(m.name)}</b><br>${esc(m.email)} <button class="btn btn-del" data-member="${m.slot}">Remove</button></div>`).join("");
+      const T = await store.api("/rest/v1/staff_leads?select=*&order=created_at.desc&limit=1000");
+      $("#tList").innerHTML = `<p><b>Showing ${T.length}</b></p>` + T.map(l => `<div class="card lead-row"><b>${esc(l.name)}</b> · <a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><br>${esc(l.remarks || "")}<br><small>${new Date(l.created_at).toLocaleString("en-IN")} · ${esc(names[l.uploaded_by] || l.uploaded_by)}</small></div>`).join("");
+    } catch (err) { $("#tList").textContent = "Could not load team data: " + err.message; }
+  }
+  $("#uForm").onsubmit = async e => {
+    e.preventDefault();
+    const name = $("#uName").value.trim(), email = $("#uEmail").value.trim().toLowerCase();
+    try {
+      const used = (await store.api("/rest/v1/lead_members?select=slot,email"));
+      if (used.some(m => m.email === email)) throw new Error("This member is already added.");
+      const slot = [1, 2, 3, 4, 5].find(n => !used.some(m => m.slot === n));
+      if (!slot) throw new Error("All 5 places are used. Remove a member first.");
+      const r = await fetch(CONFIG.supabaseUrl + "/auth/v1/signup", { method: "POST", headers: { apikey: CONFIG.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ email, password: $("#uPass").value }) });
+      const d = await r.json(), exists = /already/i.test(JSON.stringify(d));
+      if (!r.ok && !exists) throw new Error(d.msg || d.message || "Could not create the login.");
+      await store.api("/rest/v1/lead_members", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify({ slot, email, name }) });
+      $("#uForm").reset(); await showTeam();
+      flash("#uMsg", exists ? "Member added. This email already had a login, so its old password still applies." : "Login created.", true);
+    } catch (err) { flash("#uMsg", err.message, false); }
+  };
+  $("#uList").onclick = async e => {
+    const b = e.target.closest("[data-member]"); if (!b) return;
+    if (!b.dataset.arm) { b.dataset.arm = "1"; b.textContent = "Tap again to remove"; return; }
+    try { await store.api("/rest/v1/lead_members?slot=eq." + b.dataset.member, { method: "DELETE" }); await showTeam(); }
+    catch (err) { flash("#uMsg", err.message, false); }
+  };
 
   function shrink(file, max = 1000) {
     return new Promise((res, rej) => {
