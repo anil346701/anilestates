@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Anil Estates – Team Leads</title>
+<style>
+body{margin:0;background:#f1f0ff;color:#14163a;font:16px system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:14px}
+h1{font-size:1.3rem}
+form,.box{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;overflow-wrap:anywhere}
+input,textarea,select,button{box-sizing:border-box;width:100%;font:inherit;padding:12px;margin:5px 0;border:1px solid #ccc8ec;border-radius:12px}
+button{background:#2b2f77;color:#fff;border:0;font-weight:700}
+[hidden]{display:none}
+</style></head><body><main>
+<h1>Team Leads</h1>
+<form id="login"><input id="email" type="email" placeholder="Email" required><input id="pass" type="password" placeholder="Password" required><button>Log in</button></form>
+<div id="app" hidden>
+  <form id="add"><input id="phone" type="tel" inputmode="numeric" placeholder="Mobile number" required><input id="name" placeholder="Name" required><textarea id="remarks" rows="3" placeholder="Remarks"></textarea><button id="save">Save lead</button></form>
+  <div class="box"><label>Date<input id="date" type="date"></label><select id="who" hidden></select><b id="count"></b><button id="all" type="button">Show all dates</button><button id="down" type="button" hidden>Download (Excel/CSV)</button></div>
+  <div id="list"></div>
+  <button id="out" type="button">Log out</button>
+</div>
+<p id="msg" role="status"></p>
+</main>
+<script>
+const URL_ = "https://arzblfpwwpjdkowcskxd.supabase.co", KEY = "sb_publishable_mElDxBt2Faj-xO9raQvtDQ_kBgGQOUl";
+const ADMIN = "abothulaanilkumar@gmail.com";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const day = t => new Date(t).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+const say = t => $("msg").textContent = t;
+let S = null, L = [], team = {};
+try { S = JSON.parse(localStorage.getItem("ae_team")); } catch (e) {}
+
+async function auth(type, body) {
+  const r = await fetch(`${URL_}/auth/v1/token?grant_type=${type}`, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) { if (type === "refresh_token") out(); throw new Error(type === "password" ? "Wrong email or password." : "Please log in again."); }
+  const d = await r.json();
+  S = { token: d.access_token, refresh: d.refresh_token, email: d.user.email.toLowerCase(), exp: Date.now() + (d.expires_in - 60) * 1000 };
+  localStorage.setItem("ae_team", JSON.stringify(S));
+}
+async function api(path, opt = {}) {
+  if (Date.now() > S.exp) await auth("refresh_token", { refresh_token: S.refresh });
+  const r = await fetch(`${URL_}/rest/v1/${path}`, { ...opt, headers: { apikey: KEY, Authorization: "Bearer " + S.token, "Content-Type": "application/json", Prefer: "return=minimal" } });
+  const t = await r.text(); if (!r.ok) throw new Error(t); return t ? JSON.parse(t) : null;
+}
+const shown = () => L.filter(l => (!$("date").value || day(l.created_at) === $("date").value) && (!$("who").value || l.uploaded_by === $("who").value));
+function draw() {
+  const a = shown();
+  $("count").textContent = `Showing ${a.length} · Total ${L.length}`;
+  $("list").innerHTML = a.map(l => `<div class="box"><b>${esc(l.name)}</b> · <a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><br>${esc(l.remarks)}<br><small>${day(l.created_at)} · ${esc(team[l.uploaded_by] || l.uploaded_by)}</small></div>`).join("") || "<p>No leads.</p>";
+}
+async function load() {
+  $("login").hidden = true; $("app").hidden = false;
+  const boss = S.email === ADMIN;
+  (await api("lead_members?select=email,name")).forEach(m => team[m.email] = m.name);
+  if (!boss && !team[S.email]) { out(); throw new Error("This email is not one of the 5 members."); }
+  $("who").hidden = $("down").hidden = !boss;
+  $("who").innerHTML = `<option value="">All members</option>` + Object.entries(team).map(([e, n]) => `<option value="${esc(e)}">${esc(n)}</option>`).join("");
+  L = [];
+  for (let from = 0, page; !from || page.length === 1000; from += 1000) {
+    page = await api(`staff_leads?select=*&order=created_at.desc&limit=1000&offset=${from}`);
+    L.push(...page);
+  }
+  draw();
+}
+function out() { S = null; L = []; localStorage.removeItem("ae_team"); $("list").innerHTML = ""; $("app").hidden = true; $("login").hidden = false; }
+$("login").onsubmit = async e => {
+  e.preventDefault(); say("Signing in…");
+  try { await auth("password", { email: $("email").value.trim(), password: $("pass").value }); $("pass").value = ""; $("date").value = day(Date.now()); await load(); say(""); } catch (x) { say(x.message); }
+};
+$("add").onsubmit = async e => {
+  e.preventDefault();
+  const phone = $("phone").value.replace(/\D/g, "").slice(-10);
+  if (!/^[6-9]\d{9}$/.test(phone)) return say("Enter a valid 10-digit mobile number.");
+  $("save").disabled = true; say("Saving…");
+  try {
+    await api("staff_leads", { method: "POST", body: JSON.stringify({ phone, name: $("name").value.trim(), remarks: $("remarks").value.trim() }) });
+    $("add").reset(); $("date").value = day(Date.now()); say("Saved."); await load();
+  } catch (x) { say("Could not save: " + x.message); }
+  $("save").disabled = false;
+};
+$("date").onchange = $("who").onchange = draw;
+$("all").onclick = () => { $("date").value = ""; draw(); };
+$("out").onclick = out;
+$("down").onclick = () => {
+  const cell = v => `"${String(v ?? "").replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+  const rows = [["Date", "Name", "Mobile", "Remarks", "Added by"], ...shown().map(l => [day(l.created_at), l.name, l.phone, l.remarks, team[l.uploaded_by] || l.uploaded_by])];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map(r => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
+  a.download = `leads-${$("date").value || "all"}.csv`; a.click();
+};
+if (S) { $("date").value = day(Date.now()); load().catch(x => say(x.message)); }
+</script></body></html>
