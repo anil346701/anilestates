@@ -41,6 +41,8 @@
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
     document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
     $("#tabProjects").hidden = b.dataset.tab !== "projects"; $("#tabVideos").hidden = b.dataset.tab !== "videos";
+    $("#tabLeads").hidden = b.dataset.tab !== "leads";
+    if (b.dataset.tab === "leads") showLeads();
   });
 
   const row = (t, sub, img, tbl, id) => `<div class="arow"><div class="athumb" style="${img ? `background-image:url('${esc(img)}')` : ""}"></div><div><b>${esc(t)}</b><br><small>${esc(sub)}</small></div><div class="aact"><button class="btn btn-line" data-edit="${tbl}:${esc(id)}">Edit</button><button class="btn btn-del" data-del="${tbl}:${esc(id)}">Delete</button></div></div>`;
@@ -52,6 +54,14 @@
     const cur = $("#vProject").value;
     $("#vProject").innerHTML = `<option value="">Not linked to a project</option>` + P.map(p => `<option>${esc(p.name)}</option>`).join(""); $("#vProject").value = cur;
     if (window.refreshSite) window.refreshSite();
+  }
+
+  async function showLeads() {
+    const box = $("#lList"); box.textContent = "Loading…";
+    try {
+      const L = await store.list("leads");
+      box.innerHTML = L.map(l => `<div class="card lead-row"><b>${esc(l.name || "")}</b> · <a href="tel:${esc(l.phone || "")}">${esc(l.phone || "")}</a><br><small>${esc(l.type || "")} · ${new Date(l.created_at).toLocaleString("en-IN")}</small><br>${esc(l.details || "")}</div>`).join("") || "No leads yet.";
+    } catch (err) { box.textContent = "Could not load leads: " + err.message; }
   }
 
   function shrink(file, max = 1000) {

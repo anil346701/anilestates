@@ -18,7 +18,7 @@ const validPhone = p => /^[6-9]\d{9}$/.test(p.replace(/\D/g, "").slice(-10)) && 
 function sendLead(data) {
   data.time = new Date().toLocaleString("en-IN");
   data.page = location.href;
-  if (!CONFIG.leadUrl) return Promise.resolve(false);
+  if (!CONFIG.leadUrl) return store.addLead(data).then(() => true).catch(() => false);
   return fetch(CONFIG.leadUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(data) })
     .then(() => true).catch(() => false);
 }
@@ -112,6 +112,16 @@ setInterval(() => document.querySelectorAll(".gal").forEach(g => {
   g.scrollTo({ left: ((Math.round(g.scrollLeft / w) + 1) % n) * w, behavior: "smooth" });
 }), 3000);
 
+/* Auto-scroll the video row */
+let reelHeld = 0;
+["pointerdown", "touchstart", "touchmove", "wheel"].forEach(t => $("#reelRow").addEventListener(t, () => reelHeld = Date.now(), { passive: true }));
+setInterval(() => {
+  const r = $("#reelRow"), c = r.firstElementChild;
+  if (!c || Date.now() - reelHeld < 6000 || !$("#player").hidden) return;
+  const end = r.scrollLeft + r.clientWidth >= r.scrollWidth - 5;
+  r.scrollTo({ left: end ? 0 : r.scrollLeft + c.offsetWidth + 16, behavior: "smooth" });
+}, 2500);
+
 /* Reviews */
 $("#reviewGrid").innerHTML = REVIEWS.map(r => `
   <figure class="review" style="margin:0">
@@ -131,7 +141,7 @@ function handleForm(formId, msgId, type, after) {
     if (!validPhone(d.phone || "")) { f.phone.classList.add("bad"); msg.className = "msg err"; msg.textContent = "Please enter a valid 10-digit mobile number."; return; }
     d.type = type; if (d.pickup) d.pickup = "Yes";
     if (after) after(d);
-    await sendLead(d);
+    if (!(await sendLead(d))) { msg.className = "msg err"; msg.textContent = "Sorry, we could not save this. Please call or WhatsApp 8978954154."; return; }
     msg.className = "msg ok";
     msg.textContent = type === "Site visit" ? "Thank you. We will confirm your visit on WhatsApp shortly." : "Thank you. Our team will call you soon.";
     f.reset();
@@ -234,7 +244,7 @@ function renderReels() {
   $("#noReels").hidden = VIDEOS.length > 0;
   $("#reelRow").innerHTML = VIDEOS.map((v, i) => {
     const id = ytId(v.video_url);
-    const media = id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : `<video src="${esc(v.video_url)}#t=0.1" muted playsinline preload="metadata"></video>`;
+    const media = id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">` : `<video src="${esc(v.video_url)}" muted autoplay loop playsinline preload="metadata"></video>`;
     return `<button class="reel" data-reel="${i}" aria-label="Play ${esc(v.title)}">${media}<span class="play">▶</span><span class="rt">${esc(v.title)}</span></button>`;
   }).join("");
 }

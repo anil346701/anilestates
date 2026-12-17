@@ -24,11 +24,25 @@ const SAMPLE_VIDEOS = typeof DEMO_CLIP !== "undefined" ? [
 /* Data layer: Supabase when configured, otherwise browser storage (demo) */
 const store = (() => {
   let session = null;
-  try { session = JSON.parse(localStorage.getItem("ae_session")); if (session && session.exp < Date.now()) session = null; } catch (e) {}
+  try { session = JSON.parse(localStorage.getItem("ae_session")); if (session && session.exp < Date.now() && !session.refresh) session = null; } catch (e) {}
   const seeds = { projects: SAMPLE_PROJECTS, videos: SAMPLE_VIDEOS };
   const ls = (t) => { try { const v = JSON.parse(localStorage.getItem("ae_" + t)); if (Array.isArray(v)) return v.filter(x => !String(x.video_url || "").startsWith("blob:")); } catch (e) {} return seeds[t].slice(); };
   const put = (t, v) => { try { localStorage.setItem("ae_" + t, JSON.stringify(v)); } catch (e) { throw new Error("Browser storage is full. Use a smaller photo."); } };
+  const keep = d => {
+    session = { token: d.access_token, refresh: d.refresh_token, exp: Date.now() + d.expires_in * 1000 - 60000 };
+    try { localStorage.setItem("ae_session", JSON.stringify(session)); } catch (e) {}
+  };
+  const renew = async () => {
+    const r = await fetch(CONFIG.supabaseUrl + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: CONFIG.supabaseKey, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: session.refresh }) });
+    if (r.ok) return keep(await r.json());
+    session = null; try { localStorage.removeItem("ae_session"); } catch (e) {}
+    throw new Error("Your login expired. Refresh the page and log in again.");
+  };
   const api = async (path, opt = {}) => {
+    if (session && session.exp < Date.now() && !path.startsWith("/auth/")) {
+      if (session.refresh) await renew();
+      else { session = null; try { localStorage.removeItem("ae_session"); } catch (e) {} throw new Error("Your login expired. Refresh the page and log in again."); }
+    }
     const h = { apikey: CONFIG.supabaseKey, ...(opt.headers || {}) };
     if (session) h.Authorization = "Bearer " + session.token;
     else if (!CONFIG.supabaseKey.startsWith("sb_")) h.Authorization = "Bearer " + CONFIG.supabaseKey;
@@ -48,6 +62,10 @@ const store = (() => {
       if (o.id) { const i = all.findIndex(x => x.id === o.id); all[i] = { ...all[i], ...o }; } else all.unshift({ ...o, id: "l" + Date.now() });
       put(t, all);
     },
+    async addLead(d) {
+      const row = { name: d.name, phone: d.phone, type: d.type, details: Object.entries(d).filter(([k]) => !["name", "phone", "type", "page", "time"].includes(k)).map(([k, v]) => `${k}: ${v}`).join(", ") };
+      await api("/rest/v1/leads", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "return=minimal" }, body: JSON.stringify(row) });
+    },
     async remove(t, id) { if (LIVE) return api(`/rest/v1/${t}?id=eq.${id}`, { method: "DELETE" }); put(t, ls(t).filter(x => x.id !== id)); },
     async upload(file, kind) {
       if (LIVE) {
@@ -61,7 +79,7 @@ const store = (() => {
     async login(email, pw) {
       if (LIVE) {
         const d = await api("/auth/v1/token?grant_type=password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password: pw }) });
-        session = { token: d.access_token, exp: Date.now() + d.expires_in * 1000 - 60000 };
+        keep(d); return;
       } else { if (pw !== "admin123") throw new Error("Wrong password."); session = { token: "demo", exp: Date.now() + 36e5 }; }
       try { localStorage.setItem("ae_session", JSON.stringify(session)); } catch (e) {}
     },

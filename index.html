@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0b2a4a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div id="site">
@@ -23,6 +23,7 @@
     <a href="#about">About</a>
     <a href="#reviews">Reviews</a>
     <a href="#contact">Contact</a>
+    <a href="#admin">🔐 Admin</a>
   </nav>
   <a class="btn btn-gold nav-call" href="tel:8978954154">Call 89789 54154</a>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
@@ -187,6 +188,11 @@
   </div>
 </section>
 
+<section class="banks" aria-label="Banking partners">
+  <h3>Our banking partners</h3>
+  <div class="marquee"><div><span class="bank"><img src="bank-sbi.png" alt="" onerror="this.remove()">SBI</span><span class="bank"><img src="bank-hdfc.png" alt="" onerror="this.remove()">HDFC Bank</span><span class="bank"><img src="bank-axis.png" alt="" onerror="this.remove()">Axis Bank</span><span class="bank"><img src="bank-union.png" alt="" onerror="this.remove()">Union Bank</span><span class="bank"><img src="bank-canara.png" alt="" onerror="this.remove()">Canara Bank</span><span class="bank"><img src="bank-lic.png" alt="" onerror="this.remove()">LIC HFL</span><span class="bank"><img src="bank-pnb.png" alt="" onerror="this.remove()">PNB</span></div><div aria-hidden="true"><span class="bank"><img src="bank-sbi.png" alt="" onerror="this.remove()">SBI</span><span class="bank"><img src="bank-hdfc.png" alt="" onerror="this.remove()">HDFC Bank</span><span class="bank"><img src="bank-axis.png" alt="" onerror="this.remove()">Axis Bank</span><span class="bank"><img src="bank-union.png" alt="" onerror="this.remove()">Union Bank</span><span class="bank"><img src="bank-canara.png" alt="" onerror="this.remove()">Canara Bank</span><span class="bank"><img src="bank-lic.png" alt="" onerror="this.remove()">LIC HFL</span><span class="bank"><img src="bank-pnb.png" alt="" onerror="this.remove()">PNB</span></div></div>
+</section>
+
 <footer class="foot">
   <p>© 2026 Anil Estates. All rights reserved. ISO 9001:2015 certified · RERA approved projects</p>
   <p><a class="adm" href="#admin">Admin</a></p>
@@ -201,6 +207,8 @@
   <p id="cartText"></p>
   <div><button class="btn btn-gold" id="cartAsk">Ask details on WhatsApp</button><button class="btn btn-line" id="cartVisit">Plan visit</button><button class="btn btn-line" id="cartClear">Clear</button></div>
 </div>
+
+<nav class="dock" aria-label="Quick"><a href="#top"><i>🏠</i>Home</a><a href="#projects"><i>🏢</i>Projects</a><a href="#reels"><i>🎬</i>Videos</a><a href="#visit"><i>📅</i>Visit</a><a href="#admin"><i>🔐</i>Admin</a></nav>
 
 <!-- Chatbot -->
 <button class="chat-open" id="chatOpen" aria-label="Open chat">Chat with us</button>
@@ -223,7 +231,7 @@
       <p class="msg" id="aLoginMsg" role="status"></p>
     </form>
     <div id="aPanel" hidden>
-      <div class="chips"><button class="chip" data-tab="projects" aria-pressed="true">Projects</button><button class="chip" data-tab="videos" aria-pressed="false">Videos</button></div>
+      <div class="chips"><button class="chip" data-tab="projects" aria-pressed="true">Projects</button><button class="chip" data-tab="videos" aria-pressed="false">Videos</button><button class="chip" data-tab="leads" aria-pressed="false">Leads</button></div>
       <section id="tabProjects">
         <form class="card form" id="pForm">
           <h3 id="pTitle">Add a project</h3><input type="hidden" id="pId">
@@ -241,6 +249,7 @@
         </form>
         <div id="pList"></div>
       </section>
+      <section id="tabLeads" hidden><div id="lList"></div></section>
       <section id="tabVideos" hidden>
         <form class="card form" id="vForm">
           <h3 id="vTitleH">Add a video</h3><input type="hidden" id="vId">
@@ -265,8 +274,8 @@
   <div class="p-nav"><button class="btn btn-ghost" id="pPrev">Previous</button><button class="btn btn-gold" id="pVisit">Book a visit</button><button class="btn btn-ghost" id="pNext">Next</button></div>
 </div>
 
-<script src="data.js?v=3"></script>
-<script src="script.js?v=3"></script>
-<script src="admin.js?v=3"></script>
+<script src="data.js?v=5"></script>
+<script src="script.js?v=5"></script>
+<script src="admin.js?v=5"></script>
 </body>
 </html>
