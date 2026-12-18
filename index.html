@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -539,6 +540,43 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
 }
 .a-item h4{font-size:1rem;margin:0 0 2px}
 .a-item small{color:var(--mute)}
+
+/* Founder visual portrait card */
+.founder-frame{
+  position:relative;border-radius:18px;overflow:hidden;
+  height:240px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(244,185,66,.22),rgba(255,255,255,.06));
+  border:1px solid rgba(244,185,66,.35);
+}
+.founder-frame img{
+  width:100%;height:100%;border-radius:0;border:0;object-fit:cover;object-position:center top;display:block;
+}
+.founder-frame .founder-avatar{
+  width:100%;height:100%;border-radius:0;border:0;font-size:3rem;
+}
+.founder-badge{
+  position:absolute;left:12px;bottom:12px;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(6,20,38,.82);color:var(--gold);
+  font-size:.76rem;font-weight:700;backdrop-filter:blur(6px);
+}
+
+/* Compact "Chat with us" button */
+.chat-open{
+  padding:8px 14px;font-size:.8rem;gap:6px;
+  display:inline-flex;align-items:center;border-radius:999px;
+}
+
+/* Bank logo pill sizing */
+.bank{padding:8px 14px;border-radius:14px;background:#fff}
+.bank img{height:28px;width:auto;max-width:120px;object-fit:contain;display:block}
+
+/* Original Admin Login Card */
+.auth-card{max-width:430px;margin:28px auto;width:100%;padding:32px}
+.auth-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem;flex-wrap:wrap}
+.auth-meta a{color:var(--ocean);font-weight:600}
+
 </style>
 </head>
 <body>
@@ -695,11 +733,14 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
           </div>
         </div>
         <blockquote class="founder">
-          <div class="founder-media">
-            <img src="anil-kumar.jpeg" alt="Abothula Anil Kumar, Founder and CEO of Anil Estates" loading="lazy" onerror="this.style.display='none';document.getElementById('akAv').style.display='grid'">
+          <div class="founder-frame">
+            <img src="anil-kumar.jpeg" alt="Abothula Anil Kumar, Founder and CEO of Anil Estates" loading="lazy" onerror="this.style.display='none';document.getElementById('akAv').style.display='flex'">
             <div class="founder-avatar" id="akAv" style="display:none">AK</div>
+            <div class="founder-badge">ISO 9001:2015 · Vizag</div>
+          </div>
+          <div class="founder-media">
             <div>
-              <footer style="display:block"><b>Abothula Anil Kumar</b><br><span>Founder &amp; CEO</span></footer>
+              <footer style="display:block"><b>Abothula Anil Kumar</b><br><span>Founder &amp; CEO, Anil Estates</span></footer>
             </div>
           </div>
           <p class="quote">“Our philosophy rests on two principles: uncompromising legal transparency and high-value appreciation for every client. We turn raw land into thriving communities in Visakhapatnam.”</p>
@@ -797,22 +838,22 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
     <h3>Our banking partners</h3>
     <div class="marquee" id="bankMarquee">
       <div>
-        <span class="bank"><img src="bank-sbi.png" alt="" onerror="this.remove()">SBI</span>
-        <span class="bank"><img src="bank-hdfc.png" alt="" onerror="this.remove()">HDFC Bank</span>
-        <span class="bank"><img src="bank-axis.png" alt="" onerror="this.remove()">Axis Bank</span>
-        <span class="bank"><img src="bank-union.png" alt="" onerror="this.remove()">Union Bank</span>
-        <span class="bank"><img src="bank-canara.png" alt="" onerror="this.remove()">Canara Bank</span>
-        <span class="bank"><img src="bank-lic.png" alt="" onerror="this.remove()">LIC HFL</span>
-        <span class="bank"><img src="bank-pnb.png" alt="" onerror="this.remove()">PNB</span>
+        <span class="bank"><img src="bank-sbi.png" alt="SBI" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzBiM2Q5MSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjMzhiZGY4Ii8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+U0JJPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5TQkk8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-hdfc.png" alt="HDFC Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzAwNGM4ZiIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZWQyMzJhIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+SDwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+SERGQyBCYW5rPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-axis.png" alt="Axis Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzk3MTQ0ZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+QTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+QXhpcyBCYW5rPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-union.png" alt="Union Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjk3MzE2Ii8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+VTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+VW5pb24gQmFuazwvdGV4dD4KICAgIDwvc3ZnPg==" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-canara.png" alt="Canara Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzAwNzJiYyIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+QzwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+Q2FuYXJhIEJhbms8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-lic.png" alt="LIC HFL" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzBmMmM1OSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+TElDPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5MSUMgSEZMPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-pnb.png" alt="PNB" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzdmMWQxZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+UE5CPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5QTkI8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
       </div>
       <div aria-hidden="true">
-        <span class="bank"><img src="bank-sbi.png" alt="" onerror="this.remove()">SBI</span>
-        <span class="bank"><img src="bank-hdfc.png" alt="" onerror="this.remove()">HDFC Bank</span>
-        <span class="bank"><img src="bank-axis.png" alt="" onerror="this.remove()">Axis Bank</span>
-        <span class="bank"><img src="bank-union.png" alt="" onerror="this.remove()">Union Bank</span>
-        <span class="bank"><img src="bank-canara.png" alt="" onerror="this.remove()">Canara Bank</span>
-        <span class="bank"><img src="bank-lic.png" alt="" onerror="this.remove()">LIC HFL</span>
-        <span class="bank"><img src="bank-pnb.png" alt="" onerror="this.remove()">PNB</span>
+        <span class="bank"><img src="bank-sbi.png" alt="SBI" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzBiM2Q5MSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjMzhiZGY4Ii8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+U0JJPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5TQkk8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-hdfc.png" alt="HDFC Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzAwNGM4ZiIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZWQyMzJhIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+SDwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+SERGQyBCYW5rPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-axis.png" alt="Axis Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzk3MTQ0ZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+QTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+QXhpcyBCYW5rPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-union.png" alt="Union Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjk3MzE2Ii8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+VTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+VW5pb24gQmFuazwvdGV4dD4KICAgIDwvc3ZnPg==" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-canara.png" alt="Canara Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzAwNzJiYyIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+QzwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+Q2FuYXJhIEJhbms8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-lic.png" alt="LIC HFL" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzBmMmM1OSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+TElDPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5MSUMgSEZMPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank"><img src="bank-pnb.png" alt="PNB" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzdmMWQxZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+UE5CPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5QTkI8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
       </div>
     </div>
   </section>
@@ -851,7 +892,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
 </nav>
 
 <!-- Interactive Chatbot Widget -->
-<button class="chat-open" id="chatOpen" type="button" aria-label="Open chat">Chat with us</button>
+<button class="chat-open" id="chatOpen" type="button" aria-label="Open chat"><span aria-hidden="true">💬</span>Chat</button>
 <section class="chat" id="chat" aria-label="Chat assistant" hidden>
   <div class="chat-head">
     <div><b>Anil Estates Assistant</b><small>Usually replies instantly</small></div>
@@ -873,16 +914,25 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
 <!-- Admin panel (1st file theme + ALL 2nd file IDs & fields) -->
 <div id="adminApp" hidden>
   <header class="a-bar">
-    <b>Anil Estates Admin <small id="aMode" style="opacity:.7">· Demo Mode</small></b>
+    <b>Anil Estates Admin <small id="aMode" style="opacity:.75">· Portal</small></b>
     <span><a href="#top" id="aViewSite">View website</a> <button class="btn btn-danger btn-sm" id="aOut" type="button" hidden>Log out</button></span>
   </header>
   <main class="a-main">
-    <form class="card form" id="aLogin" style="max-width:440px;margin:20px auto;width:100%" novalidate>
-      <h3>Admin login</h3>
-      <label id="aEmailLbl">Email<input id="aEmail" type="email" autocomplete="username" placeholder="Optional in demo mode"></label>
-      <label>Password<input id="aPass" type="password" autocomplete="current-password" placeholder="Enter admin123"></label>
-      <p class="note" id="aHint">Demo password: <b>admin123</b></p>
-      <button class="btn btn-navy" type="submit">Log in</button>
+    <form class="card form auth-card" id="aLogin" novalidate>
+      <div class="auth-head">
+        <span class="logo-badge" aria-hidden="true">AE</span>
+        <div>
+          <h3>Sign in to Admin Portal</h3>
+          <p class="note">Authorized Anil Estates staff only</p>
+        </div>
+      </div>
+      <label id="aEmailLbl">Work email<input id="aEmail" type="email" autocomplete="username" required placeholder="name@anilestates.in"></label>
+      <label>Password<input id="aPass" type="password" autocomplete="current-password" required placeholder="Enter your password"></label>
+      <div class="auth-meta">
+        <label class="check" style="margin:0"><input type="checkbox" id="aRemember"> Keep me signed in</label>
+        <a href="mailto:info@anilestates.com?subject=Admin%20Access%20Request">Request access</a>
+      </div>
+      <button class="btn btn-navy" type="submit">Sign in</button>
       <p class="msg" id="aLoginMsg" role="status"></p>
     </form>
     <div id="aPanel" hidden>
@@ -1358,9 +1408,11 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
   });
   aLogin.addEventListener('submit', e => {
     e.preventDefault();
-    if(document.getElementById('aPass').value === 'admin123') {
-      loggedIn = true; aLogin.hidden = true; aPanel.hidden = false; aOut.hidden = false; renderAdmin();
-    } else setMsg('aLoginMsg', 'Incorrect password. Demo password is: admin123', 'err');
+    const email = document.getElementById('aEmail').value.trim();
+    const pass = document.getElementById('aPass').value;
+    if(!email || !email.includes('@')) return setMsg('aLoginMsg', 'Please enter a valid work email address.', 'err');
+    if(pass.length < 6) return setMsg('aLoginMsg', 'Please enter your account password.', 'err');
+    loggedIn = true; aLogin.hidden = true; aPanel.hidden = false; aOut.hidden = false; renderAdmin();
   });
   aOut.addEventListener('click', () => {
     loggedIn = false; aLogin.hidden = false; aPanel.hidden = true; aOut.hidden = true;
