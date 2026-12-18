@@ -1,18 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Anil Estates – Plots, Villas & Apartments in Visakhapatnam (Vizag)</title>
+<title>Anil Estates – Plots, Villas &amp; Apartments in Visakhapatnam (Vizag)</title>
 <meta name="description" content="Anil Estates, ISO 9001:2015 certified real estate company in Visakhapatnam. RERA-approved plots, villas and apartments with clear titles. Plan a free site visit.">
 <meta name="theme-color" content="#061426">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
 <style>
-/* ===== DESIGN TOKENS (1ST FILE THEME) ===== */
+/* ===== DESIGN TOKENS ===== */
 :root{
   --navy-950:#061426;
   --navy-900:#0b2440;
@@ -75,7 +73,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .btn-sm{padding:8px 14px;font-size:.84rem}
 .btn-danger{background:var(--err-bg);color:var(--err-ink)}
 
-/* ===== 1. FLOATING PILL GLASSMORPHIC NAVBAR ===== */
+/* ===== 1. MODERN FLOATING PILL GLASSMORPHIC NAVBAR ===== */
 .nav-wrap{
   position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;z-index:80;
   display:flex;justify-content:center;padding:0 14px;pointer-events:none;
@@ -86,35 +84,34 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:8px 10px 8px 16px;
   border-radius:999px;
-  background:rgba(6,20,38,.74);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(244,185,66,.26);
-  box-shadow:0 16px 40px -12px rgba(6,20,38,.55), inset 0 1px 0 rgba(255,255,255,.12);
+  background:rgba(6,20,38,.76);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(244,185,66,.28);
+  box-shadow:0 16px 40px -12px rgba(6,20,38,.55), inset 0 1px 0 rgba(255,255,255,.14);
   color:#fff;
-  transition:background .25s ease,box-shadow .25s ease;
+  transition:background .25s ease,box-shadow .25s ease,transform .25s ease;
 }
-.nav.scrolled{background:rgba(6,20,38,.90);box-shadow:0 20px 48px -14px rgba(6,20,38,.7)}
+.nav.scrolled{background:rgba(6,20,38,.92);box-shadow:0 20px 48px -14px rgba(6,20,38,.72)}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:700;font-size:1.12rem;letter-spacing:.02em;color:#fff;white-space:nowrap}
 .logo-badge{
-  width:34px;height:34px;border-radius:10px;
+  width:36px;height:36px;border-radius:11px;
   background:linear-gradient(135deg,#f8cc6c,var(--gold-dark));
   display:grid;place-items:center;color:var(--navy-950);font-weight:800;font-size:.95rem;
   box-shadow:0 4px 12px rgba(244,185,66,.4);
 }
 .logo b{color:var(--gold)}
 
-.nav nav,.nav-links{display:flex;align-items:center;gap:4px;margin:0 auto}
-.nav nav a,.nav-links a{
-  padding:8px 13px;border-radius:999px;font-size:.88rem;font-weight:600;
-  color:rgba(255,255,255,.84);transition:background .2s,color .2s;white-space:nowrap;
+.nav nav{display:flex;align-items:center;gap:4px;margin:0 auto}
+.nav nav a{
+  padding:8px 14px;border-radius:999px;font-size:.88rem;font-weight:600;
+  color:rgba(255,255,255,.86);transition:background .2s,color .2s;white-space:nowrap;
 }
-.nav nav a:hover,.nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
-.nav nav a.active,.nav-links a.active{background:rgba(244,185,66,.2);color:var(--gold)}
+.nav nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav nav a.active{background:rgba(244,185,66,.22);color:var(--gold)}
 
 .nav-actions{display:flex;align-items:center;gap:8px}
 .nav-call{padding:10px 18px;font-size:.88rem}
 
-/* Burger Button */
 .burger{
   display:none;width:40px;height:40px;border-radius:50%;
   border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);
@@ -124,12 +121,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
 .burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
 
-/* Mobile Frosted-Glass Slide-Down Drawer */
 @media (max-width:960px){
   .nav nav#menu{
     position:fixed;top:calc(74px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:79;
-    background:rgba(6,20,38,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-    border:1px solid rgba(244,185,66,.28);border-radius:24px;padding:14px;
+    background:rgba(6,20,38,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    border:1px solid rgba(244,185,66,.3);border-radius:24px;padding:14px;
     display:grid;gap:6px;box-shadow:0 24px 60px -16px rgba(0,0,0,.65);
     transform:translateY(-16px);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease;
   }
@@ -152,7 +148,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     radial-gradient(820px 420px at 80% 24%,rgba(244,185,66,.24),transparent 65%),
     radial-gradient(640px 380px at 14% 72%,rgba(14,77,123,.55),transparent 65%),
     linear-gradient(160deg,var(--navy-950) 0%,var(--navy-900) 48%,var(--ocean) 100%);
-  padding:152px 0 110px;
+  padding:152px 0 112px;
 }
 .hero-in{position:relative;z-index:3;max-width:860px}
 .kicker{
@@ -162,13 +158,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   color:var(--gold);font-size:.86rem;font-weight:700;letter-spacing:.03em;margin:0 0 18px;
 }
 .hero h1{
-  color:#fff;font-size:clamp(2.35rem,6vw,4.5rem);font-weight:700;letter-spacing:-.03em;
+  color:#fff;font-size:clamp(2.35rem,6vw,4.45rem);font-weight:700;letter-spacing:-.03em;
   max-width:15ch;margin-bottom:18px;
 }
-.hero p.lead{font-size:clamp(1.04rem,2vw,1.24rem);color:rgba(255,255,255,.84);max-width:54ch;margin:0 0 28px}
-
-/* Modern Glass Search Bar */
-.search-bar,.search{
+.hero p.lead{font-size:clamp(1.04rem,2vw,1.24rem);color:rgba(255,255,255,.86);max-width:54ch;margin:0 0 28px}
+.search{
   display:grid;grid-template-columns:1fr 1fr auto;gap:10px;
   background:rgba(255,255,255,.12);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -176,18 +170,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   padding:10px;border-radius:20px;max-width:740px;
   box-shadow:0 20px 44px -18px rgba(0,0,0,.45);
 }
-.search-bar select,.search select{
+.search select{
   width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);
-  background:rgba(255,255,255,.94);color:var(--navy-950);font-weight:600;font-size:.94rem;cursor:pointer;
+  background:rgba(255,255,255,.95);color:var(--navy-950);font-weight:600;font-size:.94rem;cursor:pointer;
 }
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px;z-index:2;pointer-events:none}
 @media (max-width:680px){
   .hero{padding:124px 0 96px}
-  .search-bar,.search{grid-template-columns:1fr}
+  .search{grid-template-columns:1fr}
 }
 
-/* ===== 3. TRUST STRIP CARD ===== */
+/* ===== 3. TRUST STRIP ===== */
 .trust-wrap{position:relative;z-index:10;margin-top:-44px}
 .trust{
   display:grid;grid-template-columns:repeat(4,1fr);
@@ -221,7 +215,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .chip:hover{border-color:var(--ocean)}
 .chip[aria-pressed="true"]{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
 
-/* ===== PROJECT CARDS GRID ===== */
+/* ===== PROJECT CARDS ===== */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .grid.three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:820px){.grid.three{grid-template-columns:1fr}}
@@ -251,7 +245,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .p-actions .btn{flex:1}
 .empty{padding:28px;border:1.5px dashed var(--line);border-radius:var(--radius-lg);text-align:center;color:var(--mute)}
 
-/* ===== VIDEO REELS RAIL ===== */
+/* ===== VIDEO REELS ===== */
 .reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
 .reels::-webkit-scrollbar{height:6px}
 .reels::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
@@ -277,7 +271,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .rg3{background:linear-gradient(170deg,#1f6f64,#061426)}
 .rg4{background:linear-gradient(170deg,#4c4aa3,#061426)}
 
-/* ===== SPLIT LAYOUT & FORMS ===== */
+/* ===== SPLIT & FORMS ===== */
 .split{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:start}
 @media (max-width:860px){.split{grid-template-columns:1fr;gap:28px}}
 .ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
@@ -308,7 +302,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .msg.ok{display:block;background:var(--ok-bg);color:var(--ok-ink)}
 .msg.err{display:block;background:var(--err-bg);color:var(--err-ink)}
 
-/* ===== ABOUT, FOUNDER, WHY, TIMELINE, CORRIDORS ===== */
+/* ===== ABOUT & FOUNDER PORTRAIT CARD ===== */
 .mpf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 @media (max-width:640px){.mpf{grid-template-columns:1fr}}
 .mpf div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px}
@@ -317,19 +311,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 .founder{
   margin:0;background:linear-gradient(155deg,var(--navy-950),var(--ocean));
-  color:#fff;border-radius:var(--radius-xl);padding:34px;box-shadow:var(--shadow-lg);
+  color:#fff;border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(244,185,66,.22);
 }
-.founder-media{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.founder img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
-.founder-avatar{
-  width:76px;height:76px;border-radius:50%;
-  background:linear-gradient(135deg,#f8cc6c,var(--gold-dark));
-  color:var(--navy-950);font-family:var(--fh);font-weight:800;font-size:1.5rem;
-  display:grid;place-items:center;flex-shrink:0;border:3px solid rgba(255,255,255,.3);
+.founder-frame{
+  position:relative;border-radius:18px;overflow:hidden;
+  height:300px;margin-bottom:18px;
+  background:radial-gradient(circle at 50% 30%,rgba(244,185,66,.28),rgba(6,20,38,.9));
+  border:2px solid rgba(244,185,66,.45);
 }
-.founder p.quote{font-family:var(--fh);font-size:clamp(1.15rem,2.2vw,1.42rem);line-height:1.4;margin:0 0 18px}
-.founder footer b{color:var(--gold);font-size:1.05rem}
-.founder footer span{opacity:.8;font-size:.9rem}
+.founder-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;
+}
+.founder-frame .founder-avatar{
+  width:100%;height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0e4d7b,#061426);color:var(--gold);
+  font-family:var(--fh);font-weight:800;font-size:3.2rem;gap:6px;
+}
+.founder-frame .founder-avatar small{font-size:.86rem;font-weight:600;color:rgba(255,255,255,.78);letter-spacing:.04em}
+.founder-badge{
+  position:absolute;left:12px;bottom:12px;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(6,20,38,.86);color:var(--gold);
+  font-size:.76rem;font-weight:700;backdrop-filter:blur(6px);
+  border:1px solid rgba(244,185,66,.35);
+}
+.founder-name{margin-bottom:12px}
+.founder-name b{color:var(--gold);font-family:var(--fh);font-size:1.22rem;display:block}
+.founder-name span{opacity:.82;font-size:.9rem}
+.founder p.quote{font-family:var(--fh);font-size:clamp(1.06rem,2vw,1.26rem);line-height:1.45;margin:0;color:rgba(255,255,255,.94)}
 
 .sub-h,.sub{font-size:1.55rem;margin:56px 0 20px}
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -339,7 +349,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .why-card h4{font-size:1.1rem;margin:0 0 6px}
 .why-card p{margin:0;color:var(--mute);font-size:.93rem}
 
-/* 5-Step Horizontal Timeline */
 .steps{
   list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;
   counter-reset:st;position:relative;
@@ -366,7 +375,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
 
-/* 4 Gradient Corridor Cards */
 .corridors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media (max-width:860px){.corridors{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.corridors{grid-template-columns:1fr}}
@@ -386,11 +394,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* ===== REVIEWS ===== */
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 @media (max-width:820px){.reviews{grid-template-columns:1fr}}
-.rev-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-sm)}
-.stars{color:var(--gold-dark);letter-spacing:2px;font-size:.95rem;margin-bottom:10px}
-.rev-card p{margin:0 0 14px;color:var(--ink);font-size:.96rem}
-.rev-card footer b{color:var(--navy-900);font-size:.94rem}
-.rev-card footer span{color:var(--mute);font-size:.84rem}
+.rev-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.stars{color:var(--gold-dark);letter-spacing:2px;font-size:.98rem}
+.rev-card p{margin:0;color:var(--ink);font-size:.96rem;flex:1}
+.rev-author{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.rev-av{
+  width:38px;height:38px;border-radius:50%;background:var(--navy-900);color:var(--gold);
+  font-family:var(--fh);font-weight:700;font-size:.86rem;display:grid;place-items:center;flex-shrink:0;
+}
+.rev-author b{color:var(--navy-900);font-size:.94rem;display:block}
+.rev-author span{color:var(--mute);font-size:.82rem}
 
 /* ===== CONTACT ===== */
 .contact-list{display:grid;gap:10px;margin:20px 0 0;font-weight:600}
@@ -398,18 +411,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .contact-list a:hover{text-decoration:underline}
 
 /* ===== BANKING PARTNERS MARQUEE ===== */
-.banks{padding:48px 0;background:var(--card);border-top:1px solid var(--line);overflow:hidden}
-.banks h3{text-align:center;font-size:1.3rem;margin-bottom:22px}
+.banks{padding:52px 0;background:var(--card);border-top:1px solid var(--line);overflow:hidden}
+.banks h3{text-align:center;font-size:1.35rem;margin-bottom:6px}
+.banks p.b-sub{text-align:center;color:var(--mute);font-size:.92rem;margin:0 0 24px}
 .marquee{display:flex;gap:18px;width:max-content;animation:scroll 28s linear infinite}
 .marquee:hover{animation-play-state:paused}
 .marquee > div{display:flex;gap:18px;align-items:center}
-.bank,.bank-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:11px 24px;border-radius:999px;background:var(--bg);
-  border:1px solid var(--line);font-family:var(--fh);font-weight:700;color:var(--navy-900);
-  white-space:nowrap;font-size:.94rem;
+.bank{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 18px;border-radius:14px;background:#fff;
+  border:1px solid var(--line);box-shadow:0 4px 14px -8px rgba(6,20,38,.14);
 }
-.bank img{height:20px;width:auto;object-fit:contain}
+.bank img{height:34px;width:auto;display:block;object-fit:contain}
 @keyframes scroll{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee{animation:none}}
 
@@ -418,21 +431,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .foot a,.adm{color:var(--gold);font-weight:700}
 
-/* ===== FLOATING WHATSAPP, CHATBOT, SHORTLIST BAR, MOBILE DOCK ===== */
-.float .wa,.wa{
+/* ===== FLOATING WHATSAPP, COMPACT CHAT, SHORTLIST BAR, MOBILE DOCK ===== */
+.wa{
   position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;
-  background:#1faa59;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;
+  background:#1faa59;color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.88rem;
   box-shadow:0 12px 28px -8px rgba(31,170,89,.55);display:inline-flex;align-items:center;gap:6px;
 }
 .chat-open{
   position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;
   background:var(--navy-900);color:#fff;border:1px solid rgba(244,185,66,.4);
-  padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;
-  box-shadow:0 12px 28px -8px rgba(6,20,38,.55);
+  padding:8px 14px;border-radius:999px;font-weight:700;font-size:.8rem;cursor:pointer;
+  box-shadow:0 10px 24px -8px rgba(6,20,38,.55);display:inline-flex;align-items:center;gap:6px;
 }
 .chat{
-  position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:75;
-  width:min(340px,calc(100vw - 32px));max-height:440px;
+  position:fixed;left:16px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:75;
+  width:min(330px,calc(100vw - 32px));max-height:430px;
   background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;
   box-shadow:var(--shadow-lg);display:flex;flex-direction:column;
 }
@@ -440,7 +453,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .chat-head{background:var(--navy-900);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
 .chat-head small{display:block;font-size:.74rem;opacity:.75}
 .chat-head button{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
-.chat-body{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:190px;background:var(--bg);flex:1}
+.chat-body{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:185px;background:var(--bg);flex:1}
 .cmsg{padding:9px 12px;border-radius:14px;font-size:.88rem;max-width:86%;line-height:1.4}
 .cmsg.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start}
 .cmsg.usr{background:var(--navy-900);color:#fff;align-self:flex-end}
@@ -460,15 +473,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 .cart[hidden]{display:none}
 .cart p{margin:0;font-size:.9rem;font-weight:600}
-.cart > div,.cart-btns{display:flex;gap:6px;flex-wrap:wrap}
+.cart-btns{display:flex;gap:6px;flex-wrap:wrap}
 
-/* Floating Pill Bottom Quick-Dock on Mobile */
 .dock{display:none}
 @media (max-width:760px){
   .dock{
     display:flex;position:fixed;left:12px;right:12px;
     bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:74;
-    background:rgba(6,20,38,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    background:rgba(6,20,38,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
     border:1px solid rgba(244,185,66,.26);border-radius:999px;
     padding:6px 10px;justify-content:space-around;box-shadow:0 14px 36px rgba(0,0,0,.5);
   }
@@ -477,11 +489,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border-radius:12px;
   }
   .dock a i{font-style:normal;font-size:1.05rem}
-  .float .wa,.wa,.chat-open{bottom:calc(74px + env(safe-area-inset-bottom,0px));padding:9px 14px;font-size:.82rem}
+  .wa,.chat-open{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .chat,.cart{bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 }
 
-/* ===== MODALS (PROJECT DETAILS & VIDEO PLAYER) ===== */
+/* ===== MODALS ===== */
 dialog{
   border:0;border-radius:var(--radius-xl);padding:0;width:min(540px,calc(100vw - 24px));
   background:var(--card);color:var(--ink);overflow:hidden;box-shadow:var(--shadow-lg);
@@ -514,69 +526,41 @@ dialog::backdrop{background:rgba(6,20,38,.74);backdrop-filter:blur(5px)}
 .p-info span{opacity:.8;font-size:.9rem}
 .p-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 
-/* ===== ADMIN PANEL (FULL 2ND FILE FIELDS + 1ST FILE THEME) ===== */
+/* ===== ADMIN PORTAL ===== */
 #adminApp{position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column}
 #adminApp[hidden]{display:none}
 .a-bar{
-  background:var(--navy-950);color:#fff;padding:14px 20px;
+  background:var(--navy-950);color:#fff;padding:14px 22px;
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;
+  border-bottom:1px solid rgba(244,185,66,.22);
 }
 .a-bar a{color:var(--gold);font-weight:700;font-size:.9rem}
 .a-bar span{display:flex;gap:12px;align-items:center}
-.a-main{max-width:960px;width:100%;margin:24px auto 60px;padding:0 20px;display:grid;gap:20px}
-fieldset.areas{
-  border:1.5px solid var(--line);border-radius:var(--radius-md);padding:12px 14px;background:#f8fafd;
-}
+.a-main{max-width:980px;width:100%;margin:26px auto 64px;padding:0 20px;display:grid;gap:22px}
+.auth-card{max-width:430px;margin:32px auto;width:100%;padding:34px}
+.auth-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem;flex-wrap:wrap}
+.auth-meta a{color:var(--ocean);font-weight:600}
+.a-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+@media (max-width:680px){.a-stats{grid-template-columns:1fr 1fr}}
+.a-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px;box-shadow:var(--shadow-sm)}
+.a-stat b{display:block;font-family:var(--fh);font-size:1.5rem;color:var(--navy-900)}
+.a-stat span{font-size:.84rem;color:var(--mute);font-weight:600}
+fieldset.areas{border:1.5px solid var(--line);border-radius:var(--radius-md);padding:12px 14px;background:#f8fafd}
 fieldset.areas legend{font-size:.88rem;font-weight:700;color:var(--navy-900);padding:0 6px}
 fieldset.areas #pAreas{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:.9rem;cursor:pointer}
 .thumbs{display:flex;flex-wrap:wrap;gap:10px}
 .thumbs img{width:76px;height:76px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
 .aact{display:flex;gap:10px;flex-wrap:wrap}
-.a-list,#pList,#vList,#lList,#uList,#tList{display:grid;gap:10px;margin-top:16px}
+.a-list,#pList,#vList,#lList,#uList,#rList{display:grid;gap:10px;margin-top:16px}
 .a-item{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
   padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
 }
 .a-item h4{font-size:1rem;margin:0 0 2px}
 .a-item small{color:var(--mute)}
-
-/* Founder visual portrait card */
-.founder-frame{
-  position:relative;border-radius:18px;overflow:hidden;
-  height:240px;margin-bottom:18px;
-  background:linear-gradient(135deg,rgba(244,185,66,.22),rgba(255,255,255,.06));
-  border:1px solid rgba(244,185,66,.35);
-}
-.founder-frame img{
-  width:100%;height:100%;border-radius:0;border:0;object-fit:cover;object-position:center top;display:block;
-}
-.founder-frame .founder-avatar{
-  width:100%;height:100%;border-radius:0;border:0;font-size:3rem;
-}
-.founder-badge{
-  position:absolute;left:12px;bottom:12px;
-  padding:5px 12px;border-radius:999px;
-  background:rgba(6,20,38,.82);color:var(--gold);
-  font-size:.76rem;font-weight:700;backdrop-filter:blur(6px);
-}
-
-/* Compact "Chat with us" button */
-.chat-open{
-  padding:8px 14px;font-size:.8rem;gap:6px;
-  display:inline-flex;align-items:center;border-radius:999px;
-}
-
-/* Bank logo pill sizing */
-.bank{padding:8px 14px;border-radius:14px;background:#fff}
-.bank img{height:28px;width:auto;max-width:120px;object-fit:contain;display:block}
-
-/* Original Admin Login Card */
-.auth-card{max-width:430px;margin:28px auto;width:100%;padding:32px}
-.auth-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.84rem;flex-wrap:wrap}
-.auth-meta a{color:var(--ocean);font-weight:600}
-
 </style>
 </head>
 <body>
@@ -589,14 +573,14 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
         <span class="logo-badge" aria-hidden="true">AE</span>
         <span><b>ANIL</b> ESTATES</span>
       </a>
-      <nav id="menu" class="nav-links" aria-label="Main">
+      <nav id="menu" aria-label="Main">
         <a href="#projects">Projects</a>
         <a href="#reels">Videos</a>
         <a href="#visit">Site visit</a>
         <a href="#about">About</a>
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
-        <a href="#admin" data-open-admin>🔐 Admin</a>
+        <a href="#admin" data-open-admin>Admin</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-gold nav-call" href="tel:8978954154">Call 89789 54154</a>
@@ -614,7 +598,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
         <p class="kicker">Visakhapatnam, the City of Destiny</p>
         <h1>Own a piece of Vizag, where the hills meet the sea</h1>
         <p class="lead">Clear titles, RERA-backed layouts and high-appreciation investments, minutes from the beach.</p>
-        <form class="search search-bar" id="searchForm">
+        <form class="search" id="searchForm">
           <select id="fArea" aria-label="Area">
             <option value="">All areas</option>
             <option>Bheemili</option>
@@ -633,7 +617,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
         </form>
         <div class="hero-cta">
           <a class="btn btn-ghost" href="#visit">Book a free site visit</a>
-          <button class="btn btn-ghost" type="button" id="priceListBtn" data-lead="Price list">Get price list</button>
+          <button class="btn btn-ghost" type="button" id="priceListBtn">Get price list</button>
         </div>
       </div>
     </div>
@@ -643,7 +627,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
     </svg>
   </section>
 
-  <!-- ===== 3. TRUST STRIP CARD ===== -->
+  <!-- ===== 3. TRUST STRIP ===== -->
   <div class="wrap trust-wrap">
     <section class="trust" aria-label="Trust badges">
       <div><b>100%</b><span>Legal clarity</span></div>
@@ -666,7 +650,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
     </div>
   </section>
 
-  <!-- ===== 5. WATCH OUR PROJECTS (VIDEOS) ===== -->
+  <!-- ===== 5. WATCH OUR PROJECTS ===== -->
   <section class="sec sec-alt" id="reels">
     <div class="wrap">
       <div class="head">
@@ -679,7 +663,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   </section>
 
   <!-- ===== 6. PLAN YOUR SITE VISIT ===== -->
-  <section class="sec band" id="visit">
+  <section class="sec" id="visit">
     <div class="wrap split">
       <div>
         <div class="head" style="margin-bottom:16px">
@@ -716,8 +700,8 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
     </div>
   </section>
 
-  <!-- ===== 7. WHO WE ARE / ABOUT ===== -->
-  <section class="sec" id="about">
+  <!-- ===== 7. ABOUT & FOUNDER ===== -->
+  <section class="sec sec-alt" id="about">
     <div class="wrap">
       <div class="split">
         <div>
@@ -727,27 +711,26 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
           <p>Anil Estates is an ISO 9001:2015 certified real estate company in Visakhapatnam, offering plots, villas and apartments with clear titles and RERA-backed layouts.</p>
           <p>Buying land is one of the biggest decisions a family makes. We keep every step open: you see the documents before you pay, and you know exactly what you are paying for.</p>
           <div class="mpf">
-            <div><b>Our mission.</b><span>Make property buying in Vizag simple, legal and safe for every family.</span></div>
-            <div><b>Our promise.</b><span>Verified documents, no hidden terms, and support from site visit to registration.</span></div>
-            <div><b>Our focus.</b><span>High-appreciation locations that grow with the city.</span></div>
+            <div><b>Our mission</b><span>Make property buying in Vizag simple, legal and safe for every family.</span></div>
+            <div><b>Our promise</b><span>Verified documents, no hidden terms, and support from site visit to registration.</span></div>
+            <div><b>Our focus</b><span>High-appreciation locations that grow with the city.</span></div>
           </div>
         </div>
         <blockquote class="founder">
           <div class="founder-frame">
             <img src="anil-kumar.jpeg" alt="Abothula Anil Kumar, Founder and CEO of Anil Estates" loading="lazy" onerror="this.style.display='none';document.getElementById('akAv').style.display='flex'">
-            <div class="founder-avatar" id="akAv" style="display:none">AK</div>
+            <div class="founder-avatar" id="akAv">AK<small>Abothula Anil Kumar</small></div>
             <div class="founder-badge">ISO 9001:2015 · Vizag</div>
           </div>
-          <div class="founder-media">
-            <div>
-              <footer style="display:block"><b>Abothula Anil Kumar</b><br><span>Founder &amp; CEO, Anil Estates</span></footer>
-            </div>
+          <div class="founder-name">
+            <b>Abothula Anil Kumar</b>
+            <span>Founder &amp; CEO, Anil Estates</span>
           </div>
           <p class="quote">“Our philosophy rests on two principles: uncompromising legal transparency and high-value appreciation for every client. We turn raw land into thriving communities in Visakhapatnam.”</p>
         </blockquote>
       </div>
 
-      <h3 class="sub-h sub">Why families choose us</h3>
+      <h3 class="sub-h">Why families choose us</h3>
       <div class="why-grid">
         <div class="why-card"><h4>Clear titles</h4><p>Every layout is checked, and documents are shown to you on site.</p></div>
         <div class="why-card"><h4>RERA approved</h4><p>Projects are registered, so your purchase is protected by law.</p></div>
@@ -757,7 +740,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
         <div class="why-card"><h4>Free site visits</h4><p>See the land with our team, with pickup arranged if you need it.</p></div>
       </div>
 
-      <h3 class="sub-h sub">How buying works with us</h3>
+      <h3 class="sub-h">How buying works with us</h3>
       <ol class="steps">
         <li><b>Tell us what you need</b><span>Share your budget, area and property type.</span></li>
         <li><b>Visit the site</b><span>Walk the layout with our team, free of charge.</span></li>
@@ -766,7 +749,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
         <li><b>Register</b><span>We support you through registration and handover.</span></li>
       </ol>
 
-      <h3 class="sub-h sub">Where we build</h3>
+      <h3 class="sub-h">Where we build</h3>
       <div class="corridors">
         <div class="corridor c1" data-area="Madhurawada"><h4>Madhurawada</h4><p>A popular growth area near the IT corridor and Rushikonda.</p></div>
         <div class="corridor c2" data-area="Bheemili"><h4>Bheemili</h4><p>Coastal location, close to the beach and the Bheemili–Vizag road.</p></div>
@@ -777,7 +760,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   </section>
 
   <!-- ===== 8. HAPPY CUSTOMERS / REVIEWS ===== -->
-  <section class="sec band" id="reviews">
+  <section class="sec" id="reviews">
     <div class="wrap">
       <div class="head">
         <h2>Happy customers</h2>
@@ -789,7 +772,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   </section>
 
   <!-- ===== 9. CONTACT US ===== -->
-  <section class="sec" id="contact">
+  <section class="sec sec-alt" id="contact">
     <div class="wrap split">
       <div>
         <div class="head" style="margin-bottom:14px">
@@ -815,7 +798,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   </section>
 
   <!-- ===== 10. WORK WITH US / CAREERS ===== -->
-  <section class="sec band" id="careers">
+  <section class="sec" id="careers">
     <div class="wrap split">
       <div>
         <div class="head" style="margin-bottom:14px">
@@ -836,24 +819,25 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   <!-- ===== 11. BANKING PARTNERS MARQUEE ===== -->
   <section class="banks" aria-label="Banking partners">
     <h3>Our banking partners</h3>
-    <div class="marquee" id="bankMarquee">
+    <p class="b-sub">Home &amp; plot loan approvals supported with leading banks</p>
+    <div class="marquee">
       <div>
-        <span class="bank"><img src="bank-sbi.png" alt="SBI" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzBiM2Q5MSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjMzhiZGY4Ii8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+U0JJPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5TQkk8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-hdfc.png" alt="HDFC Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzAwNGM4ZiIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZWQyMzJhIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+SDwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+SERGQyBCYW5rPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-axis.png" alt="Axis Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzk3MTQ0ZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+QTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+QXhpcyBCYW5rPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-union.png" alt="Union Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjk3MzE2Ii8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+VTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+VW5pb24gQmFuazwvdGV4dD4KICAgIDwvc3ZnPg==" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-canara.png" alt="Canara Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzAwNzJiYyIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+QzwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+Q2FuYXJhIEJhbms8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-lic.png" alt="LIC HFL" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzBmMmM1OSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+TElDPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5MSUMgSEZMPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-pnb.png" alt="PNB" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzdmMWQxZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+UE5CPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5QTkI8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank" title="SBI"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iNDAiPgogICAgICA8Y2lyY2xlIGN4PSIyMiIgY3k9IjIwIiByPSIxNCIgZmlsbD0iIzI4MDA3MSIvPgogICAgICA8Y2lyY2xlIGN4PSIyMiIgY3k9IjIwIiByPSI1IiBmaWxsPSIjZmZmIi8+CiAgICAgIDxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNmZmYiLz4KICAgICAgPHRleHQgeD0iNDQiIHk9IjI2IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMyODAwNzEiIGxldHRlci1zcGFjaW5nPSIxIj5TQkk8L3RleHQ+CiAgICA8L3N2Zz4=" alt="SBI logo"></span>
+        <span class="bank" title="HDFC Bank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgNDAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNDAiPgogICAgICA8cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIGZpbGw9IiNlZDIzMmEiLz4KICAgICAgPHJlY3QgeD0iMTEiIHk9IjEyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiNmZmYiLz4KICAgICAgPHJlY3QgeD0iMTUiIHk9IjE2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjMDA0YzhmIi8+CiAgICAgIDxyZWN0IHg9IjE4IiB5PSI3IiB3aWR0aD0iMiIgaGVpZ2h0PSIyNiIgZmlsbD0iI2ZmZiIvPgogICAgICA8cmVjdCB4PSI2IiB5PSIxOSIgd2lkdGg9IjI2IiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmYiLz4KICAgICAgPHRleHQgeD0iNDAiIHk9IjI1IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwMDRjOGYiPkhERkM8L3RleHQ+CiAgICAgIDx0ZXh0IHg9Ijg4IiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZWQyMzJhIj5CQU5LPC90ZXh0PgogICAgPC9zdmc+" alt="HDFC Bank logo"></span>
+        <span class="bank" title="Axis Bank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgNDAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNDAiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjIwLDYgMzQsMzIgMjUsMzIgMjAsMjEgMTUsMzIgNiwzMiIgZmlsbD0iIzk3MTQ0ZCIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjIwLDE2IDI0LDI1IDE2LDI1IiBmaWxsPSIjZmZmIi8+CiAgICAgIDx0ZXh0IHg9IjQyIiB5PSIyNiIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjOTcxNDRkIj5BWElTIEJBTks8L3RleHQ+CiAgICA8L3N2Zz4=" alt="Axis Bank logo"></span>
+        <span class="bank" title="Union Bank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjQgNDAiIHdpZHRoPSIxNjQiIGhlaWdodD0iNDAiPgogICAgICA8Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxNCIgZmlsbD0iIzFkNGVkOCIvPgogICAgICA8cGF0aCBkPSJNMTMgMTMgdjggYTcgNyAwIDAgMCAxNCAwIHYtOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxjaXJjbGUgY3g9IjIwIiBjeT0iMTQiIHI9IjIuMiIgZmlsbD0iI2UxMWQ0OCIvPgogICAgICA8dGV4dCB4PSI0MiIgeT0iMjUiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzFkNGVkOCI+VW5pb248L3RleHQ+CiAgICAgIDx0ZXh0IHg9Ijg4IiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZTExZDQ4Ij5CYW5rPC90ZXh0PgogICAgPC9zdmc+" alt="Union Bank logo"></span>
+        <span class="bank" title="Canara Bank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjggNDAiIHdpZHRoPSIxNjgiIGhlaWdodD0iNDAiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjgsMjggMjAsOCAzMiwyOCIgZmlsbD0iIzAwNzJiYyIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjE1LDI4IDIwLDE2IDI1LDI4IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjQwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMDA3MmJjIj5DYW5hcmEgQmFuazwvdGV4dD4KICAgIDwvc3ZnPg==" alt="Canara Bank logo"></span>
+        <span class="bank" title="LIC HFL"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDQgNDAiIHdpZHRoPSIxNDQiIGhlaWdodD0iNDAiPgogICAgICA8cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIHJ4PSI1IiBmaWxsPSIjMGYyYzU5Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMiAyMiBMMTkgMTQgTDI2IDIyIE0xNCAyMSB2NyBoMTAgdi03IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGI5NDIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICAgIDx0ZXh0IHg9IjQwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMGYyYzU5Ij5MSUM8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjcyIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZDk3NzA2Ij5IRkw8L3RleHQ+CiAgICA8L3N2Zz4=" alt="LIC HFL logo"></span>
+        <span class="bank" title="PNB"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iNDAiPgogICAgICA8cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIHJ4PSI1IiBmaWxsPSIjYTIwYTNhIi8+CiAgICAgIDx0ZXh0IHg9IjE5IiB5PSIyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZjRiOTQyIj5wbmI8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQwIiB5PSIyNiIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjYTIwYTNhIj5QTkI8L3RleHQ+CiAgICA8L3N2Zz4=" alt="PNB logo"></span>
       </div>
       <div aria-hidden="true">
-        <span class="bank"><img src="bank-sbi.png" alt="SBI" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzBiM2Q5MSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjMzhiZGY4Ii8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+U0JJPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5TQkk8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-hdfc.png" alt="HDFC Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzAwNGM4ZiIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZWQyMzJhIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+SDwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+SERGQyBCYW5rPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-axis.png" alt="Axis Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzk3MTQ0ZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+QTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+QXhpcyBCYW5rPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-union.png" alt="Union Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzFkNGVkOCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjk3MzE2Ii8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+VTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+VW5pb24gQmFuazwvdGV4dD4KICAgIDwvc3ZnPg==" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-canara.png" alt="Canara Bank" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzAwNzJiYyIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+QzwvdGV4dD4KICAgICAgPHRleHQgeD0iMzQiIHk9IjIyIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+Q2FuYXJhIEJhbms8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-lic.png" alt="LIC HFL" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzBmMmM1OSIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+TElDPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5MSUMgSEZMPC90ZXh0PgogICAgPC9zdmc+" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
-        <span class="bank"><img src="bank-pnb.png" alt="PNB" data-fallback="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMjggMzYiPgogICAgICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iIzdmMWQxZCIvPgogICAgICA8Y2lyY2xlIGN4PSIxOCIgY3k9IjE4IiByPSI5IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjE4IiB5PSIyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNwYWNlIEdyb3Rlc2ssQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA2MTQyNiI+UE5CPC90ZXh0PgogICAgICA8dGV4dCB4PSIzNCIgeT0iMjIiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5QTkI8L3RleHQ+CiAgICA8L3N2Zz4=" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.dataset.fallback;}else{this.remove();}"></span>
+        <span class="bank" title="SBI"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iNDAiPgogICAgICA8Y2lyY2xlIGN4PSIyMiIgY3k9IjIwIiByPSIxNCIgZmlsbD0iIzI4MDA3MSIvPgogICAgICA8Y2lyY2xlIGN4PSIyMiIgY3k9IjIwIiByPSI1IiBmaWxsPSIjZmZmIi8+CiAgICAgIDxyZWN0IHg9IjIwIiB5PSIyMCIgd2lkdGg9IjQiIGhlaWdodD0iMTQiIGZpbGw9IiNmZmYiLz4KICAgICAgPHRleHQgeD0iNDQiIHk9IjI2IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMyODAwNzEiIGxldHRlci1zcGFjaW5nPSIxIj5TQkk8L3RleHQ+CiAgICA8L3N2Zz4=" alt="SBI logo"></span>
+        <span class="bank" title="HDFC Bank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgNDAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNDAiPgogICAgICA8cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIGZpbGw9IiNlZDIzMmEiLz4KICAgICAgPHJlY3QgeD0iMTEiIHk9IjEyIiB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiNmZmYiLz4KICAgICAgPHJlY3QgeD0iMTUiIHk9IjE2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjMDA0YzhmIi8+CiAgICAgIDxyZWN0IHg9IjE4IiB5PSI3IiB3aWR0aD0iMiIgaGVpZ2h0PSIyNiIgZmlsbD0iI2ZmZiIvPgogICAgICA8cmVjdCB4PSI2IiB5PSIxOSIgd2lkdGg9IjI2IiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmYiLz4KICAgICAgPHRleHQgeD0iNDAiIHk9IjI1IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiMwMDRjOGYiPkhERkM8L3RleHQ+CiAgICAgIDx0ZXh0IHg9Ijg4IiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZWQyMzJhIj5CQU5LPC90ZXh0PgogICAgPC9zdmc+" alt="HDFC Bank logo"></span>
+        <span class="bank" title="Axis Bank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgNDAiIHdpZHRoPSIxNTAiIGhlaWdodD0iNDAiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjIwLDYgMzQsMzIgMjUsMzIgMjAsMjEgMTUsMzIgNiwzMiIgZmlsbD0iIzk3MTQ0ZCIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjIwLDE2IDI0LDI1IDE2LDI1IiBmaWxsPSIjZmZmIi8+CiAgICAgIDx0ZXh0IHg9IjQyIiB5PSIyNiIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjOTcxNDRkIj5BWElTIEJBTks8L3RleHQ+CiAgICA8L3N2Zz4=" alt="Axis Bank logo"></span>
+        <span class="bank" title="Union Bank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjQgNDAiIHdpZHRoPSIxNjQiIGhlaWdodD0iNDAiPgogICAgICA8Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxNCIgZmlsbD0iIzFkNGVkOCIvPgogICAgICA8cGF0aCBkPSJNMTMgMTMgdjggYTcgNyAwIDAgMCAxNCAwIHYtOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxjaXJjbGUgY3g9IjIwIiBjeT0iMTQiIHI9IjIuMiIgZmlsbD0iI2UxMWQ0OCIvPgogICAgICA8dGV4dCB4PSI0MiIgeT0iMjUiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzFkNGVkOCI+VW5pb248L3RleHQ+CiAgICAgIDx0ZXh0IHg9Ijg4IiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZTExZDQ4Ij5CYW5rPC90ZXh0PgogICAgPC9zdmc+" alt="Union Bank logo"></span>
+        <span class="bank" title="Canara Bank"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjggNDAiIHdpZHRoPSIxNjgiIGhlaWdodD0iNDAiPgogICAgICA8cG9seWdvbiBwb2ludHM9IjgsMjggMjAsOCAzMiwyOCIgZmlsbD0iIzAwNzJiYyIvPgogICAgICA8cG9seWdvbiBwb2ludHM9IjE1LDI4IDIwLDE2IDI1LDI4IiBmaWxsPSIjZjRiOTQyIi8+CiAgICAgIDx0ZXh0IHg9IjQwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMDA3MmJjIj5DYW5hcmEgQmFuazwvdGV4dD4KICAgIDwvc3ZnPg==" alt="Canara Bank logo"></span>
+        <span class="bank" title="LIC HFL"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDQgNDAiIHdpZHRoPSIxNDQiIGhlaWdodD0iNDAiPgogICAgICA8cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIHJ4PSI1IiBmaWxsPSIjMGYyYzU5Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMiAyMiBMMTkgMTQgTDI2IDIyIE0xNCAyMSB2NyBoMTAgdi03IiBmaWxsPSJub25lIiBzdHJva2U9IiNmNGI5NDIiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICAgIDx0ZXh0IHg9IjQwIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMGYyYzU5Ij5MSUM8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjcyIiB5PSIyNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZDk3NzA2Ij5IRkw8L3RleHQ+CiAgICA8L3N2Zz4=" alt="LIC HFL logo"></span>
+        <span class="bank" title="PNB"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iNDAiPgogICAgICA8cmVjdCB4PSI2IiB5PSI3IiB3aWR0aD0iMjYiIGhlaWdodD0iMjYiIHJ4PSI1IiBmaWxsPSIjYTIwYTNhIi8+CiAgICAgIDx0ZXh0IHg9IjE5IiB5PSIyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjZjRiOTQyIj5wbmI8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjQwIiB5PSIyNiIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjYTIwYTNhIj5QTkI8L3RleHQ+CiAgICA8L3N2Zz4=" alt="PNB logo"></span>
       </div>
     </div>
   </section>
@@ -862,15 +846,13 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   <footer class="foot">
     <div class="wrap foot-in">
       <p style="margin:0">© 2026 Anil Estates. All rights reserved. ISO 9001:2015 certified · RERA approved projects</p>
-      <p style="margin:0"><a class="adm" href="#admin" data-open-admin>Admin</a></p>
+      <p style="margin:0"><a class="adm" href="#admin" data-open-admin>Admin Portal</a></p>
     </div>
   </footer>
 </div>
 
 <!-- Floating WhatsApp Button -->
-<div class="float">
-  <a class="fab wa" href="https://wa.me/918978954154" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
-</div>
+<a class="wa" href="https://wa.me/918978954154" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
 
 <!-- Shortlist Cart Bar -->
 <div id="cartBar" class="cart" hidden>
@@ -891,7 +873,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   <a href="#admin" data-open-admin><i>🔐</i>Admin</a>
 </nav>
 
-<!-- Interactive Chatbot Widget -->
+<!-- Compact Chatbot Widget -->
 <button class="chat-open" id="chatOpen" type="button" aria-label="Open chat"><span aria-hidden="true">💬</span>Chat</button>
 <section class="chat" id="chat" aria-label="Chat assistant" hidden>
   <div class="chat-head">
@@ -911,10 +893,10 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   </form>
 </section>
 
-<!-- Admin panel (1st file theme + ALL 2nd file IDs & fields) -->
+<!-- Admin Portal -->
 <div id="adminApp" hidden>
   <header class="a-bar">
-    <b>Anil Estates Admin <small id="aMode" style="opacity:.75">· Portal</small></b>
+    <b>Anil Estates Admin <small style="opacity:.75">· Portal</small></b>
     <span><a href="#top" id="aViewSite">View website</a> <button class="btn btn-danger btn-sm" id="aOut" type="button" hidden>Log out</button></span>
   </header>
   <main class="a-main">
@@ -926,7 +908,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
           <p class="note">Authorized Anil Estates staff only</p>
         </div>
       </div>
-      <label id="aEmailLbl">Work email<input id="aEmail" type="email" autocomplete="username" required placeholder="name@anilestates.in"></label>
+      <label>Work email<input id="aEmail" type="email" autocomplete="username" required placeholder="name@anilestates.in"></label>
       <label>Password<input id="aPass" type="password" autocomplete="current-password" required placeholder="Enter your password"></label>
       <div class="auth-meta">
         <label class="check" style="margin:0"><input type="checkbox" id="aRemember"> Keep me signed in</label>
@@ -935,18 +917,20 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
       <button class="btn btn-navy" type="submit">Sign in</button>
       <p class="msg" id="aLoginMsg" role="status"></p>
     </form>
+
     <div id="aPanel" hidden>
+      <div class="a-stats" id="aStats"></div>
       <div class="chips">
         <button class="chip" data-tab="projects" aria-pressed="true" type="button">Projects</button>
         <button class="chip" data-tab="videos" aria-pressed="false" type="button">Videos</button>
-        <button class="chip" data-tab="leads" aria-pressed="false" type="button">Leads</button>
+        <button class="chip" data-tab="reviews" aria-pressed="false" type="button">Reviews</button>
+        <button class="chip" data-tab="leads" aria-pressed="false" type="button">Leads &amp; Team</button>
       </div>
 
-      <!-- Projects Tab (2nd file complete fields) -->
+      <!-- Projects Tab -->
       <section id="tabProjects">
         <form class="card form" id="pForm">
-          <h3 id="pTitle">Add a project</h3>
-          <input type="hidden" id="pId">
+          <h3>Add a project</h3>
           <div class="row2">
             <label>Project name<input id="pName" required placeholder="e.g. Vizag Bay Plots"></label>
             <label>Type<select id="pType"><option>Plots</option><option>Villas</option><option>Apartments</option><option>Commercial</option></select></label>
@@ -963,10 +947,10 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
           </div>
           <label>Highlight<input id="pTag" placeholder="e.g. RERA approved"></label>
           <label>Description<textarea id="pDesc" rows="3" placeholder="Project details..."></textarea></label>
-          <label>Photos (you can select many; the first is the cover)<input id="pImage" type="file" accept="image/*" multiple></label>
+          <label>Photos (the first is the cover)<input id="pImage" type="file" accept="image/*" multiple></label>
           <div id="pThumbs" class="thumbs"></div>
           <div class="aact">
-            <button class="btn btn-navy" id="pBtn" type="submit">Save project</button>
+            <button class="btn btn-navy" type="submit">Save project</button>
             <button class="btn btn-line" type="button" id="pCancel">Clear form</button>
           </div>
           <p class="msg" id="pMsg" role="status"></p>
@@ -974,31 +958,10 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
         <div id="pList"></div>
       </section>
 
-      <!-- Leads Tab (2nd file Team logins + Team leads + Website enquiries) -->
-      <section id="tabLeads" hidden>
-        <form class="card form" id="uForm">
-          <h3>Team logins (5 members)</h3>
-          <div class="row2">
-            <label>Name<input id="uName" required placeholder="Member name"></label>
-            <label>Email<input id="uEmail" type="email" autocomplete="off" required placeholder="name@anilestates.com"></label>
-          </div>
-          <label>Password (8 or more characters)<input id="uPass" type="text" minlength="8" autocomplete="off" required placeholder="Minimum 8 characters"></label>
-          <button class="btn btn-navy" type="submit">Create login</button>
-          <p class="msg" id="uMsg" role="status"></p>
-        </form>
-        <div id="uList"></div>
-        <h3 class="sub-h" style="margin:28px 0 8px">Team leads</h3>
-        <p class="note"><a href="leads.html" style="color:var(--ocean);font-weight:700">Filter and download team leads</a></p>
-        <div id="tList"></div>
-        <h3 class="sub-h" style="margin:28px 0 8px">Website enquiries</h3>
-        <div id="lList"></div>
-      </section>
-
-      <!-- Videos Tab (2nd file complete fields) -->
+      <!-- Videos Tab -->
       <section id="tabVideos" hidden>
         <form class="card form" id="vForm">
-          <h3 id="vTitleH">Add a video</h3>
-          <input type="hidden" id="vId">
+          <h3>Add a video</h3>
           <div class="row2">
             <label>Video title<input id="vTitle" required placeholder="e.g. Bheemili Site Tour"></label>
             <label>Project<select id="vProject"></select></label>
@@ -1006,12 +969,44 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
           <label>Upload a vertical (9:16) video file<input id="vFile" type="file" accept="video/*"></label>
           <label>Or paste a YouTube Shorts link<input id="vUrl" placeholder="https://youtube.com/shorts/..."></label>
           <div class="aact">
-            <button class="btn btn-navy" id="vBtn" type="submit">Save video</button>
+            <button class="btn btn-navy" type="submit">Save video</button>
             <button class="btn btn-line" type="button" id="vCancel">Clear form</button>
           </div>
           <p class="msg" id="vMsg" role="status"></p>
         </form>
         <div id="vList"></div>
+      </section>
+
+      <!-- Reviews Tab -->
+      <section id="tabReviews" hidden>
+        <form class="card form" id="rForm">
+          <h3>Add a customer review</h3>
+          <div class="row2">
+            <label>Customer name<input id="rName" required placeholder="e.g. Ramesh &amp; Lakshmi K."></label>
+            <label>Area<input id="rArea" required placeholder="e.g. Madhurawada"></label>
+          </div>
+          <label>Review text<textarea id="rText" rows="3" required placeholder="Share what the customer said..."></textarea></label>
+          <button class="btn btn-navy" type="submit">Publish review</button>
+          <p class="msg" id="rMsg" role="status"></p>
+        </form>
+        <div id="rList"></div>
+      </section>
+
+      <!-- Leads & Team Tab -->
+      <section id="tabLeads" hidden>
+        <form class="card form" id="uForm">
+          <h3>Team logins (5 members)</h3>
+          <div class="row2">
+            <label>Name<input id="uName" required placeholder="Member name"></label>
+            <label>Email<input id="uEmail" type="email" autocomplete="off" required placeholder="name@anilestates.in"></label>
+          </div>
+          <label>Password (8 or more characters)<input id="uPass" type="text" minlength="8" autocomplete="off" required placeholder="Minimum 8 characters"></label>
+          <button class="btn btn-navy" type="submit">Create login</button>
+          <p class="msg" id="uMsg" role="status"></p>
+        </form>
+        <div id="uList"></div>
+        <h3 class="sub-h" style="margin:28px 0 8px">Website enquiries &amp; leads</h3>
+        <div id="lList"></div>
       </section>
     </div>
   </main>
@@ -1034,7 +1029,7 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   </div>
 </dialog>
 
-<!-- Video player -->
+<!-- Video Player Modal -->
 <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Video player">
   <button class="p-close" id="pClose" type="button" aria-label="Close video">×</button>
   <div class="p-box" id="pBox"></div>
@@ -1046,15 +1041,9 @@ fieldset.areas label{display:inline-flex;align-items:center;gap:6px;font-weight:
   </div>
 </div>
 
-<!-- External scripts from 2nd file -->
-<script src="data.js?v=6"></script>
-<script src="script.js?v=5"></script>
-<script src="admin.js?v=7"></script>
-
-<!-- Self-contained fallback script (runs if external JS files are missing) -->
 <script>
-if (!window.__ANIL_EXTERNAL_LOADED__) {
-  const KEYS = { p:'ae_v4_projects', v:'ae_v4_videos', l:'ae_v4_leads', c:'ae_v4_cart', u:'ae_v4_users' };
+(() => {
+  const KEYS = { p:'ae_final_projects', v:'ae_final_videos', r:'ae_final_reviews', l:'ae_final_leads', c:'ae_final_cart', u:'ae_final_users' };
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e) { return d; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
   const AREAS = ['Bheemili','Anandapuram','Madhurawada','Pendurthi'];
@@ -1071,6 +1060,11 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
     { title:'Anandapuram Site Progress', project:'Skyline Heights', url:'', cls:'rg3' },
     { title:'Pendurthi Layout Aerial', project:'Heritage Meadows', url:'', cls:'rg4' }
   ]);
+  let reviews = read(KEYS.r, [
+    { name:'Ramesh & Lakshmi K.', area:'Madhurawada', text:'“Every legal document was shown before we booked. Smooth registration at Madhurawada with zero hidden charges.”' },
+    { name:'Srinivas Rao M.', area:'Bheemili', text:'“The team arranged pickup for our Bheemili site visit and helped with the entire SBI bank loan process.”' },
+    { name:'Priya & Karthik V.', area:'Anandapuram', text:'“Transparent pricing and clear RERA approvals. Very happy with our investment plot in Anandapuram.”' }
+  ]);
   let leads = read(KEYS.l, []);
   let users = read(KEYS.u, []);
   let cart = read(KEYS.c, []);
@@ -1082,8 +1076,9 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
     if(txt !== undefined) e.textContent = txt;
     return e;
   };
+  const initials = name => name.split(/\s+/).filter(w => /[a-zA-Z]/.test(w[0])).slice(0,2).map(w => w[0].toUpperCase()).join('') || 'AE';
 
-  /* Navbar scroll & mobile menu */
+  /* Navbar scroll spy & mobile drawer */
   const navbar = document.getElementById('navbar');
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
@@ -1121,34 +1116,29 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
 
   /* Reviews */
   const reviewGrid = document.getElementById('reviewGrid');
-  if (reviewGrid && !reviewGrid.children.length) {
-    [
-      { name:'Ramesh & Lakshmi K.', area:'Madhurawada', text:'“Every legal document was shown before we booked. Smooth registration at Madhurawada with zero hidden charges.”' },
-      { name:'Srinivas Rao M.', area:'Bheemili', text:'“The team arranged pickup for our Bheemili site visit and helped with the entire SBI bank loan process.”' },
-      { name:'Priya & Karthik V.', area:'Anandapuram', text:'“Transparent pricing and clear RERA approvals. Very happy with our investment plot in Anandapuram.”' }
-    ].forEach(r => {
+  function renderReviews() {
+    reviewGrid.innerHTML = '';
+    reviews.forEach(r => {
       const card = makeEl('div', 'rev-card');
-      card.innerHTML = `<div class="stars">★★★★★</div><p>${r.text}</p><footer><b>${r.name}</b><br><span>${r.area}</span></footer>`;
+      card.innerHTML = `<div class="stars">★★★★★</div><p>${r.text}</p><div class="rev-author"><span class="rev-av">${initials(r.name)}</span><div><b>${r.name}</b><span>${r.area}</span></div></div>`;
       reviewGrid.appendChild(card);
     });
   }
 
   /* Filter Chips */
   const chipsEl = document.getElementById('chips');
-  if (chipsEl && !chipsEl.children.length) {
-    ['All','Plots','Villas','Apartments','Commercial'].forEach((t, i) => {
-      const b = makeEl('button', 'chip', t);
-      b.type = 'button';
-      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-      b.addEventListener('click', () => {
-        filterType = i === 0 ? '' : t;
-        chipsEl.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-        document.getElementById('fType').value = filterType;
-        renderProjects();
-      });
-      chipsEl.appendChild(b);
+  ['All','Plots','Villas','Apartments','Commercial'].forEach((t, i) => {
+    const b = makeEl('button', 'chip', t);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      filterType = i === 0 ? '' : t;
+      chipsEl.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      document.getElementById('fType').value = filterType;
+      renderProjects();
     });
-  }
+    chipsEl.appendChild(b);
+  });
 
   const projectGrid = document.getElementById('projectGrid');
   const noProj = document.getElementById('noProj');
@@ -1157,14 +1147,12 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
 
   function syncSelects() {
     [visitProject, vProject].forEach(sel => {
-      if (!sel) return;
       sel.innerHTML = '';
       projects.forEach(p => sel.appendChild(makeEl('option', '', p.name)));
     });
   }
 
   function renderProjects() {
-    if (!projectGrid) return;
     const area = document.getElementById('fArea').value;
     projectGrid.innerHTML = '';
     let count = 0;
@@ -1271,7 +1259,6 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
   const player = document.getElementById('player');
   let curVid = 0;
   function renderVideos() {
-    if (!reelRow) return;
     reelRow.innerHTML = '';
     const clsArr = ['rg1','rg2','rg3','rg4'];
     videos.forEach((v, i) => {
@@ -1281,7 +1268,7 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
       b.addEventListener('click', () => openPlayer(i));
       reelRow.appendChild(b);
     });
-    if (noReels) noReels.hidden = videos.length > 0;
+    noReels.hidden = videos.length > 0;
   }
   function showPlayer(i) {
     if(!videos.length) return;
@@ -1292,7 +1279,7 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
       const id = v.url.split('/').pop().split('?')[0];
       box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
     } else {
-      box.innerHTML = `<div style="padding:24px"><div style="font-size:3rem;margin-bottom:8px">🎬</div><b>${v.title}</b><p style="opacity:.75;font-size:.86rem">Sample 9:16 walkthrough.<br>Add a YouTube Shorts link or upload a video in Admin.</p></div>`;
+      box.innerHTML = `<div style="padding:24px"><div style="font-size:3rem;margin-bottom:8px">🎬</div><b>${v.title}</b><p style="opacity:.75;font-size:.86rem">9:16 walkthrough preview.<br>Add a YouTube Shorts link or upload a video in Admin.</p></div>`;
     }
     document.getElementById('pInfo').innerHTML = `<b>${v.title}</b><span>${v.project}</span>`;
   }
@@ -1310,7 +1297,6 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
   /* Forms */
   function setMsg(id, txt, cls) {
     const m = document.getElementById(id);
-    if (!m) return;
     m.textContent = txt;
     m.className = 'msg ' + cls;
   }
@@ -1361,7 +1347,7 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
     if(s.includes('call') || s.includes('num')) return 'Call us at 89789 54154 or tap the WhatsApp button.';
     return 'Thanks for messaging Anil Estates! Ask about locations, pricing, or site visits — or call 89789 54154.';
   }
-  if (!chatBody.children.length) pushChat('Hi! Welcome to Anil Estates. How can I help you today?', 'bot');
+  pushChat('Hi! Welcome to Anil Estates. How can I help you today?', 'bot');
   document.getElementById('chatOpen').addEventListener('click', () => chat.hidden = !chat.hidden);
   document.getElementById('chatClose').addEventListener('click', () => chat.hidden = true);
   document.querySelectorAll('.chat-quick button').forEach(b => b.addEventListener('click', () => {
@@ -1379,7 +1365,6 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
   const pAreasEl = document.getElementById('pAreas');
   const pFind = document.getElementById('pFind');
   function renderAreaChecks(filter = '') {
-    if (!pAreasEl) return;
     pAreasEl.innerHTML = '';
     AREAS.filter(a => a.toLowerCase().includes(filter.toLowerCase())).forEach(a => {
       const lbl = document.createElement('label');
@@ -1387,10 +1372,10 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
       pAreasEl.appendChild(lbl);
     });
   }
-  if (pFind) pFind.addEventListener('input', e => renderAreaChecks(e.target.value));
+  pFind.addEventListener('input', e => renderAreaChecks(e.target.value));
   renderAreaChecks();
 
-  /* Admin Panel */
+  /* Admin Portal */
   const adminApp = document.getElementById('adminApp');
   const aLogin = document.getElementById('aLogin');
   const aPanel = document.getElementById('aPanel');
@@ -1423,11 +1408,18 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
     document.querySelectorAll('#aPanel .chip[data-tab]').forEach(x => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
     document.getElementById('tabProjects').hidden = tab !== 'projects';
     document.getElementById('tabVideos').hidden = tab !== 'videos';
+    document.getElementById('tabReviews').hidden = tab !== 'reviews';
     document.getElementById('tabLeads').hidden = tab !== 'leads';
     renderAdmin();
   }));
 
   function renderAdmin() {
+    document.getElementById('aStats').innerHTML = `
+      <div class="a-stat"><b>${projects.length}</b><span>Projects</span></div>
+      <div class="a-stat"><b>${videos.length}</b><span>Videos</span></div>
+      <div class="a-stat"><b>${reviews.length}</b><span>Reviews</span></div>
+      <div class="a-stat"><b>${leads.length}</b><span>Leads</span></div>`;
+
     const pList = document.getElementById('pList'); pList.innerHTML = '';
     projects.forEach((p, i) => {
       const pAreas = Array.isArray(p.areas) ? p.areas.join(', ') : (p.area || '');
@@ -1438,6 +1430,7 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
       del.onclick = () => { projects.splice(i, 1); write(KEYS.p, projects); renderProjects(); renderAdmin(); };
       it.appendChild(del); pList.appendChild(it);
     });
+
     const vList = document.getElementById('vList'); vList.innerHTML = '';
     videos.forEach((v, i) => {
       const it = makeEl('div', 'a-item');
@@ -1447,6 +1440,17 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
       del.onclick = () => { videos.splice(i, 1); write(KEYS.v, videos); renderVideos(); renderAdmin(); };
       it.appendChild(del); vList.appendChild(it);
     });
+
+    const rList = document.getElementById('rList'); rList.innerHTML = '';
+    reviews.forEach((r, i) => {
+      const it = makeEl('div', 'a-item');
+      it.innerHTML = `<div><h4>${r.name} · ${r.area}</h4><small>${r.text}</small></div>`;
+      const del = makeEl('button', 'btn btn-danger btn-sm', 'Delete');
+      del.type = 'button';
+      del.onclick = () => { reviews.splice(i, 1); write(KEYS.r, reviews); renderReviews(); renderAdmin(); };
+      it.appendChild(del); rList.appendChild(it);
+    });
+
     const uList = document.getElementById('uList'); uList.innerHTML = '';
     users.forEach((u, i) => {
       const it = makeEl('div', 'a-item');
@@ -1456,6 +1460,7 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
       del.onclick = () => { users.splice(i, 1); write(KEYS.u, users); renderAdmin(); };
       it.appendChild(del); uList.appendChild(it);
     });
+
     const lList = document.getElementById('lList'); lList.innerHTML = '';
     if(!leads.length) lList.innerHTML = '<p class="note">No enquiries yet. Submit any form on the website to see leads here.</p>';
     leads.forEach(l => {
@@ -1498,12 +1503,6 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
       thumbs.appendChild(img);
     });
   });
-  document.getElementById('uForm').addEventListener('submit', e => {
-    e.preventDefault();
-    users.unshift({ name: document.getElementById('uName').value.trim(), email: document.getElementById('uEmail').value.trim() });
-    write(KEYS.u, users); renderAdmin(); e.target.reset();
-    setMsg('uMsg', 'Team login created (demo mode)!', 'ok');
-  });
   document.getElementById('vForm').addEventListener('submit', e => {
     e.preventDefault();
     videos.unshift({
@@ -1516,14 +1515,29 @@ if (!window.__ANIL_EXTERNAL_LOADED__) {
     setMsg('vMsg', 'Video added!', 'ok');
   });
   document.getElementById('vCancel').addEventListener('click', () => document.getElementById('vForm').reset());
+  document.getElementById('rForm').addEventListener('submit', e => {
+    e.preventDefault();
+    reviews.unshift({
+      name: document.getElementById('rName').value.trim(),
+      area: document.getElementById('rArea').value.trim(),
+      text: '“' + document.getElementById('rText').value.trim().replace(/^[“"]|[”"]$/g, '') + '”'
+    });
+    write(KEYS.r, reviews); renderReviews(); renderAdmin(); e.target.reset();
+    setMsg('rMsg', 'Review published to the website!', 'ok');
+  });
+  document.getElementById('uForm').addEventListener('submit', e => {
+    e.preventDefault();
+    users.unshift({ name: document.getElementById('uName').value.trim(), email: document.getElementById('uEmail').value.trim() });
+    write(KEYS.u, users); renderAdmin(); e.target.reset();
+    setMsg('uMsg', 'Team login created!', 'ok');
+  });
 
   /* Init */
   renderProjects();
   renderVideos();
+  renderReviews();
   renderCart();
-}
+})();
 </script>
 </body>
 </html>
-anil_estates_merged.html
-Displaying anil_estates_merged.html.
