@@ -5,1368 +5,289 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anil Estates – Plots, Villas & Apartments in Visakhapatnam (Vizag)</title>
 <meta name="description" content="Anil Estates, ISO 9001:2015 certified real estate company in Visakhapatnam. RERA-approved plots, villas and apartments with clear titles. Plan a free site visit.">
-<meta name="theme-color" content="#061426">
+<meta name="theme-color" content="#0b2a4a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ===== DESIGN TOKENS ===== */
-:root{
-  --navy-950:#061426;
-  --navy-900:#0b2440;
-  --ocean:#0e4d7b;
-  --gold:#f4b942;
-  --gold-dark:#d99a1e;
-  --bg:#f4f7fb;
-  --card:#ffffff;
-  --ink:#0f1f33;
-  --mute:#52647a;
-  --line:#dde5ef;
-  --ok-bg:#e6f6ee;
-  --ok-ink:#0f6b43;
-  --err-bg:#fde8e8;
-  --err-ink:#9b1c1c;
-  --fh:"Space Grotesk",system-ui,sans-serif;
-  --fb:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --radius-xl:24px;
-  --radius-lg:18px;
-  --radius-md:12px;
-  --shadow-lg:0 24px 60px -24px rgba(6,20,38,.32);
-  --shadow-md:0 12px 32px -14px rgba(6,20,38,.18);
-  --shadow-sm:0 4px 16px -6px rgba(6,20,38,.10);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{
-  margin:0;
-  font:16px/1.65 var(--fb);
-  background:var(--bg);
-  color:var(--ink);
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3,h4{font-family:var(--fh);color:var(--navy-900);line-height:1.12;margin:0}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:3px solid var(--gold);outline-offset:2px;
-}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-
-/* ===== BUTTONS ===== */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 22px;border-radius:999px;font-weight:700;font-size:.94rem;
-  border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
-  white-space:nowrap;
-}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(0)}
-.btn-gold{background:var(--gold);color:var(--navy-950);box-shadow:0 8px 20px -6px rgba(244,185,66,.55)}
-.btn-gold:hover{background:#f7c55e}
-.btn-navy{background:var(--navy-900);color:#fff;box-shadow:0 8px 20px -8px rgba(11,36,64,.5)}
-.btn-navy:hover{background:var(--ocean)}
-.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.45);backdrop-filter:blur(8px)}
-.btn-ghost:hover{background:rgba(255,255,255,.2)}
-.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn-line:hover{border-color:var(--navy-900)}
-.btn-sm{padding:8px 14px;font-size:.84rem}
-.btn-danger{background:var(--err-bg);color:var(--err-ink)}
-
-/* ===== 1. FLOATING PILL GLASSMORPHIC NAVBAR ===== */
-.nav-wrap{
-  position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;z-index:80;
-  display:flex;justify-content:center;padding:0 14px;pointer-events:none;
-}
-.nav{
-  pointer-events:auto;
-  width:100%;max-width:1180px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:8px 10px 8px 16px;
-  border-radius:999px;
-  background:rgba(6,20,38,.74);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(244,185,66,.26);
-  box-shadow:0 16px 40px -12px rgba(6,20,38,.55), inset 0 1px 0 rgba(255,255,255,.12);
-  color:#fff;
-  transition:background .25s ease,box-shadow .25s ease;
-}
-.nav.scrolled{background:rgba(6,20,38,.90);box-shadow:0 20px 48px -14px rgba(6,20,38,.7)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:700;font-size:1.12rem;letter-spacing:.02em;color:#fff;white-space:nowrap}
-.logo-badge{
-  width:34px;height:34px;border-radius:10px;
-  background:linear-gradient(135deg,#f8cc6c,var(--gold-dark));
-  display:grid;place-items:center;color:var(--navy-950);font-weight:800;font-size:.95rem;
-  box-shadow:0 4px 12px rgba(244,185,66,.4);
-}
-.logo span b{color:var(--gold)}
-
-.nav-links{display:flex;align-items:center;gap:4px;margin:0 auto}
-.nav-links a{
-  padding:8px 13px;border-radius:999px;font-size:.88rem;font-weight:600;
-  color:rgba(255,255,255,.84);transition:background .2s,color .2s;white-space:nowrap;
-}
-.nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
-.nav-links a.active{background:rgba(244,185,66,.2);color:var(--gold)}
-
-.nav-actions{display:flex;align-items:center;gap:8px}
-.nav-call{padding:10px 18px;font-size:.88rem}
-
-/* Burger Button */
-.burger{
-  display:none;width:40px;height:40px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);
-  cursor:pointer;position:relative;align-items:center;justify-content:center;flex-direction:column;gap:5px;
-}
-.burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:transform .25s ease,opacity .2s ease}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
-
-/* Mobile Frosted-Glass Slide-Down Drawer */
-.drawer{
-  position:fixed;top:calc(74px + env(safe-area-inset-top,0px));left:14px;right:14px;z-index:79;
-  background:rgba(6,20,38,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
-  border:1px solid rgba(244,185,66,.28);border-radius:24px;padding:14px;
-  display:grid;gap:6px;box-shadow:0 24px 60px -16px rgba(0,0,0,.65);
-  transform:translateY(-16px);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease;
-}
-.drawer.open{transform:translateY(0);opacity:1;pointer-events:auto}
-.drawer a{
-  color:#fff;padding:12px 16px;border-radius:14px;font-weight:600;font-size:.98rem;
-  display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);
-}
-.drawer a:hover{background:rgba(244,185,66,.18);color:var(--gold)}
-
-@media (max-width:960px){
-  .nav-links{display:none}
-  .burger{display:flex}
-}
-@media (max-width:520px){
-  .nav-call{display:none}
-}
-
-/* ===== 2. HERO SECTION ===== */
-.hero{
-  position:relative;color:#fff;overflow:hidden;
-  background:
-    radial-gradient(820px 420px at 80% 24%,rgba(244,185,66,.24),transparent 65%),
-    radial-gradient(640px 380px at 14% 72%,rgba(14,77,123,.55),transparent 65%),
-    linear-gradient(160deg,var(--navy-950) 0%,var(--navy-900) 48%,var(--ocean) 100%);
-  padding:152px 0 110px;
-}
-.hero-in{position:relative;z-index:3;max-width:860px}
-.kicker{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 14px;border-radius:999px;
-  background:rgba(244,185,66,.14);border:1px solid rgba(244,185,66,.35);
-  color:var(--gold);font-size:.86rem;font-weight:700;letter-spacing:.03em;margin:0 0 18px;
-}
-.hero h1{
-  color:#fff;font-size:clamp(2.35rem,6vw,4.5rem);font-weight:700;letter-spacing:-.03em;
-  max-width:15ch;margin-bottom:18px;
-}
-.hero p.lead{font-size:clamp(1.04rem,2vw,1.24rem);color:rgba(255,255,255,.84);max-width:54ch;margin:0 0 28px}
-
-/* Modern Glass Search Bar */
-.search-bar{
-  display:grid;grid-template-columns:1fr 1fr auto;gap:10px;
-  background:rgba(255,255,255,.12);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(255,255,255,.24);
-  padding:10px;border-radius:20px;max-width:740px;
-  box-shadow:0 20px 44px -18px rgba(0,0,0,.45);
-}
-.search-bar select{
-  width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);
-  background:rgba(255,255,255,.94);color:var(--navy-950);font-weight:600;font-size:.94rem;cursor:pointer;
-}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px;z-index:2;pointer-events:none}
-@media (max-width:680px){
-  .hero{padding:124px 0 96px}
-  .search-bar{grid-template-columns:1fr}
-}
-
-/* ===== 3. TRUST STRIP CARD ===== */
-.trust-wrap{position:relative;z-index:10;margin-top:-44px}
-.trust{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-xl);
-  box-shadow:var(--shadow-lg);overflow:hidden;
-}
-.trust div{padding:22px 20px;border-right:1px solid var(--line);text-align:center}
-.trust div:last-child{border-right:0}
-.trust b{display:block;font-family:var(--fh);font-size:1.22rem;color:var(--navy-900);margin-bottom:2px}
-.trust span{font-size:.88rem;color:var(--mute);font-weight:500}
-@media (max-width:760px){
-  .trust{grid-template-columns:1fr 1fr}
-  .trust div:nth-child(2){border-right:0}
-  .trust div:nth-child(1),.trust div:nth-child(2){border-bottom:1px solid var(--line)}
-}
-
-/* ===== SECTIONS ===== */
-.sec{padding:82px 0}
-.sec-alt{background:#eef3f9;border-block:1px solid var(--line)}
-.sec-dark{background:linear-gradient(180deg,var(--navy-950),var(--navy-900));color:#fff}
-.sec-dark h2,.sec-dark h3,.sec-dark h4{color:#fff}
-.head{max-width:660px;margin-bottom:28px}
-.head h2{font-size:clamp(1.85rem,4vw,2.7rem);letter-spacing:-.02em;margin-bottom:8px}
-.head p{margin:0;color:var(--mute);font-size:1.02rem}
-
-/* ===== FILTER CHIPS ===== */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.chip{
-  padding:8px 18px;border-radius:999px;font-weight:600;font-size:.9rem;
-  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  cursor:pointer;transition:all .18s ease;
-}
-.chip:hover{border-color:var(--ocean)}
-.chip[aria-pressed="true"]{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
-
-/* ===== PROJECT CARDS GRID ===== */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
-.p-card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-xl);
-  overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
-  transition:transform .22s ease,box-shadow .22s ease;
-}
-.p-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
-.p-art{position:relative;cursor:pointer}
-.p-art svg{display:block;width:100%;height:185px}
-.p-rera{
-  position:absolute;top:12px;left:12px;
-  padding:4px 10px;border-radius:999px;font-size:.74rem;font-weight:700;
-  background:rgba(6,20,38,.78);color:var(--gold);backdrop-filter:blur(6px);
-}
-.p-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
-.p-top h3{font-size:1.2rem;cursor:pointer}
-.tag{
-  padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;
-  background:#eaf1f8;color:var(--ocean);white-space:nowrap;
-}
-.p-meta{margin:0 0 12px;color:var(--mute);font-size:.92rem}
-.p-price{font-family:var(--fh);font-size:1.12rem;font-weight:700;color:var(--navy-900);margin-bottom:14px}
-.p-actions{display:flex;gap:8px;margin-top:auto}
-.p-actions .btn{flex:1}
-.empty{padding:28px;border:1.5px dashed var(--line);border-radius:var(--radius-lg);text-align:center;color:var(--mute)}
-
-/* ===== VIDEO REELS RAIL ===== */
-.reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
-.reels::-webkit-scrollbar{height:6px}
-.reels::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
-.reel{
-  flex:0 0 min(230px,70vw);aspect-ratio:9/16;scroll-snap-align:start;
-  border-radius:var(--radius-xl);border:0;cursor:pointer;position:relative;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:flex-end;padding:18px;text-align:left;color:#fff;
-  box-shadow:var(--shadow-md);transition:transform .22s ease;
-}
-.reel:hover{transform:translateY(-4px)}
-.reel .play{
-  position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
-  width:60px;height:60px;border-radius:50%;
-  background:rgba(244,185,66,.92);color:var(--navy-950);
-  display:grid;place-items:center;font-size:1.25rem;padding-left:3px;
-  box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .2s;
-}
-.reel:hover .play{transform:translate(-50%,-50%) scale(1.08)}
-.reel b{font-family:var(--fh);font-size:1.06rem;line-height:1.2}
-.reel small{opacity:.85;font-size:.82rem;margin-top:3px}
-.rg1{background:linear-gradient(170deg,#0e4d7b,#061426)}
-.rg2{background:linear-gradient(170deg,#b86234,#2d1832)}
-.rg3{background:linear-gradient(170deg,#1f6f64,#061426)}
-.rg4{background:linear-gradient(170deg,#4c4aa3,#061426)}
-
-/* ===== SPLIT LAYOUT & FORMS ===== */
-.split{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:start}
-@media (max-width:860px){.split{grid-template-columns:1fr;gap:28px}}
-.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-.ticks li{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--navy-900)}
-.ticks li::before{
-  content:"✓";width:26px;height:26px;border-radius:50%;
-  background:var(--ok-bg);color:var(--ok-ink);display:grid;place-items:center;font-size:.85rem;flex-shrink:0;
-}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-xl);
-  padding:28px;box-shadow:var(--shadow-md);
-}
-.form{display:grid;gap:14px}
-.form label{display:grid;gap:5px;font-size:.88rem;font-weight:600;color:var(--navy-900)}
-.form input,.form select,.form textarea{
-  width:100%;padding:12px 14px;border-radius:var(--radius-md);
-  border:1.5px solid var(--line);background:#f8fafd;color:var(--ink);font-size:.96rem;
-  transition:border-color .18s;
-}
-.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--ocean);background:#fff}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:540px){.row2{grid-template-columns:1fr}}
-.form label.check{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer}
-.form label.check input{width:18px;height:18px;accent-color:var(--navy-900)}
-.note{font-size:.82rem;color:var(--mute);margin:0}
-.msg{margin:0;padding:10px 14px;border-radius:var(--radius-md);font-size:.9rem;font-weight:600;display:none}
-.msg.ok{display:block;background:var(--ok-bg);color:var(--ok-ink)}
-.msg.err{display:block;background:var(--err-bg);color:var(--err-ink)}
-
-/* ===== ABOUT, FOUNDER, WHY, TIMELINE, CORRIDORS ===== */
-.mpf{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
-@media (max-width:640px){.mpf{grid-template-columns:1fr}}
-.mpf div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px}
-.mpf b{display:block;font-family:var(--fh);color:var(--navy-900);margin-bottom:4px}
-.mpf span{font-size:.9rem;color:var(--mute)}
-
-.founder{
-  margin:0;background:linear-gradient(155deg,var(--navy-950),var(--ocean));
-  color:#fff;border-radius:var(--radius-xl);padding:34px;box-shadow:var(--shadow-lg);
-}
-.founder-media{display:flex;align-items:center;gap:16px;margin-bottom:20px}
-.founder img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
-.founder-avatar{
-  width:76px;height:76px;border-radius:50%;
-  background:linear-gradient(135deg,#f8cc6c,var(--gold-dark));
-  color:var(--navy-950);font-family:var(--fh);font-weight:800;font-size:1.5rem;
-  display:grid;place-items:center;flex-shrink:0;border:3px solid rgba(255,255,255,.3);
-}
-.founder p.quote{font-family:var(--fh);font-size:clamp(1.15rem,2.2vw,1.42rem);line-height:1.4;margin:0 0 18px}
-.founder footer b{color:var(--gold);font-size:1.05rem}
-.founder footer span{opacity:.8;font-size:.9rem}
-
-.sub-h{font-size:1.55rem;margin:56px 0 20px}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media (max-width:860px){.why-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:540px){.why-grid{grid-template-columns:1fr}}
-.why-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm)}
-.why-card h4{font-size:1.1rem;margin:0 0 6px}
-.why-card p{margin:0;color:var(--mute);font-size:.93rem}
-
-/* 5-Step Horizontal Timeline */
-.steps{
-  list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;
-  counter-reset:st;position:relative;
-}
-.steps::before{
-  content:"";position:absolute;top:22px;left:22px;right:22px;height:2px;
-  background:linear-gradient(90deg,var(--gold),var(--ocean));z-index:0;
-}
-.steps li{
-  counter-increment:st;position:relative;z-index:1;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  padding:20px 16px;box-shadow:var(--shadow-sm);
-}
-.steps li::before{
-  content:counter(st);display:grid;place-items:center;
-  width:38px;height:38px;border-radius:50%;background:var(--navy-900);color:var(--gold);
-  font-family:var(--fh);font-weight:700;margin-bottom:12px;border:3px solid var(--bg);
-}
-.steps li b{display:block;font-family:var(--fh);color:var(--navy-900);margin-bottom:4px;font-size:.98rem}
-.steps li span{font-size:.86rem;color:var(--mute);line-height:1.45;display:block}
-@media (max-width:920px){
-  .steps{grid-template-columns:1fr 1fr}
-  .steps::before{display:none}
-}
-@media (max-width:520px){.steps{grid-template-columns:1fr}}
-
-/* 4 Gradient Corridor Cards */
-.corridors{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media (max-width:860px){.corridors{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.corridors{grid-template-columns:1fr}}
-.corridor{
-  min-height:190px;border-radius:var(--radius-xl);padding:22px;color:#fff;
-  display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;
-  transition:transform .22s ease,box-shadow .22s ease;box-shadow:var(--shadow-md);
-}
-.corridor:hover{transform:translateY(-5px)}
-.corridor h4{color:#fff;font-size:1.3rem;margin-bottom:4px}
-.corridor p{margin:0;font-size:.88rem;opacity:.88}
-.c1{background:linear-gradient(155deg,#0e4d7b,#061426)}
-.c2{background:linear-gradient(155deg,#187a96,#0b2440)}
-.c3{background:linear-gradient(155deg,#b56132,#3b1d35)}
-.c4{background:linear-gradient(155deg,#216e60,#0b2440)}
-
-/* ===== REVIEWS ===== */
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media (max-width:820px){.reviews{grid-template-columns:1fr}}
-.rev-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-sm)}
-.stars{color:var(--gold-dark);letter-spacing:2px;font-size:.95rem;margin-bottom:10px}
-.rev-card p{margin:0 0 14px;color:var(--ink);font-size:.96rem}
-.rev-card footer b{color:var(--navy-900);font-size:.94rem}
-.rev-card footer span{color:var(--mute);font-size:.84rem}
-
-/* ===== CONTACT ===== */
-.contact-list{display:grid;gap:10px;margin:20px 0 0;font-weight:600}
-.contact-list a{color:var(--ocean)}
-.contact-list a:hover{text-decoration:underline}
-
-/* ===== BANKING PARTNERS MARQUEE ===== */
-.banks{padding:48px 0;background:var(--card);border-top:1px solid var(--line);overflow:hidden}
-.banks h3{text-align:center;font-size:1.3rem;margin-bottom:22px}
-.marquee{display:flex;gap:18px;width:max-content;animation:scroll 28s linear infinite}
-.marquee:hover{animation-play-state:paused}
-.bank-pill{
-  padding:11px 24px;border-radius:999px;background:var(--bg);
-  border:1px solid var(--line);font-family:var(--fh);font-weight:700;color:var(--navy-900);
-  white-space:nowrap;font-size:.94rem;
-}
-@keyframes scroll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marquee{animation:none}}
-
-/* ===== FOOTER ===== */
-.foot{background:var(--navy-950);color:rgba(255,255,255,.78);padding:34px 0 100px;font-size:.9rem}
-.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.foot a{color:var(--gold);font-weight:700}
-
-/* ===== FLOATING WHATSAPP, CHATBOT, SHORTLIST BAR, MOBILE DOCK ===== */
-.wa{
-  position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;
-  background:#1faa59;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;
-  box-shadow:0 12px 28px -8px rgba(31,170,89,.55);display:inline-flex;align-items:center;gap:6px;
-}
-.chat-open{
-  position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;
-  background:var(--navy-900);color:#fff;border:1px solid rgba(244,185,66,.4);
-  padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;
-  box-shadow:0 12px 28px -8px rgba(6,20,38,.55);
-}
-.chat{
-  position:fixed;left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:75;
-  width:min(340px,calc(100vw - 32px));max-height:440px;
-  background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;
-  box-shadow:var(--shadow-lg);display:flex;flex-direction:column;
-}
-.chat[hidden]{display:none}
-.chat-head{background:var(--navy-900);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.chat-head small{display:block;font-size:.74rem;opacity:.75}
-.chat-head button{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
-.chat-body{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:190px;background:var(--bg);flex:1}
-.cmsg{padding:9px 12px;border-radius:14px;font-size:.88rem;max-width:86%;line-height:1.4}
-.cmsg.bot{background:var(--card);border:1px solid var(--line);align-self:flex-start}
-.cmsg.usr{background:var(--navy-900);color:#fff;align-self:flex-end}
-.chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
-.chat-quick button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.76rem;font-weight:600;cursor:pointer;color:var(--navy-900)}
-.chat-input{display:flex;gap:6px;padding:8px;background:var(--card);border-top:1px solid var(--line)}
-.chat-input input{flex:1;padding:9px 12px;border-radius:999px;border:1px solid var(--line);font-size:.88rem}
-.chat-input button{padding:9px 16px;border-radius:999px;border:0;background:var(--gold);color:var(--navy-950);font-weight:700;cursor:pointer}
-
-.cart{
-  position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:72;
-  background:var(--navy-950);color:#fff;border:1px solid rgba(244,185,66,.35);
-  border-radius:20px;padding:12px 18px;width:min(640px,calc(100vw - 28px));
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-  box-shadow:0 20px 44px -10px rgba(0,0,0,.6);
-}
-.cart[hidden]{display:none}
-.cart p{margin:0;font-size:.9rem;font-weight:600}
-.cart-btns{display:flex;gap:6px;flex-wrap:wrap}
-
-/* Floating Pill Bottom Quick-Dock on Mobile */
-.dock{display:none}
-@media (max-width:760px){
-  .dock{
-    display:flex;position:fixed;left:12px;right:12px;
-    bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:74;
-    background:rgba(6,20,38,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    border:1px solid rgba(244,185,66,.26);border-radius:999px;
-    padding:6px 10px;justify-content:space-around;box-shadow:0 14px 36px rgba(0,0,0,.5);
-  }
-  .dock a{
-    color:rgba(255,255,255,.86);font-size:.72rem;font-weight:600;
-    display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border-radius:12px;
-  }
-  .dock a i{font-style:normal;font-size:1.05rem}
-  .wa,.chat-open{bottom:calc(74px + env(safe-area-inset-bottom,0px));padding:9px 14px;font-size:.82rem}
-  .chat{bottom:calc(124px + env(safe-area-inset-bottom,0px))}
-  .cart{bottom:calc(124px + env(safe-area-inset-bottom,0px))}
-}
-
-/* ===== MODALS (PROJECT DETAILS & VIDEO PLAYER) ===== */
-dialog{
-  border:0;border-radius:var(--radius-xl);padding:0;width:min(540px,calc(100vw - 24px));
-  background:var(--card);color:var(--ink);overflow:hidden;box-shadow:var(--shadow-lg);
-}
-dialog::backdrop{background:rgba(6,20,38,.74);backdrop-filter:blur(5px)}
-.m-close{
-  position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
-  border:0;background:rgba(6,20,38,.7);color:#fff;font-size:1.4rem;cursor:pointer;z-index:2;
-}
-.m-body{padding:20px 24px 24px}
-.m-nav{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
-.m-nav .btn{flex:1}
-
-.player{
-  position:fixed;inset:0;z-index:95;background:rgba(6,20,38,.92);backdrop-filter:blur(10px);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px;
-}
-.player[hidden]{display:none}
-.p-close{
-  position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:1.6rem;cursor:pointer;
-}
-.p-box{
-  width:min(320px,82vw);aspect-ratio:9/16;max-height:66vh;border-radius:22px;overflow:hidden;
-  background:var(--navy-900);border:1px solid rgba(244,185,66,.35);display:grid;place-items:center;color:#fff;text-align:center;
-}
-.p-box iframe{width:100%;height:100%;border:0}
-.p-info{color:#fff;text-align:center}
-.p-info b{font-family:var(--fh);font-size:1.2rem;display:block}
-.p-info span{opacity:.8;font-size:.9rem}
-.p-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-
-/* ===== ADMIN PANEL ===== */
-#adminApp{position:fixed;inset:0;z-index:100;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column}
-#adminApp[hidden]{display:none}
-.a-bar{
-  background:var(--navy-950);color:#fff;padding:14px 20px;
-  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;
-}
-.a-bar a{color:var(--gold);font-weight:700;font-size:.9rem}
-.a-main{max-width:960px;width:100%;margin:24px auto 60px;padding:0 20px;display:grid;gap:20px}
-.a-list{display:grid;gap:10px;margin-top:16px}
-.a-item{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
-  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-}
-.a-item h4{font-size:1rem;margin:0 0 2px}
-.a-item small{color:var(--mute)}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
-
 <div id="site">
-  <!-- ===== 1. MODERN FLOATING PILL GLASSMORPHIC NAVBAR ===== -->
-  <div class="nav-wrap">
-    <header class="nav" id="navbar">
-      <a class="logo" href="#top">
-        <span class="logo-badge" aria-hidden="true">AE</span>
-        <span><b>ANIL</b> ESTATES</span>
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="#projects">Projects</a>
-        <a href="#reels">Videos</a>
-        <a href="#visit">Site visit</a>
-        <a href="#about">About</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#contact">Contact</a>
-        <a href="#admin" data-open-admin>Admin</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-gold nav-call" href="tel:8978954154">Call 89789 54154</a>
-        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-      </div>
-    </header>
-  </div>
 
-  <!-- Mobile Frosted-Glass Slide-Down Drawer -->
-  <nav class="drawer" id="drawer" aria-label="Mobile menu">
-    <a href="#projects">Projects <span>→</span></a>
-    <a href="#reels">Videos <span>→</span></a>
-    <a href="#visit">Site visit <span>→</span></a>
-    <a href="#about">About <span>→</span></a>
-    <a href="#reviews">Reviews <span>→</span></a>
-    <a href="#contact">Contact <span>→</span></a>
-    <a href="#admin" data-open-admin>🔐 Admin <span>→</span></a>
-    <a href="tel:8978954154" style="background:var(--gold);color:var(--navy-950);justify-content:center">Call 89789 54154</a>
+<header class="nav" id="top">
+  <a class="logo" href="#top"><b>ANIL</b> ESTATES</a>
+  <nav id="menu" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#reels">Videos</a>
+    <a href="#visit">Site visit</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="#admin">🔐 Admin</a>
   </nav>
+  <a class="btn btn-gold nav-call" href="tel:8978954154">Call 89789 54154</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
 
-  <!-- ===== 2. HERO SECTION ===== -->
-  <section class="hero" id="top">
-    <div class="wrap">
-      <div class="hero-in">
-        <p class="kicker">Visakhapatnam, the City of Destiny</p>
-        <h1>Own a piece of Vizag, where the hills meet the sea</h1>
-        <p class="lead">Clear titles, RERA-backed layouts and high-appreciation investments, minutes from the beach.</p>
-        <form class="search-bar" id="searchForm">
-          <select id="fArea" aria-label="Area">
-            <option value="">All areas</option>
-            <option>Bheemili</option>
-            <option>Anandapuram</option>
-            <option>Madhurawada</option>
-            <option>Pendurthi</option>
-          </select>
-          <select id="fType" aria-label="Property type">
-            <option value="">All types</option>
-            <option>Plots</option>
-            <option>Villas</option>
-            <option>Apartments</option>
-            <option>Commercial</option>
-          </select>
-          <button class="btn btn-gold" type="submit">Find properties</button>
-        </form>
-        <div class="hero-cta">
-          <a class="btn btn-ghost" href="#visit">Book a free site visit</a>
-          <button class="btn btn-ghost" type="button" id="priceListBtn">Get price list</button>
-        </div>
-      </div>
+<section class="hero">
+  <div class="hero-in">
+    <p class="kicker">Visakhapatnam, the City of Destiny</p>
+    <h1>Own a piece of Vizag, where the hills meet the sea</h1>
+    <p class="lead">Clear titles, RERA-backed layouts and high-appreciation investments, minutes from the beach.</p>
+    <form class="search" id="searchForm">
+      <select id="fArea" aria-label="Area"><option value="">All areas</option><option>Bheemili</option><option>Anandapuram</option><option>Madhurawada</option><option>Pendurthi</option></select>
+      <select id="fType" aria-label="Property type"><option value="">All types</option><option>Plots</option><option>Villas</option><option>Apartments</option><option>Commercial</option></select>
+      <button class="btn btn-gold" type="submit">Find properties</button>
+    </form>
+    <div class="hero-cta">
+      <a class="btn btn-ghost" href="#visit">Book a free site visit</a>
+      <button class="btn btn-ghost" data-lead="Price list">Get price list</button>
     </div>
-    <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 108 L180 48 L330 98 L520 28 L720 102 L900 58 L1100 108 L1300 52 L1440 94 V160 H0Z" fill="#0e4d7b" opacity=".55"/>
-      <path d="M0 132 C240 96 480 156 720 126 C960 96 1200 156 1440 120 V160 H0Z" fill="#f4f7fb"/>
-    </svg>
-  </section>
-
-  <!-- ===== 3. TRUST STRIP CARD ===== -->
-  <div class="wrap trust-wrap">
-    <section class="trust" aria-label="Trust badges">
-      <div><b>100%</b><span>Legal clarity</span></div>
-      <div><b>ISO 9001:2015</b><span>Certified quality</span></div>
-      <div><b>RERA</b><span>Approved layouts</span></div>
-      <div><b>Bank loans</b><span>Approval support</span></div>
-    </section>
   </div>
-
-  <!-- ===== 4. FEATURED PROJECTS ===== -->
-  <section class="sec" id="projects">
-    <div class="wrap">
-      <div class="head">
-        <h2>Featured projects</h2>
-        <p>Handpicked layouts across Vizag. All projects are open to view, no sign-up needed.</p>
-      </div>
-      <div class="chips" id="chips"></div>
-      <div class="grid" id="projectGrid"></div>
-      <p class="empty" id="noProj" hidden>No projects match this filter. Call us and we will find one for you.</p>
-    </div>
-  </section>
-
-  <!-- ===== 5. WATCH OUR PROJECTS (VIDEOS) ===== -->
-  <section class="sec sec-alt" id="reels">
-    <div class="wrap">
-      <div class="head">
-        <h2>Watch our projects</h2>
-        <p>Short walkthroughs made for your phone. Tap a video to play.</p>
-      </div>
-      <div class="reels" id="reelRow"></div>
-    </div>
-  </section>
-
-  <!-- ===== 6. PLAN YOUR SITE VISIT ===== -->
-  <section class="sec" id="visit">
-    <div class="wrap split">
-      <div>
-        <div class="head" style="margin-bottom:16px">
-          <h2>Plan your site visit</h2>
-          <p>Pick a project, date and time. We confirm on WhatsApp and can arrange pickup.</p>
-        </div>
-        <ul class="ticks">
-          <li>Free visit, no obligation</li>
-          <li>Documents shown on site</li>
-          <li>Support from visit to registration</li>
-        </ul>
-      </div>
-      <form class="card form" id="visitForm" novalidate>
-        <label>Project<select name="project" id="visitProject" required></select></label>
-        <div class="row2">
-          <label>Preferred date<input type="date" name="date" required></label>
-          <label>Time slot
-            <select name="slot">
-              <option>Morning (9–12)</option>
-              <option>Afternoon (12–4)</option>
-              <option>Evening (4–6)</option>
-            </select>
-          </label>
-        </div>
-        <div class="row2">
-          <label>Your name<input name="name" autocomplete="name" required placeholder="Full name"></label>
-          <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel" required></label>
-        </div>
-        <label class="check"><input type="checkbox" name="pickup"> I need pickup from my place</label>
-        <button class="btn btn-navy" type="submit">Confirm my visit</button>
-        <p class="note">By submitting, you agree to be contacted by Anil Estates about your enquiry.</p>
-        <p class="msg" id="visitMsg" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ===== 7. WHO WE ARE / ABOUT ===== -->
-  <section class="sec sec-alt" id="about">
-    <div class="wrap">
-      <div class="split">
-        <div>
-          <div class="head" style="margin-bottom:16px">
-            <h2>Who we are</h2>
-          </div>
-          <p>Anil Estates is an ISO 9001:2015 certified real estate company in Visakhapatnam, offering plots, villas and apartments with clear titles and RERA-backed layouts.</p>
-          <p>Buying land is one of the biggest decisions a family makes. We keep every step open: you see the documents before you pay, and you know exactly what you are paying for.</p>
-          <div class="mpf">
-            <div><b>Our mission</b><span>Make property buying in Vizag simple, legal and safe for every family.</span></div>
-            <div><b>Our promise</b><span>Verified documents, no hidden terms, and support from site visit to registration.</span></div>
-            <div><b>Our focus</b><span>High-appreciation locations that grow with the city.</span></div>
-          </div>
-        </div>
-        <blockquote class="founder">
-          <div class="founder-media">
-            <img src="anil-kumar.jpeg" alt="Abothula Anil Kumar, Founder and CEO of Anil Estates" onerror="this.style.display='none';document.getElementById('akAv').style.display='grid'">
-            <div class="founder-avatar" id="akAv" style="display:none">AK</div>
-            <div>
-              <footer style="display:block"><b>Abothula Anil Kumar</b><br><span>Founder &amp; CEO</span></footer>
-            </div>
-          </div>
-          <p class="quote">“Our philosophy rests on two principles: uncompromising legal transparency and high-value appreciation for every client. We turn raw land into thriving communities in Visakhapatnam.”</p>
-        </blockquote>
-      </div>
-
-      <h3 class="sub-h">Why families choose us</h3>
-      <div class="why-grid">
-        <div class="why-card"><h4>Clear titles</h4><p>Every layout is checked, and documents are shown to you on site.</p></div>
-        <div class="why-card"><h4>RERA approved</h4><p>Projects are registered, so your purchase is protected by law.</p></div>
-        <div class="why-card"><h4>Honest pricing</h4><p>No hidden terms. You know the full cost before you decide.</p></div>
-        <div class="why-card"><h4>Bank loan support</h4><p>We guide you through approvals and the paperwork banks ask for.</p></div>
-        <div class="why-card"><h4>Registration help</h4><p>Our team stays with you until the registration is complete.</p></div>
-        <div class="why-card"><h4>Free site visits</h4><p>See the land with our team, with pickup arranged if you need it.</p></div>
-      </div>
-
-      <h3 class="sub-h">How buying works with us</h3>
-      <ol class="steps">
-        <li><b>Tell us what you need</b><span>Share your budget, area and property type.</span></li>
-        <li><b>Visit the site</b><span>Walk the layout with our team, free of charge.</span></li>
-        <li><b>Check the documents</b><span>Review titles and approvals before you commit.</span></li>
-        <li><b>Book and arrange finance</b><span>Reserve your plot or home, with bank loan support.</span></li>
-        <li><b>Register</b><span>We support you through registration and handover.</span></li>
-      </ol>
-
-      <h3 class="sub-h">Where we build</h3>
-      <div class="corridors">
-        <div class="corridor c1" data-area="Madhurawada"><h4>Madhurawada</h4><p>A popular growth area near the IT corridor and Rushikonda.</p></div>
-        <div class="corridor c2" data-area="Bheemili"><h4>Bheemili</h4><p>Coastal location, close to the beach and the Bheemili–Vizag road.</p></div>
-        <div class="corridor c3" data-area="Anandapuram"><h4>Anandapuram</h4><p>A developing area on the northern edge of the city.</p></div>
-        <div class="corridor c4" data-area="Pendurthi"><h4>Pendurthi</h4><p>Well connected to Simhachalam and the western side of Vizag.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 8. HAPPY CUSTOMERS / REVIEWS ===== -->
-  <section class="sec" id="reviews">
-    <div class="wrap">
-      <div class="head">
-        <h2>Happy customers</h2>
-        <p>Trusted by families across Visakhapatnam.</p>
-      </div>
-      <div class="reviews">
-        <div class="rev-card">
-          <div class="stars">★★★★★</div>
-          <p>“Every legal document was shown before we booked. Smooth registration at Madhurawada with zero hidden charges.”</p>
-          <footer><b>Ramesh &amp; Lakshmi K.</b><br><span>Madhurawada</span></footer>
-        </div>
-        <div class="rev-card">
-          <div class="stars">★★★★★</div>
-          <p>“The team arranged pickup for our Bheemili site visit and helped with the entire SBI bank loan process.”</p>
-          <footer><b>Srinivas Rao M.</b><br><span>Bheemili</span></footer>
-        </div>
-        <div class="rev-card">
-          <div class="stars">★★★★★</div>
-          <p>“Transparent pricing and clear RERA approvals. Very happy with our investment plot in Anandapuram.”</p>
-          <footer><b>Priya &amp; Karthik V.</b><br><span>Anandapuram</span></footer>
-        </div>
-      </div>
-      <p class="note" style="text-align:center;margin-top:20px">Bought from us? <a href="#contact" style="color:var(--ocean);font-weight:700">Tell us about your experience</a>. Reviews are checked before they are published.</p>
-    </div>
-  </section>
-
-  <!-- ===== 9. CONTACT US ===== -->
-  <section class="sec sec-alt" id="contact">
-    <div class="wrap split">
-      <div>
-        <div class="head" style="margin-bottom:14px">
-          <h2>Contact us</h2>
-          <p>Tell us what you are looking for and we will call you back.</p>
-        </div>
-        <div class="contact-list">
-          <a href="tel:8978954154">Call 8978954154</a>
-          <a href="https://wa.me/918978954154" target="_blank" rel="noopener">WhatsApp us</a>
-          <a href="mailto:info@anilestates.com">info@anilestates.com</a>
-          <span style="color:var(--mute);font-weight:500">Corporate Office, Visakhapatnam, Andhra Pradesh</span>
-        </div>
-      </div>
-      <form class="card form" id="contactForm" novalidate>
-        <label>Your name<input name="name" autocomplete="name" required placeholder="Full name"></label>
-        <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required></label>
-        <label>Message<textarea name="message" rows="3" placeholder="Tell us your budget or preferred location"></textarea></label>
-        <button class="btn btn-navy" type="submit">Request a callback</button>
-        <p class="note">By submitting, you agree to be contacted by Anil Estates about your enquiry.</p>
-        <p class="msg" id="contactMsg" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ===== 10. WORK WITH US / CAREERS ===== -->
-  <section class="sec" id="careers">
-    <div class="wrap split">
-      <div>
-        <div class="head" style="margin-bottom:14px">
-          <h2>Work with us</h2>
-        </div>
-        <p><b>Sales Executive</b> – meet clients, conduct site visits, close bookings.<br><b>Telecaller</b> – handle enquiries and schedule site visits. Both full-time in Visakhapatnam.</p>
-      </div>
-      <form class="card form" id="careerForm" novalidate>
-        <label>Name<input name="name" required placeholder="Full name"></label>
-        <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit number"></label>
-        <label>Position<select name="position"><option>Sales Executive</option><option>Telecaller</option></select></label>
-        <button class="btn btn-navy" type="submit">Apply now</button>
-        <p class="msg" id="careerMsg" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ===== 11. BANKING PARTNERS MARQUEE ===== -->
-  <section class="banks" aria-label="Banking partners">
-    <h3>Our banking partners</h3>
-    <div class="marquee" id="bankMarquee"></div>
-  </section>
-
-  <!-- ===== 12. FOOTER ===== -->
-  <footer class="foot">
-    <div class="wrap foot-in">
-      <p style="margin:0">© 2026 Anil Estates. All rights reserved. ISO 9001:2015 certified · RERA approved projects</p>
-      <p style="margin:0"><a href="#admin" data-open-admin>Admin</a></p>
-    </div>
-  </footer>
-</div>
-
-<!-- Floating WhatsApp Button -->
-<a class="wa" href="https://wa.me/918978954154" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
-
-<!-- Shortlist Cart Bar -->
-<div id="cartBar" class="cart" hidden>
-  <p id="cartText"></p>
-  <div class="cart-btns">
-    <button class="btn btn-gold btn-sm" id="cartAsk" type="button">Ask details on WhatsApp</button>
-    <button class="btn btn-ghost btn-sm" id="cartVisit" type="button">Plan visit</button>
-    <button class="btn btn-ghost btn-sm" id="cartClear" type="button">Clear</button>
-  </div>
-</div>
-
-<!-- Floating Mobile Bottom Quick-Dock -->
-<nav class="dock" aria-label="Quick">
-  <a href="#top"><i>🏠</i>Home</a>
-  <a href="#projects"><i>🏢</i>Projects</a>
-  <a href="#reels"><i>🎬</i>Videos</a>
-  <a href="#visit"><i>📅</i>Visit</a>
-  <a href="#admin" data-open-admin><i>🔐</i>Admin</a>
-</nav>
-
-<!-- Interactive Chatbot Widget -->
-<button class="chat-open" id="chatOpen" type="button" aria-label="Open chat">Chat with us</button>
-<section class="chat" id="chat" aria-label="Chat assistant" hidden>
-  <div class="chat-head">
-    <div><b>Anil Estates Assistant</b><small>Usually replies instantly</small></div>
-    <button id="chatClose" type="button" aria-label="Close chat">×</button>
-  </div>
-  <div class="chat-body" id="chatBody" aria-live="polite"></div>
-  <div class="chat-quick">
-    <button type="button" data-q="Locations">Locations</button>
-    <button type="button" data-q="Pricing">Pricing</button>
-    <button type="button" data-q="Site visit">Site visit</button>
-    <button type="button" data-q="Call number">Call us</button>
-  </div>
-  <form class="chat-input" id="chatForm" autocomplete="off">
-    <input id="chatText" placeholder="Type here…" aria-label="Type your message">
-    <button type="submit">Send</button>
-  </form>
+  <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 110 L180 50 L330 100 L520 30 L720 105 L900 60 L1100 110 L1300 55 L1440 95 V160 H0Z" fill="#14456f" opacity=".55"/>
+    <path d="M0 135 C240 100 480 160 720 130 C960 100 1200 160 1440 125 V160 H0Z" fill="#f6efe3"/>
+  </svg>
 </section>
 
-<!-- Project Details Modal -->
-<dialog id="projModal" aria-label="Project details">
-  <button class="m-close" id="pmClose" type="button" aria-label="Close">×</button>
-  <div id="pmArt"></div>
-  <div class="m-body">
-    <span class="tag" id="pmTag"></span>
-    <h3 id="pmName" style="margin:10px 0 6px;font-size:1.5rem"></h3>
-    <p id="pmMeta" style="margin:0 0 8px;font-weight:700;color:var(--navy-900)"></p>
-    <p id="pmDesc" style="margin:0;color:var(--mute)"></p>
-    <div class="m-nav">
-      <button class="btn btn-line btn-sm" id="pmPrev" type="button">Previous</button>
-      <button class="btn btn-navy btn-sm" id="pmVisit" type="button">Book a visit</button>
-      <button class="btn btn-line btn-sm" id="pmNext" type="button">Next</button>
-    </div>
-  </div>
-</dialog>
+<section class="trust">
+  <div><b>100%</b><span>Legal clarity</span></div>
+  <div><b>ISO 9001:2015</b><span>Certified quality</span></div>
+  <div><b>RERA</b><span>Approved layouts</span></div>
+  <div><b>Bank loans</b><span>Approval support</span></div>
+</section>
 
-<!-- Video Player Modal (#player) -->
-<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Video player">
-  <button class="p-close" id="pClose" type="button" aria-label="Close video">×</button>
-  <div class="p-box" id="pBox"></div>
-  <div class="p-info" id="pInfo"></div>
-  <div class="p-nav">
-    <button class="btn btn-ghost" id="pPrev" type="button">Previous</button>
-    <button class="btn btn-gold" id="pVisit" type="button">Book a visit</button>
-    <button class="btn btn-ghost" id="pNext" type="button">Next</button>
+<section class="sec" id="projects">
+  <div class="head">
+    <h2>Featured projects</h2>
+    <p>Handpicked layouts across Vizag. All projects are open to view, no sign-up needed.</p>
   </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="projectGrid"></div>
+  <p class="empty" id="noProj" hidden>No projects match this filter. Call us and we will find one for you.</p>
+</section>
+
+<section class="sec" id="reels">
+  <div class="head"><h2>Watch our projects</h2><p>Short walkthroughs made for your phone. Tap a video to play.</p></div>
+  <div class="reels" id="reelRow"></div>
+  <p class="empty" id="noReels" hidden>Videos are coming soon.</p>
+</section>
+
+<section class="sec band" id="visit">
+  <div class="split">
+    <div>
+      <h2>Plan your site visit</h2>
+      <p>Pick a project, date and time. We confirm on WhatsApp and can arrange pickup.</p>
+      <ul class="ticks"><li>Free visit, no obligation</li><li>Documents shown on site</li><li>Support from visit to registration</li></ul>
+    </div>
+    <form class="card form" id="visitForm" novalidate>
+      <label>Project<select name="project" id="visitProject" required></select></label>
+      <div class="row2">
+        <label>Preferred date<input type="date" name="date" required></label>
+        <label>Time slot<select name="slot"><option>Morning (9–12)</option><option>Afternoon (12–4)</option><option>Evening (4–6)</option></select></label>
+      </div>
+      <div class="row2">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel" required></label>
+      </div>
+      <label class="check"><input type="checkbox" name="pickup"> I need pickup from my place</label>
+      <button class="btn btn-navy" type="submit">Confirm my visit</button>
+      <p class="note">By submitting, you agree to be contacted by Anil Estates about your enquiry.</p>
+      <p class="msg" id="visitMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="split">
+    <div>
+      <h2>Who we are</h2>
+      <p>Anil Estates is an ISO 9001:2015 certified real estate company in Visakhapatnam, offering plots, villas and apartments with clear titles and RERA-backed layouts.</p>
+      <p>Buying land is one of the biggest decisions a family makes. We keep every step open: you see the documents before you pay, and you know exactly what you are paying for.</p>
+      <p><b>Our mission.</b> Make property buying in Vizag simple, legal and safe for every family.</p>
+      <p><b>Our promise.</b> Verified documents, no hidden terms, and support from site visit to registration.</p>
+      <p><b>Our focus.</b> High-appreciation locations that grow with the city.</p>
+    </div>
+    <blockquote class="founder">
+      <img src="anil-kumar.jpeg" alt="Abothula Anil Kumar, Founder and CEO of Anil Estates" loading="lazy">
+      “Our philosophy rests on two principles: uncompromising legal transparency and high-value appreciation for every client. We turn raw land into thriving communities in Visakhapatnam.”
+      <footer><b>Abothula Anil Kumar</b><br>Founder &amp; CEO</footer>
+    </blockquote>
+  </div>
+
+  <h3 class="sub">Why families choose us</h3>
+  <div class="grid why">
+    <div><h4>Clear titles</h4><p>Every layout is checked, and documents are shown to you on site.</p></div>
+    <div><h4>RERA approved</h4><p>Projects are registered, so your purchase is protected by law.</p></div>
+    <div><h4>Honest pricing</h4><p>No hidden terms. You know the full cost before you decide.</p></div>
+    <div><h4>Bank loan support</h4><p>We guide you through approvals and the paperwork banks ask for.</p></div>
+    <div><h4>Registration help</h4><p>Our team stays with you until the registration is complete.</p></div>
+    <div><h4>Free site visits</h4><p>See the land with our team, with pickup arranged if you need it.</p></div>
+  </div>
+
+  <h3 class="sub">How buying works with us</h3>
+  <ol class="steps">
+    <li><b>Tell us what you need</b>Share your budget, area and property type.</li>
+    <li><b>Visit the site</b>Walk the layout with our team, free of charge.</li>
+    <li><b>Check the documents</b>Review titles and approvals before you commit.</li>
+    <li><b>Book and arrange finance</b>Reserve your plot or home, with bank loan support.</li>
+    <li><b>Register</b>We support you through registration and handover.</li>
+  </ol>
+
+  <h3 class="sub">Where we build</h3>
+  <div class="grid why">
+    <div><h4>Madhurawada</h4><p>A popular growth area near the IT corridor and Rushikonda.</p></div>
+    <div><h4>Bheemili</h4><p>Coastal location, close to the beach and the Bheemili–Vizag road.</p></div>
+    <div><h4>Anandapuram</h4><p>A developing area on the northern edge of the city.</p></div>
+    <div><h4>Pendurthi</h4><p>Well connected to Simhachalam and the western side of Vizag.</p></div>
+  </div>
+</section>
+
+<section class="sec band" id="reviews">
+  <div class="head"><h2>Happy customers</h2><p>Trusted by families across Visakhapatnam.</p></div>
+  <div class="grid three" id="reviewGrid"></div>
+  <p class="note center">Bought from us? <a href="#contact">Tell us about your experience</a>. Reviews are checked before they are published.</p>
+</section>
+
+<section class="sec" id="contact">
+  <div class="split">
+    <div>
+      <h2>Contact us</h2>
+      <p>Tell us what you are looking for and we will call you back.</p>
+      <p class="contact-list">
+        <a href="tel:8978954154">Call 8978954154</a><br>
+        <a href="https://wa.me/918978954154">WhatsApp us</a><br>
+        <a href="mailto:info@anilestates.com">info@anilestates.com</a><br>
+        Corporate Office, Visakhapatnam, Andhra Pradesh
+      </p>
+    </div>
+    <form class="card form" id="contactForm" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required></label>
+      <label>Message<textarea name="message" rows="3"></textarea></label>
+      <button class="btn btn-navy" type="submit">Request a callback</button>
+      <p class="note">By submitting, you agree to be contacted by Anil Estates about your enquiry.</p>
+      <p class="msg" id="contactMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="sec band" id="careers">
+  <div class="split">
+    <div>
+      <h2>Work with us</h2>
+      <p><b>Sales Executive</b> – meet clients, conduct site visits, close bookings.<br><b>Telecaller</b> – handle enquiries and schedule site visits. Both full-time in Visakhapatnam.</p>
+    </div>
+    <form class="card form" id="careerForm" novalidate>
+      <label>Name<input name="name" required></label>
+      <label>Mobile number<input name="phone" type="tel" inputmode="numeric" maxlength="10" required></label>
+      <label>Position<select name="position"><option>Sales Executive</option><option>Telecaller</option></select></label>
+      <button class="btn btn-navy" type="submit">Apply now</button>
+      <p class="msg" id="careerMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="banks" aria-label="Banking partners">
+  <h3>Our banking partners</h3>
+  <div class="marquee"><div><span class="bank"><img src="bank-sbi.png" alt="" onerror="this.remove()">SBI</span><span class="bank"><img src="bank-hdfc.png" alt="" onerror="this.remove()">HDFC Bank</span><span class="bank"><img src="bank-axis.png" alt="" onerror="this.remove()">Axis Bank</span><span class="bank"><img src="bank-union.png" alt="" onerror="this.remove()">Union Bank</span><span class="bank"><img src="bank-canara.png" alt="" onerror="this.remove()">Canara Bank</span><span class="bank"><img src="bank-lic.png" alt="" onerror="this.remove()">LIC HFL</span><span class="bank"><img src="bank-pnb.png" alt="" onerror="this.remove()">PNB</span></div><div aria-hidden="true"><span class="bank"><img src="bank-sbi.png" alt="" onerror="this.remove()">SBI</span><span class="bank"><img src="bank-hdfc.png" alt="" onerror="this.remove()">HDFC Bank</span><span class="bank"><img src="bank-axis.png" alt="" onerror="this.remove()">Axis Bank</span><span class="bank"><img src="bank-union.png" alt="" onerror="this.remove()">Union Bank</span><span class="bank"><img src="bank-canara.png" alt="" onerror="this.remove()">Canara Bank</span><span class="bank"><img src="bank-lic.png" alt="" onerror="this.remove()">LIC HFL</span><span class="bank"><img src="bank-pnb.png" alt="" onerror="this.remove()">PNB</span></div></div>
+</section>
+
+<footer class="foot">
+  <p>© 2026 Anil Estates. All rights reserved. ISO 9001:2015 certified · RERA approved projects</p>
+  <p><a class="adm" href="#admin">Admin</a></p>
+</footer>
+
+</div>
+<div class="float">
+  <a class="fab wa" href="https://wa.me/918978954154" aria-label="Chat on WhatsApp">WhatsApp</a>
 </div>
 
-<!-- Admin Panel (#adminApp) -->
+<div id="cartBar" class="cart" hidden>
+  <p id="cartText"></p>
+  <div><button class="btn btn-gold" id="cartAsk">Ask details on WhatsApp</button><button class="btn btn-line" id="cartVisit">Plan visit</button><button class="btn btn-line" id="cartClear">Clear</button></div>
+</div>
+
+<nav class="dock" aria-label="Quick"><a href="#top"><i>🏠</i>Home</a><a href="#projects"><i>🏢</i>Projects</a><a href="#reels"><i>🎬</i>Videos</a><a href="#visit"><i>📅</i>Visit</a><a href="#admin"><i>🔐</i>Admin</a></nav>
+
+<!-- Chatbot -->
+<button class="chat-open" id="chatOpen" aria-label="Open chat">Chat with us</button>
+<section class="chat" id="chat" aria-label="Chat assistant" hidden>
+  <div class="chat-head"><div><b>Anil Estates Assistant</b><small>Usually replies instantly</small></div><button id="chatClose" aria-label="Close chat">×</button></div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <form class="chat-input" id="chatForm" autocomplete="off"><input id="chatText" placeholder="Type here…" aria-label="Type your message"><button type="submit" aria-label="Send">Send</button></form>
+</section>
+
+<!-- Admin panel -->
 <div id="adminApp" hidden>
-  <header class="a-bar">
-    <b>Anil Estates Admin <small style="opacity:.7">· Demo Mode</small></b>
-    <div style="display:flex;gap:12px;align-items:center">
-      <a href="#top" id="aViewSite">View website</a>
-      <button class="btn btn-danger btn-sm" id="aOut" type="button" hidden>Log out</button>
-    </div>
-  </header>
+  <header class="a-bar"><b>Anil Estates Admin</b><small id="aMode"></small><span><a href="#top">View website</a> <button class="btn btn-line" id="aOut" hidden>Log out</button></span></header>
   <main class="a-main">
-    <form class="card form" id="aLogin" style="max-width:420px;margin:20px auto;width:100%" novalidate>
+    <form class="card form" id="aLogin" novalidate>
       <h3>Admin login</h3>
-      <label>Password<input id="aPass" type="password" placeholder="Enter admin123"></label>
-      <p class="note">Demo password: <b>admin123</b></p>
+      <label id="aEmailLbl">Email<input id="aEmail" type="email" autocomplete="username"></label>
+      <label>Password<input id="aPass" type="password" autocomplete="current-password"></label>
+      <p class="note" id="aHint">Demo password: <b>admin123</b></p>
       <button class="btn btn-navy" type="submit">Log in</button>
       <p class="msg" id="aLoginMsg" role="status"></p>
     </form>
-
     <div id="aPanel" hidden>
-      <div class="chips">
-        <button class="chip" data-tab="projects" aria-pressed="true" type="button">Projects</button>
-        <button class="chip" data-tab="videos" aria-pressed="false" type="button">Videos</button>
-        <button class="chip" data-tab="leads" aria-pressed="false" type="button">Leads</button>
-      </div>
-
-      <!-- Projects Tab -->
+      <div class="chips"><button class="chip" data-tab="projects" aria-pressed="true">Projects</button><button class="chip" data-tab="videos" aria-pressed="false">Videos</button><button class="chip" data-tab="leads" aria-pressed="false">Leads</button></div>
       <section id="tabProjects">
         <form class="card form" id="pForm">
-          <h3>Add a project</h3>
-          <div class="row2">
-            <label>Project name<input id="pName" required placeholder="e.g. Vizag Bay Plots"></label>
-            <label>Type<select id="pType"><option>Plots</option><option>Villas</option><option>Apartments</option><option>Commercial</option></select></label>
-          </div>
-          <div class="row2">
-            <label>Area<select id="pArea"><option>Bheemili</option><option>Anandapuram</option><option>Madhurawada</option><option>Pendurthi</option></select></label>
-            <label>Size<input id="pSize" placeholder="e.g. 150–300 sq. yds"></label>
-          </div>
-          <div class="row2">
-            <label>Price<input id="pPrice" placeholder="e.g. Starting ₹25 lakh"></label>
-            <label>Tag<input id="pTag" placeholder="e.g. RERA approved"></label>
-          </div>
-          <label>Description<textarea id="pDesc" rows="2" placeholder="Project details..."></textarea></label>
-          <button class="btn btn-navy" type="submit">Save project</button>
-          <p class="msg" id="pMsg"></p>
+          <h3 id="pTitle">Add a project</h3><input type="hidden" id="pId">
+          <label>Project name<input id="pName" required></label>
+          <label>Type<select id="pType"></select></label>
+          <fieldset class="areas"><legend>Areas (tick one or more)</legend><input id="pFind" type="search" placeholder="Search area"><div id="pAreas"></div></fieldset>
+          <label>Other areas (separate with commas)<input id="pNewArea" placeholder="e.g. Gajuwaka, Kommadi"></label>
+          <div class="row2"><label>Size<input id="pSize" placeholder="e.g. 150–300 sq. yds"></label><label>Price<input id="pPrice" placeholder="e.g. Starting ₹25 lakh"></label></div>
+          <label>Highlight<input id="pTag" placeholder="e.g. RERA approved"></label>
+          <label>Description<textarea id="pDesc" rows="3"></textarea></label>
+          <label>Photos (you can select many; the first is the cover)<input id="pImage" type="file" accept="image/*" multiple></label>
+          <div id="pThumbs" class="thumbs"></div>
+          <div class="aact"><button class="btn btn-navy" id="pBtn">Save project</button><button class="btn btn-line" type="button" id="pCancel">Clear form</button></div>
+          <p class="msg" id="pMsg" role="status"></p>
         </form>
-        <div class="a-list" id="pList"></div>
+        <div id="pList"></div>
       </section>
-
-      <!-- Videos Tab -->
+      <section id="tabLeads" hidden>
+        <form class="card form" id="uForm" style="padding:1rem">
+          <h3>Team logins (5 members)</h3>
+          <label>Name<input id="uName" required></label>
+          <label>Email<input id="uEmail" type="email" autocomplete="off" required></label>
+          <label>Password (8 or more characters)<input id="uPass" type="text" minlength="8" autocomplete="off" required></label>
+          <button class="btn btn-navy">Create login</button>
+          <p class="msg" id="uMsg" role="status"></p>
+        </form>
+        <div id="uList"></div>
+        <h3>Team leads</h3><p><a href="leads.html">Filter and download team leads</a></p><div id="tList"></div>
+        <h3>Website enquiries</h3><div id="lList"></div>
+      </section>
       <section id="tabVideos" hidden>
         <form class="card form" id="vForm">
-          <h3>Add a video</h3>
-          <div class="row2">
-            <label>Video title<input id="vTitle" required placeholder="e.g. Bheemili Site Tour"></label>
-            <label>Project<select id="vProject"></select></label>
-          </div>
-          <label>YouTube Shorts URL (optional)<input id="vUrl" placeholder="https://youtube.com/shorts/..."></label>
-          <button class="btn btn-navy" type="submit">Save video</button>
-          <p class="msg" id="vMsg"></p>
+          <h3 id="vTitleH">Add a video</h3><input type="hidden" id="vId">
+          <label>Video title<input id="vTitle" required></label>
+          <label>Project<select id="vProject"></select></label>
+          <label>Upload a vertical (9:16) video file<input id="vFile" type="file" accept="video/*"></label>
+          <label>Or paste a YouTube Shorts link<input id="vUrl" placeholder="https://youtube.com/shorts/..."></label>
+          <div class="aact"><button class="btn btn-navy" id="vBtn">Save video</button><button class="btn btn-line" type="button" id="vCancel">Clear form</button></div>
+          <p class="msg" id="vMsg" role="status"></p>
         </form>
-        <div class="a-list" id="vList"></div>
-      </section>
-
-      <!-- Leads Tab -->
-      <section id="tabLeads" hidden>
-        <h3>Website enquiries &amp; leads</h3>
-        <div class="a-list" id="lList"></div>
+        <div id="vList"></div>
       </section>
     </div>
   </main>
 </div>
 
-<script>
-/* ===== DATA & LOCALSTORAGE ===== */
-const KEYS = { p:'ae_v3_projects', v:'ae_v3_videos', l:'ae_v3_leads', c:'ae_v3_cart' };
-const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e) { return d; } };
-const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+<!-- Video player -->
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="p-close" id="pClose" aria-label="Close video">×</button>
+  <div class="p-box" id="pBox"></div>
+  <div class="p-info" id="pInfo"></div>
+  <div class="p-nav"><button class="btn btn-ghost" id="pPrev">Previous</button><button class="btn btn-gold" id="pVisit">Book a visit</button><button class="btn btn-ghost" id="pNext">Next</button></div>
+</div>
 
-let projects = read(KEYS.p, [
-  { name:'Sea Breeze Layout', area:'Bheemili', type:'Plots', size:'180–300 sq. yds', price:'Starting ₹28 lakh', tag:'RERA approved', color:'#0e4d7b', desc:'Coastal RERA-approved plots minutes from Bheemili beach with wide BT roads and avenue plantation.' },
-  { name:'Green Hills Enclave', area:'Madhurawada', type:'Villas', size:'3 BHK triplex villas', price:'Starting ₹1.15 Cr', tag:'Gated community', color:'#b56132', desc:'Luxury gated villas near the IT corridor and Rushikonda beach with clubhouse and 24/7 security.' },
-  { name:'Skyline Heights', area:'Anandapuram', type:'Apartments', size:'2 & 3 BHK flats', price:'Starting ₹52 lakh', tag:'Bank loan ready', color:'#4c4aa3', desc:'Modern apartments with covered parking, lift, power backup and clear municipal approvals.' },
-  { name:'Heritage Meadows', area:'Pendurthi', type:'Plots', size:'150–250 sq. yds', price:'Starting ₹19 lakh', tag:'Clear title', color:'#216e60', desc:'Well-connected layout near Simhachalam with immediate registration and bank loan support.' }
-]);
-
-let videos = read(KEYS.v, [
-  { title:'Bheemili Coastal Walkthrough', project:'Sea Breeze Layout', url:'', cls:'rg1' },
-  { title:'Madhurawada Villa Tour', project:'Green Hills Enclave', url:'', cls:'rg2' },
-  { title:'Anandapuram Site Progress', project:'Skyline Heights', url:'', cls:'rg3' },
-  { title:'Pendurthi Layout Aerial', project:'Heritage Meadows', url:'', cls:'rg4' }
-]);
-
-let leads = read(KEYS.l, []);
-let cart = read(KEYS.c, []);
-let filterType = '';
-
-const makeEl = (tag, cls, txt) => {
-  const e = document.createElement(tag);
-  if(cls) e.className = cls;
-  if(txt !== undefined) e.textContent = txt;
-  return e;
-};
-
-/* ===== NAVBAR SCROLL & MOBILE DRAWER ===== */
-const navbar = document.getElementById('navbar');
-const burger = document.getElementById('burger');
-const drawer = document.getElementById('drawer');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 40);
-  const pos = window.scrollY + 140;
-  document.querySelectorAll('.nav-links a[href^="#"]').forEach(link => {
-    const id = link.getAttribute('href');
-    if(id === '#admin' || id === '#') return;
-    const sec = document.querySelector(id);
-    if(sec) link.classList.toggle('active', pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight);
-  });
-});
-burger.addEventListener('click', () => {
-  const open = drawer.classList.toggle('open');
-  burger.setAttribute('aria-expanded', String(open));
-});
-drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  drawer.classList.remove('open');
-  burger.setAttribute('aria-expanded', 'false');
-}));
-
-/* ===== SVG PLOT ART ===== */
-function plotSvg(color, i) {
-  let s = `<svg viewBox="0 0 320 185" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="pg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#061426"/><stop offset="1" stop-color="${color}"/></linearGradient></defs>
-    <rect width="320" height="185" fill="url(#pg${i})"/>
-    <circle cx="268" cy="36" r="18" fill="#f4b942" opacity=".9"/>`;
-  for(let r=0;r<3;r++) for(let c=0;c<7;c++) {
-    const op = (((r*7+c+i)%5)*0.07+0.15).toFixed(2);
-    s += `<rect x="${22+c*40}" y="${74+r*32}" width="33" height="25" rx="4" fill="#fff" opacity="${op}"/>`;
-  }
-  return s + `<path d="M0 172 H320" stroke="#f4b942" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/></svg>`;
-}
-
-/* ===== PROJECTS, FILTERS & MODAL ===== */
-const chipsEl = document.getElementById('chips');
-['All','Plots','Villas','Apartments','Commercial'].forEach((t, i) => {
-  const b = makeEl('button', 'chip', t);
-  b.type = 'button';
-  b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-  b.addEventListener('click', () => {
-    filterType = i === 0 ? '' : t;
-    chipsEl.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    document.getElementById('fType').value = filterType;
-    renderProjects();
-  });
-  chipsEl.appendChild(b);
-});
-
-const projectGrid = document.getElementById('projectGrid');
-const noProj = document.getElementById('noProj');
-const visitProject = document.getElementById('visitProject');
-const vProject = document.getElementById('vProject');
-
-function syncSelects() {
-  [visitProject, vProject].forEach(sel => {
-    sel.innerHTML = '';
-    projects.forEach(p => sel.appendChild(makeEl('option', '', p.name)));
-  });
-}
-
-function renderProjects() {
-  const area = document.getElementById('fArea').value;
-  projectGrid.innerHTML = '';
-  let count = 0;
-  projects.forEach((p, i) => {
-    if((area && p.area !== area) || (filterType && p.type !== filterType)) return;
-    count++;
-    const card = makeEl('article', 'p-card');
-    const art = makeEl('div', 'p-art');
-    art.innerHTML = plotSvg(p.color || '#0e4d7b', i) + `<span class="p-rera">${p.tag || 'RERA approved'}</span>`;
-    art.addEventListener('click', () => openProjModal(i));
-
-    const body = makeEl('div', 'p-body');
-    const top = makeEl('div', 'p-top');
-    const title = makeEl('h3', '', p.name);
-    title.addEventListener('click', () => openProjModal(i));
-    top.append(title, makeEl('span', 'tag', p.type));
-
-    const meta = makeEl('p', 'p-meta', `${p.area} · ${p.size}`);
-    const price = makeEl('div', 'p-price', p.price);
-
-    const actions = makeEl('div', 'p-actions');
-    const shortlisted = cart.includes(p.name);
-    const shortBtn = makeEl('button', 'btn btn-sm ' + (shortlisted ? 'btn-navy' : 'btn-line'), shortlisted ? '✓ Shortlisted' : 'Shortlist');
-    shortBtn.type = 'button';
-    shortBtn.addEventListener('click', () => toggleCart(p.name));
-
-    const viewBtn = makeEl('button', 'btn btn-sm btn-gold', 'View details');
-    viewBtn.type = 'button';
-    viewBtn.addEventListener('click', () => openProjModal(i));
-
-    actions.append(shortBtn, viewBtn);
-    body.append(top, meta, price, actions);
-    card.append(art, body);
-    projectGrid.appendChild(card);
-  });
-  noProj.hidden = count > 0;
-  syncSelects();
-}
-
-document.getElementById('searchForm').addEventListener('submit', e => {
-  e.preventDefault();
-  filterType = document.getElementById('fType').value;
-  chipsEl.querySelectorAll('.chip').forEach(x => {
-    const val = x.textContent === 'All' ? '' : x.textContent;
-    x.setAttribute('aria-pressed', val === filterType ? 'true' : 'false');
-  });
-  renderProjects();
-  location.hash = 'projects';
-});
-document.getElementById('priceListBtn').addEventListener('click', () => {
-  location.hash = 'contact';
-});
-document.querySelectorAll('.corridor').forEach(c => {
-  c.addEventListener('click', () => {
-    document.getElementById('fArea').value = c.dataset.area;
-    renderProjects();
-    location.hash = 'projects';
-  });
-});
-
-/* Project Details Modal */
-const projModal = document.getElementById('projModal');
-let curProj = 0;
-function showProjModal(i) {
-  curProj = (i + projects.length) % projects.length;
-  const p = projects[curProj];
-  document.getElementById('pmArt').innerHTML = plotSvg(p.color || '#0e4d7b', curProj + 40);
-  document.getElementById('pmTag').textContent = `${p.type} · ${p.area} · ${p.tag}`;
-  document.getElementById('pmName').textContent = p.name;
-  document.getElementById('pmMeta').textContent = `${p.size} · ${p.price}`;
-  document.getElementById('pmDesc').textContent = p.desc || 'Verified documents and RERA-backed layout.';
-}
-function openProjModal(i) { showProjModal(i); projModal.showModal(); }
-document.getElementById('pmClose').addEventListener('click', () => projModal.close());
-document.getElementById('pmPrev').addEventListener('click', () => showProjModal(curProj - 1));
-document.getElementById('pmNext').addEventListener('click', () => showProjModal(curProj + 1));
-document.getElementById('pmVisit').addEventListener('click', () => {
-  visitProject.value = projects[curProj].name;
-  projModal.close();
-  location.hash = 'visit';
-});
-
-/* ===== SHORTLIST CART BAR ===== */
-const cartBar = document.getElementById('cartBar');
-function renderCart() {
-  if(!cart.length) { cartBar.hidden = true; return; }
-  cartBar.hidden = false;
-  document.getElementById('cartText').textContent = `${cart.length} shortlisted: ${cart.join(', ')}`;
-}
-function toggleCart(name) {
-  cart = cart.includes(name) ? cart.filter(x => x !== name) : [...cart, name];
-  write(KEYS.c, cart);
-  renderCart(); renderProjects();
-}
-document.getElementById('cartClear').addEventListener('click', () => { cart = []; write(KEYS.c, cart); renderCart(); renderProjects(); });
-document.getElementById('cartVisit').addEventListener('click', () => { if(cart[0]) visitProject.value = cart[0]; location.hash = 'visit'; });
-document.getElementById('cartAsk').addEventListener('click', () => {
-  window.open(`https://wa.me/918978954154?text=${encodeURIComponent('Hi Anil Estates, please share details for: ' + cart.join(', '))}`, '_blank');
-});
-
-/* ===== VIDEOS & PLAYER MODAL (#player) ===== */
-const reelRow = document.getElementById('reelRow');
-const player = document.getElementById('player');
-let curVid = 0;
-
-function renderVideos() {
-  reelRow.innerHTML = '';
-  const clsArr = ['rg1','rg2','rg3','rg4'];
-  videos.forEach((v, i) => {
-    const b = makeEl('button', `reel ${v.cls || clsArr[i%4]}`);
-    b.type = 'button';
-    b.innerHTML = `<span class="play">▶</span><b>${v.title}</b><small>${v.project}</small>`;
-    b.addEventListener('click', () => openPlayer(i));
-    reelRow.appendChild(b);
-  });
-}
-function showPlayer(i) {
-  if(!videos.length) return;
-  curVid = (i + videos.length) % videos.length;
-  const v = videos[curVid];
-  const box = document.getElementById('pBox');
-  if(v.url && v.url.includes('youtu')) {
-    const id = v.url.split('/').pop().split('?')[0];
-    box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}" allowfullscreen></iframe>`;
-  } else {
-    box.innerHTML = `<div style="padding:24px"><div style="font-size:3rem;margin-bottom:8px">🎬</div><b>${v.title}</b><p style="opacity:.75;font-size:.86rem">Sample 9:16 walkthrough.<br>Add a YouTube Shorts link in Admin to play live.</p></div>`;
-  }
-  document.getElementById('pInfo').innerHTML = `<b>${v.title}</b><span>${v.project}</span>`;
-}
-function openPlayer(i) { showPlayer(i); player.hidden = false; }
-document.getElementById('pClose').addEventListener('click', () => { document.getElementById('pBox').innerHTML = ''; player.hidden = true; });
-document.getElementById('pPrev').addEventListener('click', () => showPlayer(curVid - 1));
-document.getElementById('pNext').addEventListener('click', () => showPlayer(curVid + 1));
-document.getElementById('pVisit').addEventListener('click', () => {
-  visitProject.value = videos[curVid].project;
-  document.getElementById('pBox').innerHTML = '';
-  player.hidden = true;
-  location.hash = 'visit';
-});
-
-/* ===== BANKING PARTNERS MARQUEE ===== */
-const banks = ['SBI','HDFC Bank','Axis Bank','Union Bank','Canara Bank','LIC HFL','PNB'];
-const bm = document.getElementById('bankMarquee');
-for(let r=0;r<4;r++) banks.forEach(b => bm.appendChild(makeEl('span', 'bank-pill', b)));
-
-/* ===== FORMS -> SAVE LEADS ===== */
-function setMsg(id, txt, cls) {
-  const m = document.getElementById(id);
-  m.textContent = txt;
-  m.className = 'msg ' + cls;
-}
-function saveLead(type, info) {
-  leads.unshift({ type, ...info, time: new Date().toLocaleString() });
-  write(KEYS.l, leads);
-}
-document.getElementById('visitForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const fd = new FormData(this);
-  const name = fd.get('name').trim(), phone = fd.get('phone').trim();
-  if(!name || !/^\d{10}$/.test(phone)) return setMsg('visitMsg', 'Enter your name and a valid 10-digit mobile number.', 'err');
-  saveLead('Site Visit', { project:fd.get('project'), date:fd.get('date') || 'Flexible', slot:fd.get('slot'), name, phone, pickup:fd.get('pickup') ? 'Yes' : 'No' });
-  setMsg('visitMsg', 'Visit request confirmed! Our team will message you on WhatsApp.', 'ok');
-  this.reset();
-});
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const fd = new FormData(this);
-  const name = fd.get('name').trim(), phone = fd.get('phone').trim();
-  if(!name || !/^\d{10}$/.test(phone)) return setMsg('contactMsg', 'Enter your name and a valid 10-digit mobile number.', 'err');
-  saveLead('Callback', { name, phone, message:fd.get('message').trim() });
-  setMsg('contactMsg', 'Thank you! We will call you back shortly.', 'ok');
-  this.reset();
-});
-document.getElementById('careerForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const fd = new FormData(this);
-  const name = fd.get('name').trim(), phone = fd.get('phone').trim();
-  if(!name || !/^\d{10}$/.test(phone)) return setMsg('careerMsg', 'Enter your name and a valid 10-digit mobile number.', 'err');
-  saveLead('Career', { name, phone, position:fd.get('position') });
-  setMsg('careerMsg', 'Application submitted! HR will contact you soon.', 'ok');
-  this.reset();
-});
-
-/* ===== CHATBOT ===== */
-const chat = document.getElementById('chat');
-const chatBody = document.getElementById('chatBody');
-function pushChat(text, who) {
-  chatBody.appendChild(makeEl('div', 'cmsg ' + who, text));
-  chatBody.scrollTop = chatBody.scrollHeight;
-}
-function replyChat(q) {
-  const s = q.toLowerCase();
-  if(s.includes('loc') || s.includes('area')) return 'We build in Madhurawada, Bheemili, Anandapuram, and Pendurthi in Visakhapatnam.';
-  if(s.includes('pric')) return 'Plots start around ₹19–28 lakh, Apartments from ₹52 lakh, and Villas from ₹1.15 Cr.';
-  if(s.includes('visit')) return 'Book a free site visit with pickup in the "Plan your site visit" section on this page!';
-  if(s.includes('call') || s.includes('num')) return 'Call us at 89789 54154 or tap the WhatsApp button.';
-  return 'Thanks for messaging Anil Estates! Ask about locations, pricing, or site visits — or call 89789 54154.';
-}
-pushChat('Hi! Welcome to Anil Estates. How can I help you today?', 'bot');
-document.getElementById('chatOpen').addEventListener('click', () => chat.hidden = !chat.hidden);
-document.getElementById('chatClose').addEventListener('click', () => chat.hidden = true);
-document.querySelectorAll('.chat-quick button').forEach(b => b.addEventListener('click', () => {
-  const q = b.dataset.q; pushChat(q, 'usr'); setTimeout(() => pushChat(replyChat(q), 'bot'), 220);
-}));
-document.getElementById('chatForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const inp = document.getElementById('chatText');
-  const q = inp.value.trim(); if(!q) return;
-  pushChat(q, 'usr'); inp.value = '';
-  setTimeout(() => pushChat(replyChat(q), 'bot'), 220);
-});
-
-/* ===== ADMIN PANEL (#adminApp) ===== */
-const adminApp = document.getElementById('adminApp');
-const aLogin = document.getElementById('aLogin');
-const aPanel = document.getElementById('aPanel');
-const aOut = document.getElementById('aOut');
-let loggedIn = false;
-
-document.querySelectorAll('[data-open-admin]').forEach(a => a.addEventListener('click', e => {
-  e.preventDefault();
-  adminApp.hidden = false;
-  if(loggedIn) renderAdmin();
-}));
-document.getElementById('aViewSite').addEventListener('click', e => {
-  e.preventDefault();
-  adminApp.hidden = true;
-});
-aLogin.addEventListener('submit', e => {
-  e.preventDefault();
-  if(document.getElementById('aPass').value === 'admin123') {
-    loggedIn = true; aLogin.hidden = true; aPanel.hidden = false; aOut.hidden = false; renderAdmin();
-  } else setMsg('aLoginMsg', 'Incorrect password. Demo password is: admin123', 'err');
-});
-aOut.addEventListener('click', () => {
-  loggedIn = false; aLogin.hidden = false; aPanel.hidden = true; aOut.hidden = true;
-  document.getElementById('aPass').value = '';
-});
-document.querySelectorAll('#aPanel .chip[data-tab]').forEach(btn => btn.addEventListener('click', () => {
-  const tab = btn.dataset.tab;
-  document.querySelectorAll('#aPanel .chip[data-tab]').forEach(x => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'));
-  document.getElementById('tabProjects').hidden = tab !== 'projects';
-  document.getElementById('tabVideos').hidden = tab !== 'videos';
-  document.getElementById('tabLeads').hidden = tab !== 'leads';
-  renderAdmin();
-}));
-
-function renderAdmin() {
-  const pList = document.getElementById('pList'); pList.innerHTML = '';
-  projects.forEach((p, i) => {
-    const it = makeEl('div', 'a-item');
-    it.innerHTML = `<div><h4>${p.name}</h4><small>${p.type} · ${p.area} · ${p.price}</small></div>`;
-    const del = makeEl('button', 'btn btn-danger btn-sm', 'Delete');
-    del.type = 'button';
-    del.onclick = () => { projects.splice(i, 1); write(KEYS.p, projects); renderProjects(); renderAdmin(); };
-    it.appendChild(del); pList.appendChild(it);
-  });
-  const vList = document.getElementById('vList'); vList.innerHTML = '';
-  videos.forEach((v, i) => {
-    const it = makeEl('div', 'a-item');
-    it.innerHTML = `<div><h4>${v.title}</h4><small>${v.project}</small></div>`;
-    const del = makeEl('button', 'btn btn-danger btn-sm', 'Delete');
-    del.type = 'button';
-    del.onclick = () => { videos.splice(i, 1); write(KEYS.v, videos); renderVideos(); renderAdmin(); };
-    it.appendChild(del); vList.appendChild(it);
-  });
-  const lList = document.getElementById('lList'); lList.innerHTML = '';
-  if(!leads.length) lList.innerHTML = '<p class="note">No enquiries yet. Submit any form on the website to see leads here.</p>';
-  leads.forEach(l => {
-    const it = makeEl('div', 'a-item');
-    const info = l.project ? `${l.project} · ${l.date} (${l.slot}) · Pickup: ${l.pickup}` : (l.position || l.message || '');
-    it.innerHTML = `<div><h4>[${l.type}] ${l.name} · ${l.phone}</h4><small>${info} · ${l.time}</small></div>`;
-    lList.appendChild(it);
-  });
-}
-
-document.getElementById('pForm').addEventListener('submit', e => {
-  e.preventDefault();
-  projects.unshift({
-    name: document.getElementById('pName').value.trim(),
-    type: document.getElementById('pType').value,
-    area: document.getElementById('pArea').value,
-    size: document.getElementById('pSize').value.trim() || 'Contact for size',
-    price: document.getElementById('pPrice').value.trim() || 'On request',
-    tag: document.getElementById('pTag').value.trim() || 'RERA approved',
-    desc: document.getElementById('pDesc').value.trim(),
-    color: '#0e4d7b'
-  });
-  write(KEYS.p, projects); renderProjects(); renderAdmin(); e.target.reset();
-  setMsg('pMsg', 'Project added and live on the website!', 'ok');
-});
-document.getElementById('vForm').addEventListener('submit', e => {
-  e.preventDefault();
-  videos.unshift({
-    title: document.getElementById('vTitle').value.trim(),
-    project: document.getElementById('vProject').value,
-    url: document.getElementById('vUrl').value.trim(),
-    cls: 'rg' + ((videos.length % 4) + 1)
-  });
-  write(KEYS.v, videos); renderVideos(); renderAdmin(); e.target.reset();
-  setMsg('vMsg', 'Video added!', 'ok');
-});
-
-/* ===== INIT ===== */
-renderProjects();
-renderVideos();
-renderCart();
-</script>
+<script src="data.js?v=6"></script>
+<script src="script.js?v=5"></script>
+<script src="admin.js?v=7"></script>
 </body>
 </html>
