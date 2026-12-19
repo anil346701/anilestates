@@ -431,7 +431,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-sha
           <p class="msg" id="uMsg" role="status"></p>
         </form>
         <div id="uList"></div>
-        <h3>Team leads</h3><p><a href="leads.html">Filter and download team leads</a></p><div id="tList"></div>
+        <h3>Site visit requests</h3><p><button class="btn btn-line" type="button" id="csvBtn">Show all leads as CSV</button></p><textarea id="csvBox" rows="6" readonly hidden style="width:100%"></textarea><div id="tList"></div>
         <h3>Website enquiries</h3><div id="lList"></div>
       </section>
       <section id="tabVideos" hidden>
@@ -479,24 +479,122 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-sha
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
   })();
 
+var $=i=>document.getElementById(i),esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 var C=[[200,330],[150,20],[100,200],[260,30],[30,190],[340,40]];
-function art(i,w,hh){var a=C[i%6];return '<svg viewBox="0 0 400 '+(hh||300)+'" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g'+i+w+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl('+a[0]+',70%,62%)"/><stop offset="1" stop-color="hsl('+a[1]+',85%,78%)"/></linearGradient></defs><rect width="400" height="'+(hh||300)+'" fill="url(#g'+i+w+')"/><circle cx="300" cy="90" r="38" fill="#fff" opacity=".8"/><path d="M0 200 L90 120 L170 190 L250 110 L340 190 L400 150 V300 H0Z" fill="hsl('+a[0]+',45%,30%)" opacity=".55"/><path d="M0 245 Q100 215 200 245 T400 235 V300 H0Z" fill="hsl('+a[0]+',50%,20%)"/><g fill="#fff" opacity=".92"><rect x="150" y="190" width="100" height="55"/><path d="M140 192 L200 150 L260 192Z" fill="hsl('+a[1]+',80%,55%)"/><rect x="190" y="212" width="20" height="33" fill="hsl('+a[0]+',50%,25%)"/></g></svg>'}
-var P=[["Sea Breeze Plots","Bheemili","Plots","150–300 sq. yds","₹25 lakh","RERA approved"],["Hilltop Villas","Madhurawada","Villas","3 BHK · 2400 sq. ft","₹1.1 cr","Gated community"],["Green Valley Layout","Anandapuram","Plots","200–400 sq. yds","₹18 lakh","Clear title"],["Skyline Residency","Pendurthi","Apartments","2 & 3 BHK","₹52 lakh","Bank loan ready"],["Rushikonda Heights","Madhurawada","Apartments","3 BHK · 1650 sq. ft","₹85 lakh","Near IT corridor"],["Coastal Enclave","Bheemili","Villas","4 BHK · 3200 sq. ft","₹1.6 cr","Beach 5 min"],["Pendurthi Greens","Pendurthi","Plots","180–250 sq. yds","₹21 lakh","DTCP approved"],["Metro Business Hub","Madhurawada","Commercial","600–2000 sq. ft","₹70 lakh","High rental yield"]];
-var cur={t:"",a:""};
-function render(){var l=P.filter(function(p){return(!cur.t||p[2]==cur.t)&&(!cur.a||p[1]==cur.a)});
-document.getElementById("projectGrid").innerHTML=l.map(function(p){var i=P.indexOf(p);return '<article class="pc"><span class="im"><span class="tg">'+p[5]+'</span>'+art(i,"p")+'</span><div class="bd"><h3>'+p[0]+'</h3><p>📍 '+p[1]+' · '+p[2]+'</p><p>'+p[3]+'</p><div class="pr"><span>From '+p[4]+'</span><a href="#visit">Book visit →</a></div></div></article>'}).join("");
-document.getElementById("noProj").hidden=l.length>0;
-document.querySelectorAll("#chips .chip").forEach(function(c){c.setAttribute("aria-pressed",(c.dataset.t||"")==cur.t)})}
-document.getElementById("chips").innerHTML=["","Plots","Villas","Apartments","Commercial"].map(function(c){return '<button class="chip" data-t="'+c+'">'+(c||"All")+'</button>'}).join("");
-document.getElementById("chips").addEventListener("click",function(e){var c=e.target.closest(".chip");if(c){cur.t=c.dataset.t;document.getElementById("fType").value=cur.t;render()}});
-document.getElementById("searchForm").addEventListener("submit",function(e){e.preventDefault();cur.t=document.getElementById("fType").value;cur.a=document.getElementById("fArea").value;render();document.getElementById("projects").scrollIntoView()});
-render();
-document.getElementById("reelRow").innerHTML=P.map(function(p,i){return '<div>'+art(i,"r",533)+'<i>▶</i><b>'+p[0]+'<br><small style="font-weight:500">'+p[1]+'</small></b></div>'}).join("");
-document.getElementById("reviewGrid").innerHTML=[["Ravi K.","Sea Breeze Plots","Documents were shown on site before I paid. Very transparent team."],["Lakshmi P.","Skyline Residency","Smooth bank loan support and registration. Highly recommended."],["Suresh M.","Coastal Enclave","Great location in Bheemili and honest pricing."]].map(function(r){return '<div class="reviewc"><p class="st">★★★★★</p><q>“'+r[2]+'”</q><p style="margin:.8rem 0 0"><b>'+r[0]+'</b> · '+r[1]+'</p></div>'}).join("");
-document.getElementById("visitProject").innerHTML=P.map(function(p){return "<option>"+p[0]+"</option>"}).join("");
-document.querySelectorAll("form.form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".msg");if(m)m.textContent="Thank you! (demo only, nothing was sent)"})});
-document.querySelectorAll("[data-lead]").forEach(function(b){b.addEventListener("click",function(){location.hash="contact"})});
-var co=document.getElementById("chatOpen"),ch=document.getElementById("chat");co.onclick=function(){ch.hidden=!ch.hidden;document.getElementById("chatBody").innerHTML="<p>👋 Hi! Ask me about plots, villas or site visits. (demo)</p>"};document.getElementById("chatClose").onclick=function(){ch.hidden=true};
+function art(i,w,hh){var a=C[i%6],h=hh||300;return '<svg viewBox="0 0 400 '+h+'" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g'+i+w+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl('+a[0]+',70%,62%)"/><stop offset="1" stop-color="hsl('+a[1]+',85%,78%)"/></linearGradient></defs><rect width="400" height="'+h+'" fill="url(#g'+i+w+')"/><circle cx="300" cy="90" r="38" fill="#fff" opacity=".8"/><path d="M0 200 L90 120 L170 190 L250 110 L340 190 L400 150 V300 H0Z" fill="hsl('+a[0]+',45%,30%)" opacity=".55"/><path d="M0 245 Q100 215 200 245 T400 235 V300 H0Z" fill="hsl('+a[0]+',50%,20%)"/><g fill="#fff" opacity=".92"><rect x="150" y="190" width="100" height="55"/><path d="M140 192 L200 150 L260 192Z" fill="hsl('+a[1]+',80%,55%)"/><rect x="190" y="212" width="20" height="33" fill="hsl('+a[0]+',50%,25%)"/></g></svg>'}
+var uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+var TYPES=["Plots","Villas","Apartments","Commercial"],AREAS=["Bheemili","Anandapuram","Madhurawada","Pendurthi","Gajuwaka","Kommadi","Rushikonda","Simhachalam"];
+var P0=[["Sea Breeze Plots","Bheemili","Plots","150–300 sq. yds","Starting ₹25 lakh","RERA approved"],["Hilltop Villas","Madhurawada","Villas","3 BHK · 2400 sq. ft","Starting ₹1.1 cr","Gated community"],["Green Valley Layout","Anandapuram","Plots","200–400 sq. yds","Starting ₹18 lakh","Clear title"],["Skyline Residency","Pendurthi","Apartments","2 & 3 BHK","Starting ₹52 lakh","Bank loan ready"],["Rushikonda Heights","Madhurawada","Apartments","3 BHK · 1650 sq. ft","Starting ₹85 lakh","Near IT corridor"],["Coastal Enclave","Bheemili","Villas","4 BHK · 3200 sq. ft","Starting ₹1.6 cr","Beach 5 min"],["Pendurthi Greens","Pendurthi","Plots","180–250 sq. yds","Starting ₹21 lakh","DTCP approved"],["Metro Business Hub","Madhurawada","Commercial","600–2000 sq. ft","Starting ₹70 lakh","High rental yield"]];
+var D=null;try{D=JSON.parse(localStorage.getItem("ae-data2")||"null")}catch(e){}
+if(!D||!D.projects)D={projects:P0.map(p=>({id:uid(),name:p[0],areas:[p[1]],type:p[2],size:p[3],price:p[4],tag:p[5],desc:"",images:[]})),videos:[],leads:[],team:[]};
+function save(){try{localStorage.setItem("ae-data2",JSON.stringify(D));return true}catch(e){return false}}
+var cur={t:"",a:""},cart=[],who=null,pImgs=[];
+var phoneOk=v=>/^[6-9]\d{9}$/.test(v);
+function say(id,t){$(id).textContent=t}
+/* PROJECTS */
+function allAreas(){var s=AREAS.slice();D.projects.forEach(p=>p.areas.forEach(a=>{if(s.indexOf(a)<0)s.push(a)}));return s}
+function card(p,i){var im=p.images&&p.images[0]?'<img src="'+p.images[0]+'" alt="'+esc(p.name)+'" style="width:100%;height:100%;object-fit:cover;display:block">':art(i,"p"),on=cart.indexOf(p.id)>-1;
+return '<article class="pc"><span class="im"><span class="tg">'+esc(p.tag||p.type)+'</span>'+im+'</span><div class="bd"><h3>'+esc(p.name)+'</h3><p>📍 '+esc(p.areas.join(", "))+' · '+esc(p.type)+'</p><p>'+esc(p.size)+'</p>'+(p.desc?'<p>'+esc(p.desc)+'</p>':'')+'<div class="pr"><span>'+esc(p.price)+'</span><span><button class="chip" type="button" data-add="'+p.id+'" aria-pressed="'+on+'">'+(on?"Added ✓":"＋ Add")+'</button> <a href="#visit" data-visit="'+p.id+'">Book visit →</a></span></div></div></article>'}
+function render(){var f=$("fArea"),v=f.value;f.innerHTML='<option value="">All areas</option>'+allAreas().map(a=>"<option>"+esc(a)+"</option>").join("");f.value=cur.a=v&&allAreas().indexOf(v)>-1?v:"";
+var l=D.projects.filter(p=>(!cur.t||p.type==cur.t)&&(!cur.a||p.areas.indexOf(cur.a)>-1));
+$("projectGrid").innerHTML=l.map(p=>card(p,D.projects.indexOf(p))).join("");$("noProj").hidden=l.length>0;
+document.querySelectorAll("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",(c.dataset.t||"")==cur.t));
+$("visitProject").innerHTML=D.projects.map(p=>"<option>"+esc(p.name)+"</option>").join("");
+$("vProject").innerHTML=$("visitProject").innerHTML;
+$("pType").innerHTML=TYPES.map(t=>"<option>"+t+"</option>").join("");
+$("reelRow").innerHTML=D.videos.map((v,i)=>'<div data-play="'+i+'">'+(v.src?'<video src="'+v.src+'#t=0.1" muted preload="metadata" playsinline></video>':art(i,"r",533))+'<i>▶</i><b>'+esc(v.title)+'<br><small style="font-weight:500">'+esc(v.project)+'</small></b></div>').join("");
+$("noReels").hidden=D.videos.length>0;updCart()}
+$("chips").innerHTML=["",...TYPES].map(c=>'<button class="chip" data-t="'+c+'">'+(c||"All")+'</button>').join("");
+$("chips").addEventListener("click",e=>{var c=e.target.closest(".chip");if(c){cur.t=c.dataset.t;$("fType").value=cur.t;render()}});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();cur.t=$("fType").value;cur.a=$("fArea").value;render();$("projects").scrollIntoView()});
+$("projectGrid").addEventListener("click",e=>{var a=e.target.closest("[data-add]"),v=e.target.closest("[data-visit]");
+if(a){var i=cart.indexOf(a.dataset.add);i>-1?cart.splice(i,1):cart.push(a.dataset.add);render()}
+if(v){var p=D.projects.filter(x=>x.id==v.dataset.visit)[0];if(p)$("visitProject").value=p.name}});
+/* CART */
+function names(){return cart.map(id=>(D.projects.filter(p=>p.id==id)[0]||{}).name).filter(Boolean)}
+function updCart(){cart=cart.filter(id=>D.projects.some(p=>p.id==id));var n=names();$("cartBar").hidden=!n.length;$("cartText").textContent=n.length+" selected: "+n.join(", ")}
+$("cartAsk").onclick=()=>window.open("https://wa.me/918978954154?text="+encodeURIComponent("Hi Anil Estates, I would like details on: "+names().join(", ")),"_blank");
+$("cartVisit").onclick=()=>{var n=names();if(n[0])$("visitProject").value=n[0];location.hash="visit"};
+$("cartClear").onclick=()=>{cart=[];render()};
+/* REVIEWS */
+$("reviewGrid").innerHTML=[["Ravi K.","Sea Breeze Plots","Documents were shown on site before I paid. Very transparent team."],["Lakshmi P.","Skyline Residency","Smooth bank loan support and registration. Highly recommended."],["Suresh M.","Coastal Enclave","Great location in Bheemili and honest pricing."]].map(r=>'<div class="reviewc"><p class="st">★★★★★</p><q>“'+r[2]+'”</q><p style="margin:.8rem 0 0"><b>'+r[0]+'</b> · '+r[1]+'</p></div>').join("");
+/* LEAD FORMS */
+function lead(type,name,phone,details){D.leads.unshift({id:uid(),type:type,name:name,phone:phone,details:details,time:new Date().toLocaleString()});return save()}
+function bind(fid,mid,type,det){$(fid).addEventListener("submit",e=>{e.preventDefault();var f=e.target.elements,n=f.name.value.trim(),ph=f.phone.value.trim();
+if(!n)return say(mid,"Please enter your name.");if(!phoneOk(ph))return say(mid,"Please enter a valid 10-digit mobile number.");
+var d=det(f);if(d===false)return say(mid,"Please pick a date.");lead(type,n,ph,d);e.target.reset();say(mid,"Thank you, "+n+"! We will call you soon. (Demo: saved in this browser only.)");renderAdmin()})}
+bind("visitForm","visitMsg","Site visit",f=>f.date.value?f.project.value+" · "+f.date.value+" · "+f.slot.value+(f.pickup.checked?" · pickup needed":""):false);
+bind("contactForm","contactMsg","Callback",f=>f.message.value.trim()||"No message");
+bind("careerForm","careerMsg","Career",f=>f.position.value);
+document.querySelectorAll("[data-lead]").forEach(b=>b.addEventListener("click",()=>{location.hash="contact"}));
+/* CHAT */
+var BOT=[[/price|cost|budget|lakh/,"Plots start around ₹18–25 lakh, apartments from about ₹52 lakh and villas from ₹1.1 cr. Tell us your budget and area and we will suggest options."],[/visit|site|see/,"Free site visits can be booked in the Plan your site visit section. We can arrange pickup too."],[/loan|bank|finance/,"We help with bank loan approvals with SBI, HDFC, Axis, Union Bank, Canara, LIC HFL and PNB."],[/rera|legal|title|document/,"Every layout has a clear title and RERA-backed approvals, and you see the documents on site before you pay."],[/plot|villa|apartment|flat|commercial/,"Browse Featured projects and use the filters. Tap Add on a project to ask about it on WhatsApp."],[/call|phone|contact|whatsapp|number/,"Call 89789 54154 or message us on WhatsApp. We reply quickly."],[/^(hi|hello|hey)/,"Hello! How can I help with plots, villas or a site visit?"]];
+function bub(t,me){var p=document.createElement("p");p.textContent=t;p.style.cssText="margin:0;max-width:85%;padding:.55rem .9rem;border-radius:16px;align-self:"+(me?"flex-end;background:var(--brand);color:#fff":"flex-start;background:var(--bg2);color:var(--tx)");$("chatBody").appendChild(p);$("chatBody").scrollTop=1e5}
+$("chatOpen").onclick=()=>{$("chat").hidden=!$("chat").hidden;if(!$("chatBody").children.length)bub("👋 Hi! Ask me about plots, villas, prices, loans or site visits.")};
+$("chatClose").onclick=()=>{$("chat").hidden=true};
+$("chatForm").addEventListener("submit",e=>{e.preventDefault();var t=$("chatText").value.trim();if(!t)return;bub(t,1);$("chatText").value="";var r=BOT.filter(b=>b[0].test(t.toLowerCase()))[0];setTimeout(()=>bub(r?r[1]:"Thanks! Please call 89789 54154 and our team will help you."),350)});
+/* PLAYER */
+var pi=0;
+function ytId(u){var m=/(?:shorts\/|v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u||"");return m&&m[1]}
+function play(i){var n=D.videos.length;if(!n)return;pi=(i+n)%n;var v=D.videos[pi];$("pBox").innerHTML=v.src?'<video src="'+v.src+'" controls autoplay playsinline></video>':'<iframe src="https://www.youtube.com/embed/'+ytId(v.url)+'?autoplay=1" allow="autoplay;encrypted-media" allowfullscreen title="'+esc(v.title)+'"></iframe>';$("pInfo").innerHTML="<b>"+esc(v.title)+"</b><br>"+esc(v.project);$("player").hidden=false}
+function stop(){$("player").hidden=true;$("pBox").innerHTML=""}
+$("reelRow").addEventListener("click",e=>{var d=e.target.closest("[data-play]");if(d)play(+d.dataset.play)});
+$("pClose").onclick=stop;$("pPrev").onclick=()=>play(pi-1);$("pNext").onclick=()=>play(pi+1);
+$("pVisit").onclick=()=>{var v=D.videos[pi];stop();if(v)$("visitProject").value=v.project;location.hash="visit"};
+addEventListener("keydown",e=>{if(e.key==="Escape")stop()});
+/* ADMIN */
+function arm(b){if(b.dataset.sure)return true;b.dataset.sure=1;var o=b.textContent;b.textContent="Tap again to delete";setTimeout(()=>{delete b.dataset.sure;b.textContent=o},3000);return false}
+function row(l,r){return '<div class="card" style="padding:1rem;margin:.6rem 0;display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap"><span>'+l+'</span><span>'+r+'</span></div>'}
+var btn=(k,id,t)=>'<button class="btn btn-line" type="button" data-'+k+'="'+id+'">'+t+'</button> ';
+function areaBoxes(sel){var q=($("pFind").value||"").toLowerCase();$("pAreas").innerHTML=allAreas().map(a=>'<label style="display:inline-flex;gap:.3rem;margin:.25rem .8rem .25rem 0"'+(q&&a.toLowerCase().indexOf(q)<0?" hidden":"")+'><input type="checkbox" value="'+esc(a)+'"'+(sel.indexOf(a)>-1?" checked":"")+'>'+esc(a)+'</label>').join("")}
+function ticked(){return [].slice.call($("pAreas").querySelectorAll("input:checked")).map(i=>i.value)}
+function thumbs(){$("pThumbs").innerHTML=pImgs.map(s=>'<img src="'+s+'" alt="">').join("")}
+function leadRow(l){return row("<b>"+esc(l.name)+"</b> · "+esc(l.type)+' · <a href="tel:'+esc(l.phone)+'">'+esc(l.phone)+"</a><br><small>"+esc(l.details)+" · "+esc(l.time)+"</small>",btn("ld",l.id,"Delete"))}
+function renderAdmin(){$("pList").innerHTML=D.projects.map(p=>row("<b>"+esc(p.name)+"</b><br><small>"+esc(p.type)+" · "+esc(p.areas.join(", "))+" · "+esc(p.price)+"</small>",btn("pe",p.id,"Edit")+btn("pd",p.id,"Delete"))).join("");
+$("vList").innerHTML=D.videos.length?D.videos.map(v=>row("<b>"+esc(v.title)+"</b><br><small>"+esc(v.project)+"</small>",btn("ve",v.id,"Edit")+btn("vd",v.id,"Delete"))).join(""):'<p class="note">No videos yet.</p>';
+$("uList").innerHTML=D.team.map(u=>row("<b>"+esc(u.name)+"</b><br><small>"+esc(u.email)+"</small>",btn("ud",u.id,"Delete"))).join("");
+var vis=D.leads.filter(l=>l.type=="Site visit"),oth=D.leads.filter(l=>l.type!="Site visit");
+$("tList").innerHTML=vis.length?vis.map(leadRow).join(""):'<p class="note">No site visit requests yet.</p>';
+$("lList").innerHTML=oth.length?oth.map(leadRow).join(""):'<p class="note">No enquiries yet.</p>';
+if(!$("pId").value)areaBoxes(ticked())}
+function tab(t){["projects","videos","leads"].forEach(k=>{$("tab"+k[0].toUpperCase()+k.slice(1)).hidden=k!=t});document.querySelectorAll("[data-tab]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.tab==t))}
+function showAdmin(){var on=!!who;$("aLogin").hidden=on;$("aPanel").hidden=!on;$("aOut").hidden=!on;say("aMode",on?(who=="admin"?"Owner":"Team: "+who):"");
+document.querySelectorAll("[data-tab]").forEach(c=>{c.hidden=who!="admin"&&c.dataset.tab!="leads"});$("uForm").hidden=who!="admin";tab(who&&who!="admin"?"leads":"projects");renderAdmin()}
+$("aLogin").addEventListener("submit",e=>{e.preventDefault();var em=$("aEmail").value.trim().toLowerCase(),pw=$("aPass").value,u=D.team.filter(t=>t.email==em&&t.pass==pw)[0];
+if(!em&&pw=="admin123")who="admin";else if(u)who=u.name;else return say("aLoginMsg","Wrong email or password.");say("aLoginMsg","");$("aPass").value="";showAdmin()});
+$("aOut").onclick=()=>{who=null;showAdmin()};
+document.querySelectorAll("[data-tab]").forEach(c=>c.addEventListener("click",()=>tab(c.dataset.tab)));
+$("pFind").addEventListener("input",()=>areaBoxes(ticked()));
+function small(file,cb){var r=new FileReader();r.onload=()=>{var im=new Image();im.onload=()=>{var k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.7))};im.src=r.result};r.readAsDataURL(file)}
+$("pImage").addEventListener("change",e=>{[].slice.call(e.target.files).forEach(f=>small(f,s=>{pImgs.push(s);thumbs()}))});
+function pReset(){$("pForm").reset();$("pId").value="";pImgs=[];thumbs();say("pTitle","Add a project");areaBoxes([])}
+$("pCancel").onclick=pReset;
+$("pForm").addEventListener("submit",e=>{e.preventDefault();var nm=$("pName").value.trim(),ar=ticked().concat($("pNewArea").value.split(",").map(s=>s.trim()).filter(Boolean));
+ar=ar.filter((a,i)=>ar.indexOf(a)==i);if(!nm)return say("pMsg","Please enter a project name.");if(!ar.length)return say("pMsg","Please pick at least one area.");
+var o={id:$("pId").value||uid(),name:nm,type:$("pType").value,areas:ar,size:$("pSize").value.trim(),price:$("pPrice").value.trim(),tag:$("pTag").value.trim(),desc:$("pDesc").value.trim(),images:pImgs.slice()},i=D.projects.findIndex(p=>p.id==o.id);
+i>-1?D.projects[i]=o:D.projects.push(o);var ok=save();pReset();say("pMsg",ok?"Project saved.":"Saved for now, but browser storage is full. Use fewer or smaller photos.");render();renderAdmin()});
+$("pList").addEventListener("click",e=>{var b=e.target.closest("button");if(!b)return;
+if(b.dataset.pd&&arm(b)){D.projects=D.projects.filter(p=>p.id!=b.dataset.pd);save();render();renderAdmin()}
+if(b.dataset.pe){var p=D.projects.filter(x=>x.id==b.dataset.pe)[0];$("pId").value=p.id;$("pName").value=p.name;$("pType").value=p.type;$("pSize").value=p.size;$("pPrice").value=p.price;$("pTag").value=p.tag;$("pDesc").value=p.desc;$("pNewArea").value="";pImgs=(p.images||[]).slice();thumbs();say("pTitle","Edit project");areaBoxes(p.areas);$("pForm").scrollIntoView()}});
+function vReset(){$("vForm").reset();$("vId").value="";say("vTitleH","Add a video")}
+$("vCancel").onclick=vReset;
+$("vForm").addEventListener("submit",e=>{e.preventDefault();var t=$("vTitle").value.trim(),u=$("vUrl").value.trim(),f=$("vFile").files[0],old=D.videos.filter(v=>v.id==$("vId").value)[0];
+if(!t)return say("vMsg","Please enter a title.");if(u&&!ytId(u))return say("vMsg","That does not look like a YouTube link.");if(!f&&!u&&!old)return say("vMsg","Add a video file or a YouTube link.");if(f&&f.size>3e6)return say("vMsg","Video file is over 3 MB. Please paste a YouTube Shorts link instead.");
+function done(src){var o={id:old?old.id:uid(),title:t,project:$("vProject").value,src:src||"",url:src?"":(u||(old&&old.url)||"")};if(!src&&!u&&old)o.src=old.src;old?D.videos[D.videos.indexOf(old)]=o:D.videos.push(o);var ok=save();vReset();say("vMsg",ok?"Video saved.":"Browser storage is full. Use a YouTube link instead.");render();renderAdmin()}
+if(f){var r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(f)}else done("")});
+$("vList").addEventListener("click",e=>{var b=e.target.closest("button");if(!b)return;
+if(b.dataset.vd&&arm(b)){D.videos=D.videos.filter(v=>v.id!=b.dataset.vd);save();render();renderAdmin()}
+if(b.dataset.ve){var v=D.videos.filter(x=>x.id==b.dataset.ve)[0];$("vId").value=v.id;$("vTitle").value=v.title;$("vProject").value=v.project;$("vUrl").value=v.url||"";say("vTitleH","Edit video");$("vForm").scrollIntoView()}});
+$("uForm").addEventListener("submit",e=>{e.preventDefault();var n=$("uName").value.trim(),m=$("uEmail").value.trim().toLowerCase(),pw=$("uPass").value;
+if(D.team.length>=5)return say("uMsg","You can create up to 5 logins.");if(!n||!m)return say("uMsg","Enter a name and email.");if(pw.length<8)return say("uMsg","Password needs 8 or more characters.");if(D.team.some(u=>u.email==m))return say("uMsg","That email already has a login.");
+D.team.push({id:uid(),name:n,email:m,pass:pw});save();$("uForm").reset();say("uMsg","Login created.");renderAdmin()});
+$("uList").addEventListener("click",e=>{var b=e.target.closest("[data-ud]");if(b&&arm(b)){D.team=D.team.filter(u=>u.id!=b.dataset.ud);save();renderAdmin()}});
+function delLead(e){var b=e.target.closest("[data-ld]");if(b&&arm(b)){D.leads=D.leads.filter(l=>l.id!=b.dataset.ld);save();renderAdmin()}}
+$("tList").addEventListener("click",delLead);$("lList").addEventListener("click",delLead);
+$("csvBtn").onclick=()=>{var b=$("csvBox");b.hidden=!b.hidden;b.value=["Type,Name,Phone,Details,Time"].concat(D.leads.map(l=>[l.type,l.name,l.phone,l.details,l.time].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(","))).join("\n")};
+/* ROUTING */
+function route(){var a=location.hash=="#admin";$("adminApp").hidden=!a;$("site").hidden=a;if(a)showAdmin();else{try{var t=location.hash&&document.querySelector(location.hash);if(t)t.scrollIntoView()}catch(e){}}}
+addEventListener("hashchange",route);render();renderAdmin();route();
 </script>
 </body>
 </html>
