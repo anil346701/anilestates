@@ -56,6 +56,29 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .ys-list{white-space:pre-line;font-size:14px;color:#5f6b78;margin:0 0 6px;max-height:90px;overflow:auto}.ys-err{color:#b3261e;font-size:13px;min-height:18px;margin:10px 0 6px}
 #ig .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
+/* ===== CUSTOMER REVIEWS: auto-scroll + write a review ===== */
+#reviews{text-align:center}
+#reviews #reviewGrid{display:none!important}
+#reviews .rv-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 4px 18px;scrollbar-width:none;max-width:1100px;margin:0 auto}
+#reviews .rv-track::-webkit-scrollbar{display:none}
+#reviews .rv-card{flex:0 0 min(340px,86%);scroll-snap-align:center;text-align:left;background:#fff;color:#1c2733;padding:24px;border:1px solid #e6dfcf;border-top:3px solid #b8913f;border-radius:2px;box-shadow:0 22px 44px -30px rgba(11,42,74,.45)}
+#reviews .rv-stars{color:#b8913f;letter-spacing:3px;margin-bottom:10px}
+#reviews .rv-card p{margin:0 0 16px;line-height:1.6;font-size:15px}
+#reviews .rv-name{font:600 20px 'Cormorant Garamond',Georgia,serif;color:#0b2a4a}
+#reviews .rv-meta{font-size:13px;color:#64707d;margin-top:2px}
+#reviews .rv-dots{display:flex;justify-content:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+#reviews .rv-dot{width:9px;height:9px;border-radius:50%;background:#d9d2c0;border:0;padding:0;cursor:pointer}
+#reviews .rv-dot.on{background:#b8913f}
+#reviews .rv-write{max-width:560px;margin:28px auto 6px;text-align:left}
+#reviews .rv-write>.btn{display:block;margin:0 auto}
+#reviews .rv-form{margin-top:18px;background:#fff;padding:22px;border:1px solid #e6dfcf;color:#1c2733}
+#reviews .rv-form h3{margin:0;color:#0b2a4a}
+#reviews .rv-pick{display:flex;align-items:center;gap:6px;font-weight:500;font-size:.95rem}
+#reviews .rv-pick button{background:none;border:0;font-size:30px;line-height:1;color:#d9d2c0;cursor:pointer;padding:0 2px}
+#reviews .rv-pick button.on{color:#b8913f}
+#reviews .rv-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#reviews .rv-write .msg{text-align:center;margin-top:12px}
+
 /* ===== HOME LOAN ELIGIBILITY CALCULATOR ===== */
 #loan{--navy:#0b2a4a;--navy2:#123a63;--ivory:#f7f4ee;--brass:#b8913f;--ink:#1c2733;--mute:#64707d;--line:#e3ddd0}
 #loan .aeL-wrap{max-width:1080px;margin:0 auto}
@@ -239,9 +262,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <section class="sec band" id="reviews">
-  <div class="head"><h2>Happy customers</h2><p>Trusted by families across Visakhapatnam.</p></div>
-  <div class="grid three" id="reviewGrid"></div>
-  <p class="note center">Bought from us? <a href="#contact">Tell us about your experience</a>. Reviews are checked before they are published.</p>
+  <div class="head"><h2 id="rvHead">Happy customers</h2><p id="rvSub">Trusted by families across Visakhapatnam.</p></div>
+  <div class="rv-track" id="rvTrack"></div>
+  <div class="rv-dots" id="rvDots"></div>
+  <div class="grid three" id="reviewGrid" hidden></div>
+  <div class="rv-write">
+    <button type="button" class="btn btn-gold" id="rvOpen" aria-expanded="false" aria-controls="rvForm">Write a review</button>
+    <p class="msg" id="rvMsg" role="status"></p>
+    <form class="card form rv-form" id="rvForm" hidden novalidate>
+      <h3>Share your experience</h3>
+      <label>Your name<input name="name" maxlength="60" autocomplete="name" required></label>
+      <div class="row2">
+        <label>Area<input name="area" list="rvAreas" maxlength="60" placeholder="e.g. Madhurawada"></label>
+        <label>Project you bought (optional)<input name="project" list="rvProjects" maxlength="80"></label>
+      </div>
+      <datalist id="rvAreas"></datalist><datalist id="rvProjects"></datalist>
+      <div class="rv-pick" role="group" aria-label="Your rating"><span>Your rating</span><span id="rvPick"></span></div>
+      <label>Your review<textarea name="text" rows="4" maxlength="600" placeholder="Tell us about the site visit, documents, and registration (10 to 600 characters)" required></textarea></label>
+      <label>Mobile number (optional, used only by our team to verify, never shown)<input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel"></label>
+      <input class="rv-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="consent"> I agree that Anil Estates may show my review, with my name and area, on this website.</label>
+      <button class="btn btn-navy" type="submit">Submit review</button>
+      <p class="msg" id="rvFormMsg" role="status"></p>
+    </form>
+  </div>
+  <p class="note center">Reviews are checked by our team before they are published.</p>
 </section>
 
 <section class="sec" id="ig" aria-labelledby="igTitle">
@@ -346,7 +391,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <p class="msg" id="aLoginMsg" role="status"></p>
     </form>
     <div id="aPanel" hidden>
-      <div class="chips"><button class="chip" data-tab="projects" aria-pressed="true">Projects</button><button class="chip" data-tab="videos" aria-pressed="false">Videos</button><button class="chip" data-tab="leads" aria-pressed="false">Leads</button></div>
+      <div class="chips"><button class="chip" data-tab="projects" aria-pressed="true">Projects</button><button class="chip" data-tab="videos" aria-pressed="false">Videos</button><button class="chip" data-tab="leads" aria-pressed="false">Leads</button><button class="chip" data-tab="reviews" id="rvChip" aria-pressed="false">Reviews</button></div>
       <section id="tabProjects">
         <form class="card form" id="pForm">
           <h3 id="pTitle">Add a project</h3><input type="hidden" id="pId">
@@ -376,6 +421,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         <div id="uList"></div>
         <h3>Team leads</h3><p><a href="leads.html">Filter and download team leads</a></p><div id="tList"></div>
         <h3>Website enquiries</h3><div id="lList"></div>
+      </section>
+      <section id="tabReviews" hidden>
+        <p class="note">New reviews wait here. Check each one is from a real customer (call the number if given), fix spelling if needed, then press Approve. Only approved reviews show on the website.</p>
+        <p class="msg" id="rvAdminMsg" role="status"></p>
+        <div id="rvList"></div>
       </section>
       <section id="tabVideos" hidden>
         <form class="card form" id="vForm">
@@ -454,6 +504,93 @@ send('Hi Anil Estates, I want to plan a site visit for the projects in these vid
 addEventListener('keydown',function(e){if(e.key=='Escape'){closeM();g('ysv').classList.remove('o')}});
 init()})();
 </script>
+<script>
+/* ===== CUSTOMER REVIEWS (reads approved reviews from your Supabase database) ===== */
+(function(){
+var $=function(i){return document.getElementById(i)};
+var sec=$('reviews');
+if(!sec||typeof store==='undefined')return;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var SPEED_MS=4000; /* 4000 = 4 seconds per review */
+var track=$('rvTrack'),dots=$('rvDots'),cards=[],dotEls=[],i=0,paused=false,timer=null;
+
+function go(n){
+  if(!cards.length)return;
+  i=n;
+  var left=cards[i].offsetLeft-track.offsetLeft-(track.clientWidth-cards[i].clientWidth)/2;
+  track.scrollTo({left:left<0?0:left,behavior:'smooth'});
+  dotEls.forEach(function(d,k){d.classList.toggle('on',k===i)});
+}
+function draw(list){
+  clearInterval(timer);
+  if(!list.length){
+    track.innerHTML='';dots.innerHTML='';cards=[];dotEls=[];
+    $('rvHead').textContent='Share your experience';
+    $('rvSub').textContent='Bought from Anil Estates? Tell us how it went.';
+    return;
+  }
+  $('rvHead').textContent='Happy customers';
+  $('rvSub').textContent='Trusted by families across Visakhapatnam.';
+  track.innerHTML=list.map(function(r){
+    var st=Math.max(1,Math.min(5,+r.stars||5));
+    return '<article class="rv-card"><div class="rv-stars" aria-label="'+st+' out of 5 stars">'+'\u2605'.repeat(st)+'\u2606'.repeat(5-st)+'</div><p>\u201c'+esc(r.text)+'\u201d</p><div class="rv-name">'+esc(r.name)+'</div><div class="rv-meta">'+esc([r.project,r.area].filter(Boolean).join(', '))+'</div></article>';
+  }).join('');
+  dots.innerHTML=list.map(function(_,k){return '<button type="button" class="rv-dot" aria-label="Review '+(k+1)+'"></button>'}).join('');
+  cards=[].slice.call(track.children);dotEls=[].slice.call(dots.children);
+  dotEls.forEach(function(d,k){d.onclick=function(){go(k)}});
+  go(0);
+  if(cards.length>1)timer=setInterval(function(){if(!paused)go((i+1)%cards.length)},SPEED_MS);
+}
+['mouseenter','touchstart','focusin'].forEach(function(e){track.addEventListener(e,function(){paused=true},{passive:true})});
+['mouseleave','touchend','focusout'].forEach(function(e){track.addEventListener(e,function(){paused=false},{passive:true})});
+
+function load(){
+  store.api('/rest/v1/reviews?select=id,name,area,project,stars,text,created_at&approved=eq.true&order=created_at.desc&limit=30')
+    .then(function(r){draw(Array.isArray(r)?r:[])}).catch(function(){draw([])});
+}
+load();
+
+/* ----- Write a review form ----- */
+var f=$('rvForm'),open=$('rvOpen'),msg=$('rvMsg'),fmsg=$('rvFormMsg'),rating=5,pick=$('rvPick');
+function say(el,t,ok){el.className='msg '+(ok?'ok':'err');el.textContent=t}
+function paintStars(){[].forEach.call(pick.children,function(b,k){b.classList.toggle('on',k<rating);b.setAttribute('aria-pressed',k+1===rating)})}
+for(var s=1;s<=5;s++){(function(n){var b=document.createElement('button');b.type='button';b.textContent='\u2605';b.setAttribute('aria-label',n+(n===1?' star':' stars'));b.onclick=function(){rating=n;paintStars()};pick.appendChild(b)})(s)}
+paintStars();
+
+open.onclick=function(){
+  var show=f.hidden;f.hidden=!show;open.setAttribute('aria-expanded',show);
+  if(show){
+    msg.textContent='';
+    try{$('rvAreas').innerHTML=VIZAG_AREAS.map(function(a){return '<option value="'+esc(a)+'">'}).join('')}catch(e){}
+    try{$('rvProjects').innerHTML=PROJECTS.map(function(p){return '<option value="'+esc(p.name)+'">'}).join('')}catch(e){}
+    f.querySelector('[name=name]').focus();
+  }
+};
+f.onsubmit=function(e){
+  e.preventDefault();
+  var fd=new FormData(f),name=String(fd.get('name')||'').trim(),text=String(fd.get('text')||'').trim(),
+      area=String(fd.get('area')||'').trim(),project=String(fd.get('project')||'').trim(),
+      phone=String(fd.get('phone')||'').replace(/\D/g,'').slice(-10);
+  if(fd.get('website')){f.reset();f.hidden=true;say(msg,'Thank you! Your review will appear after our team checks it.',true);return}
+  if(name.length<2)return say(fmsg,'Please enter your name.',false);
+  if(text.length<10)return say(fmsg,'Please write at least 10 characters in your review.',false);
+  if(!fd.get('consent'))return say(fmsg,'Please tick the box to allow us to show your review.',false);
+  if(phone&&!/^[6-9]\d{9}$/.test(phone))return say(fmsg,'Enter a valid 10-digit mobile number, or leave it empty.',false);
+  try{if(Date.now()-(+localStorage.getItem('ae_rv_last')||0)<36e5)return say(fmsg,'You have just sent a review. Thank you!',false)}catch(x){}
+  var btn=f.querySelector('button[type=submit]');btn.disabled=true;say(fmsg,'Sending...',true);
+  store.api('/rest/v1/reviews',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify({name:name,area:area||null,project:project||null,stars:rating,text:text,phone:phone||null,approved:false})})
+  .then(function(){
+    try{localStorage.setItem('ae_rv_last',String(Date.now()))}catch(x){}
+    f.reset();rating=5;paintStars();fmsg.textContent='';f.hidden=true;open.setAttribute('aria-expanded',false);
+    say(msg,'Thank you! Your review will appear on the website after our team checks it.',true);
+  })
+  .catch(function(){say(fmsg,'Sorry, we could not send your review. Please try again, or message us on WhatsApp.',false)})
+  .then(function(){btn.disabled=false});
+};
+})();
+</script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 /* Home loan calculator + PDF EMI plan (separate from data.js, script.js and admin.js) */

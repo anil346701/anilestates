@@ -42,7 +42,9 @@
     document.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
     $("#tabProjects").hidden = b.dataset.tab !== "projects"; $("#tabVideos").hidden = b.dataset.tab !== "videos";
     $("#tabLeads").hidden = b.dataset.tab !== "leads";
+    $("#tabReviews").hidden = b.dataset.tab !== "reviews";
     if (b.dataset.tab === "leads") { showLeads(); showTeam(); }
+    if (b.dataset.tab === "reviews") showReviews();
   });
 
   const row = (t, sub, img, tbl, id) => `<div class="arow"><div class="athumb" style="${img ? `background-image:url('${esc(img)}')` : ""}"></div><div><b>${esc(t)}</b><br><small>${esc(sub)}</small></div><div class="aact"><button class="btn btn-line" data-edit="${tbl}:${esc(id)}">Edit</button><button class="btn btn-del" data-del="${tbl}:${esc(id)}">Delete</button></div></div>`;
@@ -54,7 +56,51 @@
     const cur = $("#vProject").value;
     $("#vProject").innerHTML = `<option value="">Not linked to a project</option>` + P.map(p => `<option>${esc(p.name)}</option>`).join(""); $("#vProject").value = cur;
     if (window.refreshSite) window.refreshSite();
+    showReviews(true);
   }
+
+
+  /* ===== Customer reviews: approve, edit, hide, delete ===== */
+  async function showReviews(quiet) {
+    const box = $("#rvList"); if (!quiet) box.textContent = "Loading…";
+    try {
+      const R = await store.api("/rest/v1/reviews?select=*&order=approved.asc,created_at.desc&limit=500");
+      const n = R.filter(r => !r.approved).length;
+      $("#rvChip").textContent = n ? `Reviews (${n} new)` : "Reviews";
+      if (quiet && document.querySelector("#rvList [data-rv-dirty]")) return;
+      box.innerHTML = R.map(r => `<div class="card form lead-row" data-rid="${esc(r.id)}">
+        <div><b>${r.approved ? "Published" : "Waiting for approval"}</b> · <small>${new Date(r.created_at).toLocaleString("en-IN")}</small>${r.phone ? ` · <small>Verify: <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></small>` : ""}</div>
+        <label>Name (shown on the site)<input data-f="name" value="${esc(r.name || "")}" maxlength="60"></label>
+        <div class="row2"><label>Area<input data-f="area" value="${esc(r.area || "")}" maxlength="60"></label><label>Project<input data-f="project" value="${esc(r.project || "")}" maxlength="80"></label></div>
+        <label>Stars<select data-f="stars">${[5, 4, 3, 2, 1].map(s => `<option value="${s}" ${+r.stars === s ? "selected" : ""}>${s}</option>`).join("")}</select></label>
+        <label>Review<textarea data-f="text" rows="3" maxlength="600">${esc(r.text || "")}</textarea></label>
+        <div class="aact"><button type="button" class="btn btn-navy" data-rv="${r.approved ? "save" : "approve"}">${r.approved ? "Save changes" : "Approve and publish"}</button>${r.approved ? `<button type="button" class="btn btn-line" data-rv="hide">Unpublish</button>` : `<button type="button" class="btn btn-line" data-rv="save">Save edits</button>`}<button type="button" class="btn btn-del" data-rv="del">Delete</button></div>
+      </div>`).join("") || "No reviews yet. When customers submit one, it will appear here.";
+    } catch (err) { box.textContent = "Could not load reviews: " + err.message + " (If this is the first time, run reviews-setup.sql in Supabase, and log in with the owner email.)"; }
+  }
+  $("#rvList").addEventListener("input", e => { const c = e.target.closest(".lead-row"); if (c) c.dataset.rvDirty = "1"; });
+  $("#rvList").addEventListener("click", async e => {
+    const b = e.target.closest("[data-rv]"); if (!b) return;
+    const row = b.closest("[data-rid]"), id = row.dataset.rid, act = b.dataset.rv;
+    if (act === "del") {
+      if (!b.dataset.arm) { b.dataset.arm = "1"; b.textContent = "Tap again to delete"; setTimeout(() => { b.dataset.arm = ""; b.textContent = "Delete"; }, 3000); return; }
+    }
+    try {
+      let res;
+      if (act === "del") res = await store.api(`/rest/v1/reviews?id=eq.${id}`, { method: "DELETE", headers: { Prefer: "return=representation" } });
+      else {
+        const get = k => row.querySelector(`[data-f=${k}]`).value.trim();
+        const body = { name: get("name"), area: get("area") || null, project: get("project") || null, stars: +get("stars"), text: get("text") };
+        if (body.name.length < 2 || body.text.length < 10) throw new Error("Name and review text are too short.");
+        if (act === "approve") body.approved = true;
+        if (act === "hide") body.approved = false;
+        res = await store.api(`/rest/v1/reviews?id=eq.${id}`, { method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(body) });
+      }
+      if (!res || !res.length) throw new Error("No permission. Log in with the owner email.");
+      flash("#rvAdminMsg", act === "approve" ? "Approved. It is now live on your website." : act === "hide" ? "Unpublished." : act === "del" ? "Deleted." : "Saved.", true);
+      await showReviews(false);
+    } catch (err) { flash("#rvAdminMsg", "Could not update: " + err.message, false); }
+  });
 
   async function showLeads(quiet) {
     const box = $("#lList"); if (!quiet) box.textContent = "Loading…";

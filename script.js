@@ -1,12 +1,8 @@
 let PROJECTS = [], VIDEOS = [], cur = 0;
 const GRADS = ["linear-gradient(135deg,#14456f,#1d6f8a)","linear-gradient(135deg,#1d6f8a,#4aa3b5)","linear-gradient(135deg,#0b2a4a,#14456f)","linear-gradient(135deg,#8a6a35,#c8964b)"];
 const bg = (p, i) => p.image_url ? `url('${esc(p.image_url)}')` : GRADS[i % GRADS.length];
-// Add only genuine reviews from real customers, with their permission.
-const REVIEWS = [
-  { name: "Customer name", place: "Madhurawada", text: "Replace this with a real customer review.", stars: 5 },
-  { name: "Customer name", place: "Bheemili",    text: "Replace this with a real customer review.", stars: 5 },
-  { name: "Customer name", place: "Anandapuram", text: "Replace this with a real customer review.", stars: 5 }
-];
+// Reviews now come from the database (customers submit, admin approves). Nothing to add here.
+const REVIEWS = [];
 /* ================================================== */
 
 const $ = (s, r = document) => r.querySelector(s);
